@@ -1,0 +1,73 @@
+{
+  "name": "ae-reviewer",
+  "version": "1.0.0",
+  "description": "Minimalist Aeronautical Engineering (PRC AELE) Licensure Exam Reviewer for Windows in White & Navy Blue",
+  "author": "Denberg28",
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "test": "node --test tests/*.test.mjs",
+    "electron:dev": "concurrently -k \"npm run dev\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "start": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win --publish never",
+    "dist:win:portable": "npm run build && electron-builder --win portable --publish never"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.denberg28.aereviewer",
+    "productName": "AE Reviewer",
+    "copyright": "Copyright © 2026 AE Reviewer",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "artifactName": "AE-Reviewer-${version}-Setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AE Reviewer"
+    },
+    "portable": {
+      "artifactName": "AE-Reviewer-${version}-Portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

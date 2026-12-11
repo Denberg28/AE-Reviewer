@@ -1,0 +1,62 @@
+name: Build Windows Installer
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run automated checks
+        run: npm test
+
+      - name: Build Windows NSIS installer & Portable EXE
+        run: npm run dist:win
+
+      - name: Upload Windows Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AE-Reviewer-Windows-x64
+          path: |
+            release/*.exe
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: AE Reviewer ${{ github.ref_name }} (Windows)
+          files: |
+            release/*.exe
+          body: |
+            ## AE Reviewer ${{ github.ref_name }} — Windows Edition
+
+            Minimalist **Philippine Aeronautical Engineers Licensure Examination (PRC AELE)** desktop reviewer for Windows 10/11, styled in crisp **White and Navy Blue** with bespoke AE subject icons, Leitner Spaced Repetition, Excel/JSON bank management, and a built-in AE Scientific Calculator.
+
+            ### Downloads
+            - **Setup Installer (`AE-Reviewer-*-Setup.exe`)** — Standard Windows x64 installer with Desktop & Start Menu shortcuts
+            - **Portable (`AE-Reviewer-*-Portable.exe`)** — Standalone Windows x64 executable (no installation required)
+
+            ### What's Included
+            - **6 Official PRC AELE Subjects (3-Day Exam Blueprint)**: Mathematics (10%), Aerodynamics (25%), Aircraft Structures & Design (20%), Aircraft Construction, Repair & Modification (15%), Aircraft Power Plant (20%), and Engineering Economics, Management, Laws & Ethics (10%) — ordered per PRC Resolution 04 (2026) with bespoke SVG subject emblems.
+            - **379 Active Public Foundation Items**: Pre-loaded AI-labeled starter foundations (60 Math, 80 Aerodynamics including bearing/heading/nozzle calculations, 59 Structures, 60 Construction, 60 Power Plant, 60 Economics/Laws/Ethics) with original explanations and source locators. *Self-paced starter foundations only; independent faculty review and expanded PRC TOS coverage remain necessary.*
+            - **Excel / CSV / JSON & AE-Prepware Compatibility**: Download `AE-Reviewer-Template.xlsx` inside the app (or from `database/`), import `.xlsx`/`.xls`/`.csv`/`.json` (including `AE-Prepware` `bank.json` exports), and export per-subject or full banks.
+            - **Minimalistic White & Navy Focus UI**: Distraction-free reading canvas, custom `AE` airfoil desktop icon, Leitner 4-box Spaced Repetition, Smart Recall, PRC Weighted Practice Average (PD 1570 Sec. 17 benchmark), `Hint (-1 Wrong)`, `Retry`, live score, timer, notes, flagging, and **AE Scientific Calculator (`Alt+C`)** with ISA/Aero/Structures/Propulsion/Econ quick formulas.
+          make_latest: true
