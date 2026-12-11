@@ -209,6 +209,43 @@ ipcMain.handle('dialog:importJson', async () => {
   return { canceled: false, filePath, content };
 });
 
+// Secure HTTPS / Localhost Sync Fetch for Test Bank Hub (keeps renderer CSP locked down)
+ipcMain.handle('sync:fetchBank', async (_event, rawUrl) => {
+  try {
+    const parsed = new URL(String(rawUrl || '').trim());
+    const isHttps = parsed.protocol === 'https:';
+    const isLocalHttp =
+      parsed.protocol === 'http:' &&
+      (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1');
+    if (!isHttps && !isLocalHttp) {
+      return { ok: false, error: 'Only HTTPS (or localhost) sync URLs are allowed.' };
+    }
+
+    const resp = await fetch(parsed.toString(), {
+      method: 'GET',
+      headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!resp.ok) {
+      return { ok: false, error: `Sync server returned HTTP ${resp.status}.` };
+    }
+
+    const buf = Buffer.from(await resp.arrayBuffer());
+    if (buf.byteLength > MAX_IMPORT_BYTES) {
+      return { ok: false, error: 'Sync payload exceeds 25 MB limit.' };
+    }
+
+    const payload = JSON.parse(buf.toString('utf-8'));
+    if (!payload || !Array.isArray(payload.questions) || payload.questions.length === 0) {
+      return { ok: false, error: 'Invalid sync payload: missing questions list.' };
+    }
+
+    return { ok: true, payload };
+  } catch (err) {
+    return { ok: false, error: err?.message || 'Could not reach sync hub.' };
+  }
+});
+
 app.whenReady().then(() => {
   app.setAppUserModelId('com.denberg28.aereviewer');
   createWindow();

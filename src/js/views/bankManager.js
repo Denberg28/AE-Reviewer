@@ -35,13 +35,15 @@ export function renderBankManagerView(container) {
   if (bankPage > totalPages) bankPage = totalPages;
   const pageStart = (bankPage - 1) * PAGE_SIZE;
   const pageItems = filtered.slice(pageStart, pageStart + PAGE_SIZE);
+  const syncStatus = store.getSyncStatus();
+  const syncHubUrl = store.data.preferences.syncHubUrl || syncStatus.sourceUrl;
 
   container.innerHTML = `
     <div class="view-page bank-page">
       <div class="page-header">
         <div>
           <h1 class="page-title">Question Bank</h1>
-          <p class="page-subtitle">Import, export, or add questions.</p>
+          <p class="page-subtitle">Sync with the Test Bank Hub, import, export, or add questions.</p>
         </div>
         <div class="header-btn-group">
           <button class="btn btn-primary btn-sm" id="btn-download-template">
@@ -50,13 +52,47 @@ export function renderBankManagerView(container) {
         </div>
       </div>
 
+      <!-- Offline Desktop Sync with Streamlit Test Bank Hub -->
+      <section class="panel-card sync-hub-panel">
+        <div class="sync-hub-head">
+          <div>
+            <strong>Test Bank Hub Sync</strong>
+            <span class="pill-navy mono" style="margin-left:8px;">
+              ${syncStatus.isSynced ? `v${escapeHtml(syncStatus.bankVersion)}` : 'Bundled'}
+            </span>
+          </div>
+          <span class="muted">
+            ${syncStatus.isSynced && syncStatus.syncedAt
+              ? `Last synced ${escapeHtml(new Date(syncStatus.syncedAt).toLocaleString())}`
+              : 'Keeps progress, notes, and custom items intact'}
+          </span>
+        </div>
+        <div class="sync-hub-controls">
+          <input
+            type="url"
+            id="sync-hub-url-input"
+            class="form-input"
+            value="${escapeHtml(syncHubUrl)}"
+            placeholder="https://raw.githubusercontent.com/.../database/bank-sync.json"
+          />
+          <button type="button" class="btn btn-primary btn-sm" id="btn-sync-hub-now">
+            ${icon('retry')} Sync Now
+          </button>
+          ${syncStatus.isSynced ? `
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-bundled">
+              Use Bundled
+            </button>
+          ` : ''}
+        </div>
+      </section>
+
       <!-- Import / Export Panel -->
       <section class="panel-card io-panel">
         <div class="io-grid">
           <div class="io-block">
             <div class="io-block-head">
               <strong>Import</strong>
-              <span class="muted">.xlsx, .csv, .json</span>
+              <span class="muted">.xlsx, .csv, .json, or Hub sync pack</span>
             </div>
             <p class="io-desc">
               Matches the <code>Subject</code> column automatically. Blank rows go to <strong>${escapeHtml(sub ? sub.shortName : 'this subject')}</strong>.
@@ -256,12 +292,87 @@ export function renderBankManagerView(container) {
     if (ok) showToast('Template downloaded.', 'success');
   });
 
+  container.querySelector('#sync-hub-url-input')?.addEventListener('change', (e) => {
+    const val = e.target.value.trim();
+    if (val) store.updatePreferences({ syncHubUrl: val });
+  });
+
+  container.querySelector('#btn-sync-hub-now')?.addEventListener('click', async () => {
+    const urlInput = container.querySelector('#sync-hub-url-input');
+    const url = (urlInput?.value || store.data.preferences.syncHubUrl || '').trim();
+    if (!url) {
+      showToast('Enter a Hub sync URL first.', 'warning');
+      return;
+    }
+    store.updatePreferences({ syncHubUrl: url });
+
+    const btn = container.querySelector('#btn-sync-hub-now');
+    if (btn) btn.disabled = true;
+    showToast('Checking Test Bank Hub...', 'info', 1800);
+
+    try {
+      let payload = null;
+      if (isElectronDesktop() && window.electronAPI.fetchSyncBank) {
+        const res = await window.electronAPI.fetchSyncBank(url);
+        if (!res.ok) throw new Error(res.error || 'Sync failed.');
+        payload = res.payload;
+      } else {
+        const resp = await fetch(url, { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        payload = await resp.json();
+      }
+
+      const outcome = store.syncFromHubPayload(payload, { sourceUrl: url });
+      if (!outcome.ok) {
+        showToast(outcome.error, 'warning', 4000);
+        return;
+      }
+      bankPage = 1;
+      showToast(
+        outcome.unchanged
+          ? `Already up to date (v${outcome.bankVersion} · ${outcome.count} items).`
+          : `Synced v${outcome.bankVersion} (${outcome.count} items).`,
+        'success',
+        3500
+      );
+    } catch (err) {
+      showToast(`Sync failed: ${err.message}. Use Import File for offline sync.`, 'warning', 4500);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+
+  container.querySelector('#btn-reset-bundled')?.addEventListener('click', () => {
+    if (window.confirm('Switch back to the bundled starter bank? Your progress and custom questions are kept.')) {
+      store.resetToBundledBank();
+      bankPage = 1;
+      showToast('Restored bundled question bank.', 'info');
+    }
+  });
+
   container.querySelector('#chk-replace-mode')?.addEventListener('change', (e) => {
     importReplaceMode = e.target.checked;
   });
 
   const handleParsedBytes = (fileName, bytes) => {
     try {
+      // Auto-detect official Hub bank-sync.json packs for non-destructive offline sync
+      if (fileName.toLowerCase().endsWith('.json')) {
+        try {
+          const maybeSync = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+          if (maybeSync && maybeSync.schemaVersion === 1 && maybeSync.bankVersion && Array.isArray(maybeSync.questions)) {
+            const syncRes = store.syncFromHubPayload(maybeSync, { sourceUrl: `Offline file: ${fileName}` });
+            if (syncRes.ok) {
+              bankPage = 1;
+              showToast(`Offline sync applied: v${syncRes.bankVersion} (${syncRes.count} items).`, 'success', 3800);
+              return;
+            }
+          }
+        } catch {
+          // Fall through to standard dataset parser
+        }
+      }
+
       const { questions, skipped, format } = parseDatasetBuffer({
         fileName,
         bytes,

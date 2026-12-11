@@ -175,6 +175,18 @@ export async function renderPreferencesView(container) {
             <p class="muted">All progress, notes, flags, and imported decks stay offline on your PC.</p>
           </div>
 
+          <div class="backup-zone">
+            <div>
+              <strong>Progress Backup &amp; Device Transfer</strong>
+              <p>Export or merge progress (.json) across offline PCs or inspect in the Streamlit Hub.</p>
+            </div>
+            <div class="header-btn-group">
+              <button type="button" class="btn btn-navy-soft btn-sm" id="btn-export-progress">Export Backup</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-import-progress">Import / Merge</button>
+              <input type="file" id="hidden-progress-input" accept=".json,application/json" style="display:none;" />
+            </div>
+          </div>
+
           <div class="danger-zone">
             <div>
               <strong>Reset Progress</strong>
@@ -214,6 +226,63 @@ export async function renderPreferencesView(container) {
   bindCheck('pref-shuffle-q', 'shuffleQuestions');
   bindCheck('pref-shuffle-c', 'shuffleChoices');
   bindCheck('pref-sound', 'soundEffects');
+
+  container.querySelector('#btn-export-progress')?.addEventListener('click', async () => {
+    const backup = store.exportProgressBackup();
+    const content = JSON.stringify(backup, null, 2);
+    const fileName = `ae-reviewer-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    if (isElectronDesktop() && window.electronAPI.exportFile) {
+      const res = await window.electronAPI.exportFile({
+        defaultName: fileName,
+        content,
+        encoding: 'utf8',
+        filters: [{ name: 'JSON Backup (*.json)', extensions: ['json'] }],
+      });
+      if (!res.canceled) showToast('Progress backup exported.', 'success');
+    } else {
+      const blob = new Blob([content], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Progress backup downloaded.', 'success');
+    }
+  });
+
+  const applyProgressText = (rawText) => {
+    try {
+      const parsed = JSON.parse(rawText);
+      const res = store.importProgressBackup(parsed, { mode: 'merge' });
+      if (!res.ok) {
+        showToast(res.error, 'warning', 3500);
+        return;
+      }
+      showToast(`Merged progress (${res.statsCount} tracked items, ${res.sessions} sessions).`, 'success', 3500);
+    } catch (err) {
+      showToast(`Invalid backup JSON: ${err.message}`, 'warning', 3500);
+    }
+  };
+
+  container.querySelector('#btn-import-progress')?.addEventListener('click', async () => {
+    if (isElectronDesktop() && window.electronAPI.importJson) {
+      const res = await window.electronAPI.importJson();
+      if (!res.canceled && res.content) {
+        applyProgressText(res.content);
+      }
+    } else {
+      container.querySelector('#hidden-progress-input')?.click();
+    }
+  });
+
+  container.querySelector('#hidden-progress-input')?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => applyProgressText(String(reader.result || ''));
+    reader.readAsText(file);
+  });
 
   container.querySelector('#btn-reset-progress')?.addEventListener('click', () => {
     if (window.confirm('Reset all scores, mastery stats, and history?')) {

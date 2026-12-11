@@ -53,8 +53,10 @@ A compatible Excel template is included at **`database/AE-Reviewer-Template.xlsx
 
 ## Running, Testing & Building on Windows 10 / 11
 
-- **Quick Run:** Double-click `RUN_WINDOWS.bat` (or `npm install && npm start`).
-- **Run Automated Tests:** `npm test`
+- **Quick Run (Desktop App):** Double-click `RUN_WINDOWS.bat` (or `npm install && npm start`).
+- **Quick Run (Streamlit Test Bank Hub):** Double-click `RUN_HUB.bat` (or `pip install -r hub/requirements.txt && streamlit run hub/app.py`). See [`hub/README.md`](hub/README.md) for Streamlit Community Cloud deployment.
+- **Offline Desktop Sync:** Open **Question Bank → Sync Now** (or import `database/bank-sync.json` offline) and use **Settings → Progress Backup** to transfer or merge progress across devices.
+- **Run Automated Tests:** `npm test` and `python3 -m unittest discover -s tests -p "test_*.py"`
 - **Build Production Web Bundle:** `npm run build`
 - **Build Windows Installer & Portable `.exe`:** Double-click `BUILD_WINDOWS.bat` (or `npm install && npm run dist:win`).
 - **GitHub Releases:** Pushing a `v*` tag runs `npm test` and builds `AE-Reviewer-<ver>-Setup.exe` and `AE-Reviewer-<ver>-Portable.exe` via GitHub Actions on `windows-latest`, publishing them to GitHub Releases.

@@ -271,3 +271,41 @@ test('Desktop application icons exist and are non-empty', () => {
     assert.ok(stat.size > 500, `${rel} is unexpectedly small`);
   }
 });
+
+test('AppStore syncs cleanly from database/bank-sync.json while preserving custom items and progress', () => {
+  const manifestPath = path.join(repoRoot, 'database/bank-sync.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+  assert.equal(manifest.schemaVersion, 1);
+  assert.equal(manifest.questions.length, 379);
+
+  const testStore = new AppStore();
+  testStore.addCustomQuestion({
+    subjectId: 'math',
+    topic: 'Custom Topic',
+    question: 'What is 10 + 15?',
+    choices: ['25', '20', '30', '35'],
+    correctIndex: 0,
+  });
+  testStore.saveNote('MA001', 'Keep my note');
+  testStore.toggleFlag('MA001');
+
+  const syncRes = testStore.syncFromHubPayload(manifest, { sourceUrl: 'https://example.com/bank-sync.json' });
+  assert.equal(syncRes.ok, true);
+  assert.equal(syncRes.count, 379);
+  assert.equal(testStore.getSyncStatus().isSynced, true);
+  assert.equal(testStore.getAllQuestions().length, 380); // 379 synced + 1 custom preserved
+  assert.equal(testStore.getNote('MA001'), 'Keep my note');
+  assert.equal(testStore.isFlagged('MA001'), true);
+
+  // Exporting and merging progress backup works across devices
+  const backup = testStore.exportProgressBackup();
+  assert.equal(backup.type, 'ae-reviewer-progress-backup');
+
+  const secondDevice = new AppStore();
+  secondDevice.saveNote('AD001', 'Device 2 note');
+  const mergeRes = secondDevice.importProgressBackup(backup, { mode: 'merge' });
+  assert.equal(mergeRes.ok, true);
+  assert.equal(secondDevice.getNote('MA001'), 'Keep my note');
+  assert.equal(secondDevice.getNote('AD001'), 'Device 2 note');
+  assert.equal(secondDevice.isFlagged('MA001'), true);
+});

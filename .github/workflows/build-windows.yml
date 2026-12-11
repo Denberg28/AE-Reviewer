@@ -55,9 +55,10 @@ jobs:
             - **Portable (`AE-Reviewer-*-Portable.exe`)** — Standalone Windows x64 executable (no installation required)
 
             ### What's New in ${{ github.ref_name }}
-            - **About & Institutional License Page**: Added a formal **About** view below Settings with developer attribution (`Engr. Marlou T. Dy, MSc`), exclusive institutional license for **Aeronautical Academy of the Philippines (AAP), Inc.**, Antigravity Neon build info (2026), and system overview.
-            - **Security Hardening**: Replaced `Function()` in the AE Scientific Calculator with a pure recursive-descent math parser, removed `'unsafe-eval'` from CSP, enabled Electron renderer `sandbox: true` with navigation/popup blocking, added atomic local-store writes, and enforced 25 MB import size & prototype-pollution guards.
-            - **Randomized Answer Choices & Active Recall**: Balanced A–D answer distribution across all 379 items, choice shuffling enabled by default (and re-shuffled on retries/re-queues), **Think-First** mode (`Space`), Trouble Item detection, **Focus Next** & daily goal bar, **By Topic** results drill-down, inline memory cues, and fast keyboard scheduling (`1`–`4`).
+            - **Streamlit Test Bank Hub (`hub/`)**: Added a central White & Navy Streamlit repository app (`hub/app.py`, `RUN_HUB.bat`) to browse, audit A–D balance, manage/bulk-import questions (passcode-protected Admin Mode with optional atomic GitHub publishing), and distribute offline sync packs.
+            - **1-Click Offline Desktop Sync**: Added **Test Bank Hub Sync** in **Question Bank** (`Sync Now` over HTTPS/localhost via secure Electron IPC, plus offline `bank-sync.json` file auto-detection) that updates the bank without touching student progress, notes, flags, or custom questions.
+            - **Offline Progress Backup & Multi-Device Merge**: Added **Export Backup** / **Import & Merge** in **Settings** and a matching **Progress Transfer** inspector & two-device merger in the Streamlit Hub.
+            - **About Page & Security Hardening**: Includes the formal **About** view (`Engr. Marlou T. Dy, MSc` · exclusive license for `Aeronautical Academy of the Philippines (AAP), Inc.` · `Antigravity Neon`, 2026), pure recursive-descent calculator parser (zero `eval`/`Function`), strict CSP, and Electron `sandbox: true`.
 
             ### Included Blueprint & Tools
             - **6 Official PRC AELE Subjects (3-Day Blueprint)**: Mathematics (10%), Aerodynamics (25%), Aircraft Structures & Design (20%), Aircraft Construction, Repair & Modification (15%), Aircraft Power Plant (20%), and Engineering Economics, Management, Laws & Ethics (10%).
