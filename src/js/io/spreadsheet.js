@@ -70,7 +70,14 @@ export function uint8ArrayToBase64(bytes) {
  * Parses an imported Excel (.xlsx/.xls), CSV (.csv), or JSON (.json) dataset
  * — including AE-Prepware bank.json exports — into normalized AE Reviewer items.
  */
+const MAX_DATASET_BYTES = 25 * 1024 * 1024;
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 export function parseDatasetBuffer({ fileName = '', bytes, defaultSubjectId = null }) {
+  if (!bytes || bytes.byteLength > MAX_DATASET_BYTES) {
+    throw new Error('Dataset exceeds the 25 MB limit.');
+  }
+
   const ext = (fileName.split('.').pop() || '').toLowerCase();
 
   if (ext === 'json') {
@@ -123,7 +130,7 @@ export function parseDatasetBuffer({ fileName = '', bytes, defaultSubjectId = nu
       }
 
       let reference = String(item.reference || '').trim();
-      if (!reference && item.source && sourceCatalog[item.source]) {
+      if (!reference && item.source && Object.prototype.hasOwnProperty.call(sourceCatalog, item.source)) {
         const meta = sourceCatalog[item.source];
         reference = meta.title && meta.locator ? `${meta.title} (${meta.locator})` : (meta.title || item.source);
       }
@@ -144,8 +151,8 @@ export function parseDatasetBuffer({ fileName = '', bytes, defaultSubjectId = nu
     return { questions, skipped, format: 'JSON' };
   }
 
-  // Excel (.xlsx, .xls) or CSV (.csv)
-  const workbook = XLSX.read(bytes, { type: 'array' });
+  // Excel (.xlsx, .xls) or CSV (.csv) — disable formula/HTML cell evaluation
+  const workbook = XLSX.read(bytes, { type: 'array', cellFormula: false, cellHTML: false });
   const preferredSheet =
     workbook.SheetNames.find((n) => n.toLowerCase().includes('question')) ||
     workbook.SheetNames[0];
@@ -161,9 +168,12 @@ export function parseDatasetBuffer({ fileName = '', bytes, defaultSubjectId = nu
   let skipped = 0;
 
   for (const rawRow of rawRows) {
-    const row = {};
+    const row = Object.create(null);
     for (const [k, v] of Object.entries(rawRow)) {
-      row[normalizeKey(k)] = v;
+      const norm = normalizeKey(k);
+      if (norm && !FORBIDDEN_KEYS.has(norm)) {
+        row[norm] = v;
+      }
     }
 
     const qText = pickField(row, ['question', 'questionstem', 'stem', 'item', 'prompt']);

@@ -1,6 +1,7 @@
 import { store } from '../state.js';
 import { isElectronDesktop } from '../storage.js';
 import { showToast } from '../components/toast.js';
+import { escapeHtml } from '../utils.js';
 
 export async function renderPreferencesView(container) {
   const prefs = store.data.preferences;
@@ -170,7 +171,7 @@ export async function renderPreferencesView(container) {
 
           <div class="storage-info-box">
             <span class="meta-k">Local Data File</span>
-            <code class="storage-path">${storePath}</code>
+            <code class="storage-path">${escapeHtml(storePath)}</code>
             <p class="muted">All progress, notes, flags, and imported decks stay offline on your PC.</p>
           </div>
 

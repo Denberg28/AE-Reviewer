@@ -184,14 +184,41 @@ test('AppStore flags items missed 2+ times as Trouble items and surfaces recomme
   testStore.abandonSession();
 });
 
-test('AE scientific calculator evaluates arithmetic, trig (DEG/RAD), roots, powers, and rejects invalid input', () => {
+test('AE scientific calculator evaluates arithmetic, trig (DEG/RAD), roots, powers, unary ops, and rejects injection without eval', () => {
   assert.equal(evaluateAeExpression('0.5 * 1.225 * 40^2'), '980');
+  assert.equal(evaluateAeExpression('-5 + 3 * (2 + 4)'), '13');
+  assert.equal(evaluateAeExpression('2^3^2'), '512');
   assert.equal(evaluateAeExpression('sin(30)', { angleMode: 'DEG' }), '0.5');
   assert.equal(evaluateAeExpression('cos(60)', { angleMode: 'DEG' }), '0.5');
   assert.equal(evaluateAeExpression('sin(pi / 2)', { angleMode: 'RAD' }), '1');
-  assert.equal(evaluateAeExpression('sqrt(144) + log(100)'), '14');
+  assert.equal(evaluateAeExpression('sqrt(144) + log(100) + abs(-3)'), '17');
   assert.equal(evaluateAeExpression('process.exit(1)'), 'Error');
   assert.equal(evaluateAeExpression('window.alert(1)'), 'Error');
+  assert.equal(evaluateAeExpression('constructor.constructor("return 1")()'), 'Error');
+  assert.equal(evaluateAeExpression('1'.repeat(300)), 'Error');
+});
+
+test('Security posture: no eval/Function, strict CSP without unsafe-eval, Electron sandbox enabled, and About attribution present', () => {
+  const calcSrc = fs
+    .readFileSync(path.join(repoRoot, 'src/js/components/calculator.js'), 'utf-8')
+    .replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+  assert.ok(!/\bnew\s+Function\b|\bFunction\s*\(|\beval\s*\(/.test(calcSrc), 'calculator.js must not use eval/Function');
+
+  const htmlSrc = fs.readFileSync(path.join(repoRoot, 'src/index.html'), 'utf-8');
+  assert.ok(!htmlSrc.includes('unsafe-eval'), 'CSP must not allow unsafe-eval');
+  assert.ok(htmlSrc.includes('id="nav-about"'), 'About nav item must exist in index.html');
+
+  const mainSrc = fs.readFileSync(path.join(repoRoot, 'electron/main.cjs'), 'utf-8');
+  assert.match(mainSrc, /contextIsolation:\s*true/);
+  assert.match(mainSrc, /nodeIntegration:\s*false/);
+  assert.match(mainSrc, /sandbox:\s*true/);
+  assert.match(mainSrc, /setWindowOpenHandler/);
+
+  const aboutSrc = fs.readFileSync(path.join(repoRoot, 'src/js/views/about.js'), 'utf-8');
+  assert.ok(aboutSrc.includes('Engr. Marlou T. Dy, MSc'));
+  assert.ok(aboutSrc.includes('Aeronautical Academy of the Philippines (AAP), Inc.'));
+  assert.ok(aboutSrc.includes('Antigravity Neon'));
+  assert.ok(aboutSrc.includes('2026'));
 });
 
 test('Spreadsheet parser round-trips Excel workbooks and imports AE-Prepware bank.json payloads', () => {

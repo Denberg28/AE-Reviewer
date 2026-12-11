@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;" />
   <title>AE Reviewer</title>
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <link rel="stylesheet" href="./styles/main.css" />
@@ -72,6 +72,10 @@
           <button class="nav-item" data-view="preferences" id="nav-preferences">
             <span class="nav-icon" data-icon="settings"></span>
             <span class="nav-label">Settings</span>
+          </button>
+          <button class="nav-item" data-view="about" id="nav-about">
+            <span class="nav-icon" data-icon="info"></span>
+            <span class="nav-label">About</span>
           </button>
         </nav>
 

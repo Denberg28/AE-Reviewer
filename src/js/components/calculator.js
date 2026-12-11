@@ -1,49 +1,159 @@
 import { icon } from './icons.js';
 
 /**
- * Safe mathematical expression evaluator for AE engineering calculations.
- * Supports +, -, *, /, ^, parentheses, pi, e, and sin/cos/tan/sqrt/ln/log/abs.
+ * Safe recursive-descent mathematical expression evaluator for AE calculations.
+ * Zero eval() / Function() usage. Supports +, -, *, /, ^, parentheses, unary +/-,
+ * constants (pi, π, e), and functions (sin, cos, tan, sqrt, ln, log, abs).
  */
 export function evaluateAeExpression(raw, { angleMode = 'DEG' } = {}) {
   const input = String(raw || '').trim();
   if (!input) return '0';
+  if (input.length > 256) return 'Error';
 
-  // Allow only whitelisted math symbols and identifiers before transforming
-  if (!/^[0-9+\-*/^().\s,a-zA-Zπ]+$/.test(input)) return 'Error';
+  const allowedFns = new Set(['sin', 'cos', 'tan', 'sqrt', 'ln', 'log', 'abs']);
+  const tokens = [];
+  let i = 0;
 
-  const tokens = input.match(/[a-zA-Zπ]+/g) || [];
-  const allowed = new Set(['sin', 'cos', 'tan', 'sqrt', 'ln', 'log', 'abs', 'pi', 'π', 'e']);
-  for (const tok of tokens) {
-    if (!allowed.has(tok.toLowerCase())) return 'Error';
+  while (i < input.length) {
+    const ch = input[i];
+    if (/\s/.test(ch)) {
+      i += 1;
+      continue;
+    }
+    if (/[0-9.]/.test(ch)) {
+      let numStr = '';
+      let dotCount = 0;
+      while (i < input.length && /[0-9.]/.test(input[i])) {
+        if (input[i] === '.') dotCount += 1;
+        numStr += input[i];
+        i += 1;
+      }
+      if (dotCount > 1 || numStr === '.') return 'Error';
+      tokens.push({ type: 'num', value: Number(numStr) });
+      continue;
+    }
+    if (/[a-zA-Zπ]/.test(ch)) {
+      let id = '';
+      while (i < input.length && /[a-zA-Zπ]/.test(input[i])) {
+        id += input[i];
+        i += 1;
+      }
+      const lower = id === 'π' ? 'pi' : id.toLowerCase();
+      if (lower === 'pi') {
+        tokens.push({ type: 'num', value: Math.PI });
+      } else if (lower === 'e') {
+        tokens.push({ type: 'num', value: Math.E });
+      } else if (allowedFns.has(lower)) {
+        tokens.push({ type: 'fn', value: lower });
+      } else {
+        return 'Error';
+      }
+      continue;
+    }
+    if ('+-*/^()'.includes(ch)) {
+      tokens.push({ type: 'op', value: ch });
+      i += 1;
+      continue;
+    }
+    return 'Error';
   }
 
-  const jsExpr = input
-    .replace(/π/g, 'pi')
-    .replace(/\b(sin|cos|tan|sqrt|ln|log|abs|pi|e)\b/gi, (m) => m.toLowerCase())
-    .replace(/\^/g, '**');
-
+  let pos = 0;
+  const peek = () => tokens[pos] || null;
+  const consume = () => tokens[pos++];
   const scale = angleMode === 'DEG' ? Math.PI / 180 : 1;
 
+  function parseExpression() {
+    let left = parseTerm();
+    while (peek()?.type === 'op' && (peek().value === '+' || peek().value === '-')) {
+      const op = consume().value;
+      const right = parseTerm();
+      left = op === '+' ? left + right : left - right;
+    }
+    return left;
+  }
+
+  function parseTerm() {
+    let left = parsePower();
+    while (peek()?.type === 'op' && (peek().value === '*' || peek().value === '/')) {
+      const op = consume().value;
+      const right = parsePower();
+      left = op === '*' ? left * right : left / right;
+    }
+    return left;
+  }
+
+  function parsePower() {
+    let base = parseUnary();
+    if (peek()?.type === 'op' && peek().value === '^') {
+      consume();
+      const exp = parsePower(); // right-associative
+      base = Math.pow(base, exp);
+    }
+    return base;
+  }
+
+  function parseUnary() {
+    if (peek()?.type === 'op' && (peek().value === '+' || peek().value === '-')) {
+      const op = consume().value;
+      const val = parseUnary();
+      return op === '-' ? -val : val;
+    }
+    return parsePrimary();
+  }
+
+  function parsePrimary() {
+    const tok = peek();
+    if (!tok) throw new Error('Unexpected end');
+
+    if (tok.type === 'num') {
+      consume();
+      return tok.value;
+    }
+
+    if (tok.type === 'fn') {
+      const fnName = consume().value;
+      if (peek()?.type !== 'op' || peek().value !== '(') {
+        throw new Error('Expected (');
+      }
+      consume(); // '('
+      const arg = parseExpression();
+      if (peek()?.type !== 'op' || peek().value !== ')') {
+        throw new Error('Expected )');
+      }
+      consume(); // ')'
+      switch (fnName) {
+        case 'sin': return Math.sin(arg * scale);
+        case 'cos': return Math.cos(arg * scale);
+        case 'tan': return Math.tan(arg * scale);
+        case 'sqrt': return Math.sqrt(arg);
+        case 'ln': return Math.log(arg);
+        case 'log': return Math.log10(arg);
+        case 'abs': return Math.abs(arg);
+        default: throw new Error('Unknown function');
+      }
+    }
+
+    if (tok.type === 'op' && tok.value === '(') {
+      consume();
+      const val = parseExpression();
+      if (peek()?.type !== 'op' || peek().value !== ')') {
+        throw new Error('Expected )');
+      }
+      consume();
+      return val;
+    }
+
+    throw new Error('Unexpected token');
+  }
+
   try {
-    // eslint-disable-next-line no-new-func
-    const fn = Function(
-      'sin', 'cos', 'tan', 'sqrt', 'ln', 'log', 'abs', 'pi', 'e',
-      `"use strict"; return (${jsExpr});`
-    );
-    const val = fn(
-      (x) => Math.sin(x * scale),
-      (x) => Math.cos(x * scale),
-      (x) => Math.tan(x * scale),
-      Math.sqrt,
-      Math.log,
-      Math.log10,
-      Math.abs,
-      Math.PI,
-      Math.E
-    );
-    if (typeof val !== 'number' || !Number.isFinite(val)) return 'Error';
+    const val = parseExpression();
+    if (pos !== tokens.length || typeof val !== 'number' || !Number.isFinite(val)) {
+      return 'Error';
+    }
     const rounded = Math.round(val * 1e8) / 1e8;
-    return String(rounded);
+    return String(Object.is(rounded, -0) ? 0 : rounded);
   } catch {
     return 'Error';
   }

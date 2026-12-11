@@ -55,10 +55,9 @@ jobs:
             - **Portable (`AE-Reviewer-*-Portable.exe`)** — Standalone Windows x64 executable (no installation required)
 
             ### What's New in ${{ github.ref_name }}
-            - **Randomized Answer Choices**: Balanced A–D answer distribution across all 379 bundled items, choice shuffling enabled by default on every session, and fresh letter shuffling on retries and re-queued checks.
-            - **Cleaner, Direct UI**: Removed `RECALL` / `Smart Recall` header clutter and simplified labels, buttons, and prompts throughout the app.
-            - **Active Recall & Mastery Measures**: Added **Think-First mode** (`Space` to reveal choices), honest delayed-recovery tracking, **Trouble Item** (leech) detection, **Focus Next** weak-topic bar & daily goal tracker, **By Topic** results diagnosis with 1-click `Drill`, inline personal memory cues, and fast keyboard scheduling (`1`–`4` with auto-advance).
-            - **Workflow Fixes**: Fixed re-queue index shifting, fixed `Enter` skipping unanswered items, added `Next Unanswered` jump in the Question Grid, and expanded automated tests (11/11 passing).
+            - **About & Institutional License Page**: Added a formal **About** view below Settings with developer attribution (`Engr. Marlou T. Dy, MSc`), exclusive institutional license for **Aeronautical Academy of the Philippines (AAP), Inc.**, Antigravity Neon build info (2026), and system overview.
+            - **Security Hardening**: Replaced `Function()` in the AE Scientific Calculator with a pure recursive-descent math parser, removed `'unsafe-eval'` from CSP, enabled Electron renderer `sandbox: true` with navigation/popup blocking, added atomic local-store writes, and enforced 25 MB import size & prototype-pollution guards.
+            - **Randomized Answer Choices & Active Recall**: Balanced A–D answer distribution across all 379 items, choice shuffling enabled by default (and re-shuffled on retries/re-queues), **Think-First** mode (`Space`), Trouble Item detection, **Focus Next** & daily goal bar, **By Topic** results drill-down, inline memory cues, and fast keyboard scheduling (`1`–`4`).
 
             ### Included Blueprint & Tools
             - **6 Official PRC AELE Subjects (3-Day Blueprint)**: Mathematics (10%), Aerodynamics (25%), Aircraft Structures & Design (20%), Aircraft Construction, Repair & Modification (15%), Aircraft Power Plant (20%), and Engineering Economics, Management, Laws & Ethics (10%).
