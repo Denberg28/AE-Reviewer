@@ -33,7 +33,7 @@ export class SessionTimer {
 
   start() {
     if (this._intervalId) return;
-    this._intervalId = window.setInterval(() => {
+    this._intervalId = globalThis.setInterval(() => {
       if (this.paused) return;
       this.elapsedSeconds += 1;
       if (this.totalSeconds > 0) {
@@ -62,7 +62,7 @@ export class SessionTimer {
 
   stop() {
     if (this._intervalId) {
-      window.clearInterval(this._intervalId);
+      globalThis.clearInterval(this._intervalId);
       this._intervalId = null;
     }
   }

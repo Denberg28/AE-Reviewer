@@ -7,12 +7,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "For ρ = 1.2 kg/m³ and V = 50 m/s, what is dynamic pressure?",
     "choices": [
-      "1,500 Pa",
+      "750 Pa",
       "3,000 Pa",
-      "30 Pa",
-      "750 Pa"
+      "1,500 Pa",
+      "30 Pa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "q = ρV²/2 = 1.2×2500/2 = 1500 Pa."
   },
   {
@@ -23,12 +23,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "For q = 500 Pa, wing area 10 m² and CL = 0.8, what is lift?",
     "choices": [
-      "4,000 N",
-      "6,250 N",
+      "5,000 N",
       "400 N",
-      "5,000 N"
+      "4,000 N",
+      "6,250 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "L = qSCL = 500×10×0.8 = 4000 N."
   },
   {
@@ -39,12 +39,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "At fixed density, area and lift coefficient, doubling airspeed changes lift by what factor?",
     "choices": [
-      "4",
-      "2",
+      "0.5",
       "8",
-      "0.5"
+      "2",
+      "4"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Lift varies with V² under these fixed conditions, so (2V)²/V² = 4."
   },
   {
@@ -57,8 +57,8 @@
     "choices": [
       "360 N",
       "400 N",
-      "12,000 N",
-      "36 N"
+      "36 N",
+      "12,000 N"
     ],
     "correctIndex": 0,
     "explanation": "D = qSCD = 600×20×0.03 = 360 N."
@@ -71,12 +71,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "What most directly causes an aerodynamic stall on a conventional wing?",
     "choices": [
-      "Exceeding the critical angle of attack",
+      "Flying below one universal ground speed",
       "Reaching a fixed altitude",
       "Any reduction in engine power",
-      "Flying below one universal ground speed"
+      "Exceeding the critical angle of attack"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "A stall results when angle of attack exceeds the critical value and flow separation substantially reduces lift."
   },
   {
@@ -87,12 +87,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "What is Mach number?",
     "choices": [
-      "True airspeed divided by local speed of sound",
+      "Density divided by pressure",
       "Groundspeed divided by wind speed",
-      "Lift divided by drag",
-      "Density divided by pressure"
+      "True airspeed divided by local speed of sound",
+      "Lift divided by drag"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Mach number compares flow speed with the speed of sound at the local conditions."
   },
   {
@@ -103,12 +103,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "In steady, unaccelerated, level flight, lift is approximately equal to which force?",
     "choices": [
-      "Weight",
-      "Thrust",
       "Drag",
-      "Centrifugal force only"
+      "Centrifugal force only",
+      "Thrust",
+      "Weight"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "With no vertical acceleration and the usual near-horizontal thrust assumption, vertical forces balance: lift equals weight."
   },
   {
@@ -121,8 +121,8 @@
     "choices": [
       "2",
       "1",
-      "0.5",
-      "4"
+      "4",
+      "0.5"
     ],
     "correctIndex": 0,
     "explanation": "n = 1/cos φ. With cos 60° = 0.5, the load factor is 2."
@@ -135,12 +135,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "If load factor rises from 1 to 4 at unchanged configuration and weight, stall speed changes by what factor?",
     "choices": [
-      "2",
       "4",
+      "2",
       "0.5",
       "16"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Stall speed varies with √n, so √4 = 2."
   },
   {
@@ -151,12 +151,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "For an incompressible steady flow, if streamtube area halves, what happens to mean speed?",
     "choices": [
-      "It doubles",
-      "It halves",
+      "It becomes zero",
       "It stays constant",
-      "It becomes zero"
+      "It halves",
+      "It doubles"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Continuity gives AV = constant when density is constant, so halving A doubles V."
   },
   {
@@ -167,12 +167,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "Which response defines positive static longitudinal stability after a small pitch disturbance?",
     "choices": [
+      "A guarantee of no oscillations",
       "An initial pitching tendency toward the original equilibrium",
-      "Growing pitch divergence",
       "No initial restoring tendency",
-      "A guarantee of no oscillations"
+      "Growing pitch divergence"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Static stability concerns the initial restoring tendency. Damping and later oscillations concern dynamic stability."
   },
   {
@@ -183,12 +183,12 @@
     "reference": "NASA Glenn: Drag equation (Drag coefficient and reference area)",
     "question": "With other factors fixed, increasing aspect ratio generally does what to induced drag coefficient?",
     "choices": [
-      "Reduces it",
+      "Makes profile drag vanish",
       "Increases it",
-      "Makes it independent of lift",
-      "Makes profile drag vanish"
+      "Reduces it",
+      "Makes it independent of lift"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "CDi = CL²/(π e AR). A higher AR lowers induced drag coefficient when CL and e are fixed."
   },
   {
@@ -199,12 +199,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "At density 1.2 kg/m³ and speed 40 m/s, calculate dynamic pressure.",
     "choices": [
-      "960 Pa",
       "480 Pa",
+      "960 Pa",
       "1,920 Pa",
       "1,440 Pa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "q = ρV²/2 = 1.2×40²/2 = 960 Pa."
   },
   {
@@ -215,12 +215,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "A wing has S = 10 m², CL = 0.6 and q = 200 Pa. What is lift?",
     "choices": [
-      "1,200 N",
       "600 N",
       "2,400 N",
+      "1,200 N",
       "1,800 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "L = qSCL = 200×10×0.6 = 1,200 N."
   },
   {
@@ -231,12 +231,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "With q = 500 Pa, S = 10 m² and lift 2000 N, what CL is required?",
     "choices": [
-      "0.4",
-      "0.2",
       "0.8",
+      "0.2",
+      "0.4",
       "0.6"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "CL = L/(qS) = 2000/5000 = 0.4."
   },
   {
@@ -247,12 +247,12 @@
     "reference": "NASA Glenn: Drag equation (Drag coefficient and reference area)",
     "question": "At q = 200 Pa, S = 12 m² and CD = 0.04, what is drag?",
     "choices": [
-      "96 N",
+      "144 N",
       "48 N",
       "192 N",
-      "144 N"
+      "96 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "D = qSCD = 200×12×0.04 = 96 N."
   },
   {
@@ -263,12 +263,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "True airspeed is 68 m/s and local sound speed is 340 m/s. Find Mach number.",
     "choices": [
-      "0.2",
+      "0.3",
       "0.1",
       "0.4",
-      "0.3"
+      "0.2"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "M = V/a = 68/340 = 0.2."
   },
   {
@@ -280,9 +280,9 @@
     "question": "A rectangular wing has span 4 m and area 8 m². Find aspect ratio b²/S.",
     "choices": [
       "2",
-      "1",
       "4",
-      "3"
+      "3",
+      "1"
     ],
     "correctIndex": 0,
     "explanation": "AR = (4)²/8 = 2, a dimensionless geometric ratio."
@@ -296,8 +296,8 @@
     "question": "An aircraft weighs 4000 N and has 20 m² wing area. What is wing loading W/S?",
     "choices": [
       "200 N/m²",
-      "100 N/m²",
       "400 N/m²",
+      "100 N/m²",
       "300 N/m²"
     ],
     "correctIndex": 0,
@@ -311,12 +311,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "In steady incompressible flow, A1 = 4 m², V1 = 20 m/s and A2 = 2 m². Find V2.",
     "choices": [
+      "80 m/s",
       "40 m/s",
       "20 m/s",
-      "80 m/s",
       "60 m/s"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "A1V1 = A2V2, so V2 = 4×20/2 = 40 m/s."
   },
   {
@@ -327,12 +327,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "At density 1.2 kg/m³ and speed 50 m/s, calculate dynamic pressure.",
     "choices": [
-      "1,500 Pa",
       "750 Pa",
       "3,000 Pa",
-      "2,250 Pa"
+      "2,250 Pa",
+      "1,500 Pa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "q = ρV²/2 = 1.2×50²/2 = 1,500 Pa."
   },
   {
@@ -343,12 +343,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "A wing has S = 11 m², CL = 0.6 and q = 300 Pa. What is lift?",
     "choices": [
+      "2,970 N",
       "1,980 N",
-      "990 N",
       "3,960 N",
-      "2,970 N"
+      "990 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "L = qSCL = 300×11×0.6 = 1,980 N."
   },
   {
@@ -359,12 +359,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "With q = 500 Pa, S = 10 m² and lift 3000 N, what CL is required?",
     "choices": [
-      "0.6",
-      "0.3",
       "1.2",
-      "0.9"
+      "0.9",
+      "0.6",
+      "0.3"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "CL = L/(qS) = 3000/5000 = 0.6."
   },
   {
@@ -375,12 +375,12 @@
     "reference": "NASA Glenn: Drag equation (Drag coefficient and reference area)",
     "question": "At q = 300 Pa, S = 12 m² and CD = 0.04, what is drag?",
     "choices": [
-      "144 N",
-      "72 N",
       "288 N",
-      "216 N"
+      "144 N",
+      "216 N",
+      "72 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "D = qSCD = 300×12×0.04 = 144 N."
   },
   {
@@ -391,12 +391,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "True airspeed is 102 m/s and local sound speed is 340 m/s. Find Mach number.",
     "choices": [
-      "0.3",
-      "0.15",
       "0.6",
-      "0.45"
+      "0.45",
+      "0.3",
+      "0.15"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "M = V/a = 102/340 = 0.3."
   },
   {
@@ -408,9 +408,9 @@
     "question": "A rectangular wing has span 6 m and area 18 m². Find aspect ratio b²/S.",
     "choices": [
       "2",
-      "1",
+      "3",
       "4",
-      "3"
+      "1"
     ],
     "correctIndex": 0,
     "explanation": "AR = (6)²/18 = 2, a dimensionless geometric ratio."
@@ -423,12 +423,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "An aircraft weighs 6000 N and has 20 m² wing area. What is wing loading W/S?",
     "choices": [
-      "300 N/m²",
       "150 N/m²",
-      "600 N/m²",
-      "450 N/m²"
+      "450 N/m²",
+      "300 N/m²",
+      "600 N/m²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "W/S = 6000/20 = 300 N/m²."
   },
   {
@@ -439,12 +439,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "In steady incompressible flow, A1 = 4 m², V1 = 30 m/s and A2 = 2 m². Find V2.",
     "choices": [
-      "60 m/s",
       "30 m/s",
+      "60 m/s",
       "120 m/s",
       "90 m/s"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "A1V1 = A2V2, so V2 = 4×30/2 = 60 m/s."
   },
   {
@@ -455,12 +455,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "At density 1.2 kg/m³ and speed 60 m/s, calculate dynamic pressure.",
     "choices": [
+      "3,240 Pa",
       "2,160 Pa",
       "1,080 Pa",
-      "4,320 Pa",
-      "3,240 Pa"
+      "4,320 Pa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "q = ρV²/2 = 1.2×60²/2 = 2,160 Pa."
   },
   {
@@ -471,12 +471,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "A wing has S = 12 m², CL = 0.6 and q = 400 Pa. What is lift?",
     "choices": [
-      "2,880 N",
-      "1,440 N",
       "5,760 N",
-      "4,320 N"
+      "1,440 N",
+      "4,320 N",
+      "2,880 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "L = qSCL = 400×12×0.6 = 2,880 N."
   },
   {
@@ -487,12 +487,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "With q = 500 Pa, S = 10 m² and lift 4000 N, what CL is required?",
     "choices": [
-      "0.8",
       "0.4",
+      "0.8",
       "1.6",
       "1.2"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "CL = L/(qS) = 4000/5000 = 0.8."
   },
   {
@@ -504,9 +504,9 @@
     "question": "At q = 400 Pa, S = 12 m² and CD = 0.04, what is drag?",
     "choices": [
       "192 N",
-      "96 N",
+      "288 N",
       "384 N",
-      "288 N"
+      "96 N"
     ],
     "correctIndex": 0,
     "explanation": "D = qSCD = 400×12×0.04 = 192 N."
@@ -519,12 +519,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "True airspeed is 136 m/s and local sound speed is 340 m/s. Find Mach number.",
     "choices": [
-      "0.4",
       "0.2",
       "0.8",
+      "0.4",
       "0.6"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "M = V/a = 136/340 = 0.4."
   },
   {
@@ -535,12 +535,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "A rectangular wing has span 8 m and area 32 m². Find aspect ratio b²/S.",
     "choices": [
-      "2",
-      "1",
+      "3",
       "4",
-      "3"
+      "1",
+      "2"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "AR = (8)²/32 = 2, a dimensionless geometric ratio."
   },
   {
@@ -551,12 +551,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "An aircraft weighs 8000 N and has 20 m² wing area. What is wing loading W/S?",
     "choices": [
-      "400 N/m²",
       "200 N/m²",
       "800 N/m²",
-      "600 N/m²"
+      "600 N/m²",
+      "400 N/m²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "W/S = 8000/20 = 400 N/m²."
   },
   {
@@ -567,12 +567,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "In steady incompressible flow, A1 = 4 m², V1 = 40 m/s and A2 = 2 m². Find V2.",
     "choices": [
-      "80 m/s",
       "40 m/s",
       "160 m/s",
+      "80 m/s",
       "120 m/s"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "A1V1 = A2V2, so V2 = 4×40/2 = 80 m/s."
   },
   {
@@ -583,12 +583,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "At density 1.2 kg/m³ and speed 70 m/s, calculate dynamic pressure.",
     "choices": [
+      "5,880 Pa",
       "2,940 Pa",
       "1,470 Pa",
-      "5,880 Pa",
       "4,410 Pa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "q = ρV²/2 = 1.2×70²/2 = 2,940 Pa."
   },
   {
@@ -599,12 +599,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "A wing has S = 13 m², CL = 0.6 and q = 500 Pa. What is lift?",
     "choices": [
-      "3,900 N",
       "1,950 N",
+      "5,850 N",
       "7,800 N",
-      "5,850 N"
+      "3,900 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "L = qSCL = 500×13×0.6 = 3,900 N."
   },
   {
@@ -615,12 +615,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "With q = 500 Pa, S = 10 m² and lift 5000 N, what CL is required?",
     "choices": [
+      "2",
       "1",
       "0.5",
-      "2",
       "1.5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "CL = L/(qS) = 5000/5000 = 1."
   },
   {
@@ -632,9 +632,9 @@
     "question": "At q = 500 Pa, S = 12 m² and CD = 0.04, what is drag?",
     "choices": [
       "240 N",
-      "120 N",
+      "360 N",
       "480 N",
-      "360 N"
+      "120 N"
     ],
     "correctIndex": 0,
     "explanation": "D = qSCD = 500×12×0.04 = 240 N."
@@ -647,12 +647,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "True airspeed is 170 m/s and local sound speed is 340 m/s. Find Mach number.",
     "choices": [
-      "0.5",
       "0.25",
       "1",
+      "0.5",
       "0.75"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "M = V/a = 170/340 = 0.5."
   },
   {
@@ -664,8 +664,8 @@
     "question": "A rectangular wing has span 10 m and area 50 m². Find aspect ratio b²/S.",
     "choices": [
       "2",
-      "1",
       "4",
+      "1",
       "3"
     ],
     "correctIndex": 0,
@@ -680,8 +680,8 @@
     "question": "An aircraft weighs 10000 N and has 20 m² wing area. What is wing loading W/S?",
     "choices": [
       "500 N/m²",
-      "250 N/m²",
       "1,000 N/m²",
+      "250 N/m²",
       "750 N/m²"
     ],
     "correctIndex": 0,
@@ -695,12 +695,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "In steady incompressible flow, A1 = 4 m², V1 = 50 m/s and A2 = 2 m². Find V2.",
     "choices": [
-      "100 m/s",
+      "150 m/s",
       "50 m/s",
       "200 m/s",
-      "150 m/s"
+      "100 m/s"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "A1V1 = A2V2, so V2 = 4×50/2 = 100 m/s."
   },
   {
@@ -711,12 +711,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "At density 1.2 kg/m³ and speed 80 m/s, calculate dynamic pressure.",
     "choices": [
+      "5,760 Pa",
       "3,840 Pa",
-      "1,920 Pa",
       "7,680 Pa",
-      "5,760 Pa"
+      "1,920 Pa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "q = ρV²/2 = 1.2×80²/2 = 3,840 Pa."
   },
   {
@@ -727,12 +727,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "A wing has S = 14 m², CL = 0.6 and q = 600 Pa. What is lift?",
     "choices": [
+      "7,560 N",
       "5,040 N",
-      "2,520 N",
       "10,080 N",
-      "7,560 N"
+      "2,520 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "L = qSCL = 600×14×0.6 = 5,040 N."
   },
   {
@@ -743,12 +743,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "With q = 500 Pa, S = 10 m² and lift 6000 N, what CL is required?",
     "choices": [
-      "1.2",
       "0.6",
       "2.4",
-      "1.8"
+      "1.8",
+      "1.2"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "CL = L/(qS) = 6000/5000 = 1.2."
   },
   {
@@ -759,12 +759,12 @@
     "reference": "NASA Glenn: Drag equation (Drag coefficient and reference area)",
     "question": "At q = 600 Pa, S = 12 m² and CD = 0.04, what is drag?",
     "choices": [
-      "288 N",
-      "144 N",
       "576 N",
+      "144 N",
+      "288 N",
       "432 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "D = qSCD = 600×12×0.04 = 288 N."
   },
   {
@@ -775,12 +775,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "True airspeed is 204 m/s and local sound speed is 340 m/s. Find Mach number.",
     "choices": [
-      "0.6",
+      "0.9",
       "0.3",
       "1.2",
-      "0.9"
+      "0.6"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "M = V/a = 204/340 = 0.6."
   },
   {
@@ -791,12 +791,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "A rectangular wing has span 12 m and area 72 m². Find aspect ratio b²/S.",
     "choices": [
+      "3",
       "2",
       "1",
-      "4",
-      "3"
+      "4"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "AR = (12)²/72 = 2, a dimensionless geometric ratio."
   },
   {
@@ -807,12 +807,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "An aircraft weighs 12000 N and has 20 m² wing area. What is wing loading W/S?",
     "choices": [
-      "600 N/m²",
       "300 N/m²",
       "1,200 N/m²",
+      "600 N/m²",
       "900 N/m²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "W/S = 12000/20 = 600 N/m²."
   },
   {
@@ -823,12 +823,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "In steady incompressible flow, A1 = 4 m², V1 = 60 m/s and A2 = 2 m². Find V2.",
     "choices": [
+      "180 m/s",
       "120 m/s",
-      "60 m/s",
       "240 m/s",
-      "180 m/s"
+      "60 m/s"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "A1V1 = A2V2, so V2 = 4×60/2 = 120 m/s."
   },
   {
@@ -839,12 +839,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "At density 1.2 kg/m³ and speed 90 m/s, calculate dynamic pressure.",
     "choices": [
-      "4,860 Pa",
-      "2,430 Pa",
       "9,720 Pa",
-      "7,290 Pa"
+      "7,290 Pa",
+      "2,430 Pa",
+      "4,860 Pa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "q = ρV²/2 = 1.2×90²/2 = 4,860 Pa."
   },
   {
@@ -855,12 +855,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "A wing has S = 15 m², CL = 0.6 and q = 700 Pa. What is lift?",
     "choices": [
-      "6,300 N",
-      "3,150 N",
+      "9,450 N",
       "12,600 N",
-      "9,450 N"
+      "3,150 N",
+      "6,300 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "L = qSCL = 700×15×0.6 = 6,300 N."
   },
   {
@@ -871,12 +871,12 @@
     "reference": "NASA Glenn: Lift equation (Lift coefficient and dynamic pressure)",
     "question": "With q = 500 Pa, S = 10 m² and lift 7000 N, what CL is required?",
     "choices": [
-      "1.4",
-      "0.7",
       "2.8",
-      "2.1"
+      "2.1",
+      "0.7",
+      "1.4"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "CL = L/(qS) = 7000/5000 = 1.4."
   },
   {
@@ -887,12 +887,12 @@
     "reference": "NASA Glenn: Drag equation (Drag coefficient and reference area)",
     "question": "At q = 700 Pa, S = 12 m² and CD = 0.04, what is drag?",
     "choices": [
-      "336 N",
-      "168 N",
       "672 N",
-      "504 N"
+      "504 N",
+      "168 N",
+      "336 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "D = qSCD = 700×12×0.04 = 336 N."
   },
   {
@@ -904,9 +904,9 @@
     "question": "True airspeed is 238 m/s and local sound speed is 340 m/s. Find Mach number.",
     "choices": [
       "0.7",
-      "0.35",
+      "1.05",
       "1.4",
-      "1.05"
+      "0.35"
     ],
     "correctIndex": 0,
     "explanation": "M = V/a = 238/340 = 0.7."
@@ -919,12 +919,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "A rectangular wing has span 14 m and area 98 m². Find aspect ratio b²/S.",
     "choices": [
-      "2",
       "1",
-      "4",
-      "3"
+      "3",
+      "2",
+      "4"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "AR = (14)²/98 = 2, a dimensionless geometric ratio."
   },
   {
@@ -935,12 +935,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge (8083-25C) (Chapters 4–5: principles and aerodynamics of flight)",
     "question": "An aircraft weighs 14000 N and has 20 m² wing area. What is wing loading W/S?",
     "choices": [
-      "700 N/m²",
       "350 N/m²",
-      "1,400 N/m²",
-      "1,050 N/m²"
+      "1,050 N/m²",
+      "700 N/m²",
+      "1,400 N/m²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "W/S = 14000/20 = 700 N/m²."
   },
   {
@@ -953,8 +953,8 @@
     "choices": [
       "140 m/s",
       "70 m/s",
-      "280 m/s",
-      "210 m/s"
+      "210 m/s",
+      "280 m/s"
     ],
     "correctIndex": 0,
     "explanation": "A1V1 = A2V2, so V2 = 4×70/2 = 140 m/s."
@@ -967,12 +967,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "Magnetic heading is 300°. A fixed-card ADF indicates relative bearing 270° clockwise from the nose. Find the magnetic bearing TO the station (000°–359°).",
     "choices": [
-      "210°",
       "30°",
-      "270°",
-      "300°"
+      "300°",
+      "210°",
+      "270°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "MB TO = (MH + RB) modulo 360 = (300 + 270) modulo 360 = 210°. Heading and bearing use magnetic north; relative bearing uses the nose."
   },
   {
@@ -999,12 +999,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "Magnetic heading is 75°. A fixed-card ADF indicates relative bearing 310° clockwise from the nose. Find the magnetic bearing TO the station (000°–359°).",
     "choices": [
+      "75°",
       "25°",
       "205°",
-      "310°",
-      "75°"
+      "310°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "MB TO = (MH + RB) modulo 360 = (75 + 310) modulo 360 = 25°. Heading and bearing use magnetic north; relative bearing uses the nose."
   },
   {
@@ -1015,12 +1015,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "The magnetic bearing TO an NDB is 70°. What is the reciprocal magnetic bearing FROM the station (000°–359°)?",
     "choices": [
-      "250°",
       "70°",
       "160°",
-      "340°"
+      "340°",
+      "250°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Bearing FROM = (bearing TO + 180) modulo 360 = (70 + 180) modulo 360 = 250°. TO and FROM are reciprocal directions."
   },
   {
@@ -1047,12 +1047,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "The magnetic bearing TO an NDB is 355°. What is the reciprocal magnetic bearing FROM the station (000°–359°)?",
     "choices": [
-      "175°",
-      "355°",
       "85°",
+      "355°",
+      "175°",
       "265°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Bearing FROM = (bearing TO + 180) modulo 360 = (355 + 180) modulo 360 = 175°. TO and FROM are reciprocal directions."
   },
   {
@@ -1063,12 +1063,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "True heading is 95°, variation 7° E, and deviation 2° E. Convert TRUE to MAGNETIC to COMPASS heading. Find compass heading (000°–359°).",
     "choices": [
-      "86°",
-      "104°",
       "88°",
+      "104°",
+      "86°",
       "266°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "From true to magnetic subtract east variation, add west. From magnetic to compass subtract east deviation, add west. CH = (95 − (7) − (2)) modulo 360 = 86°. Wind correction is already included in the given heading."
   },
   {
@@ -1079,12 +1079,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "True heading is 350°, variation 12° W, and deviation 3° E. Convert TRUE to MAGNETIC to COMPASS heading. Find compass heading (000°–359°).",
     "choices": [
-      "359°",
       "341°",
-      "2°",
-      "179°"
+      "179°",
+      "359°",
+      "2°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "From true to magnetic subtract east variation, add west. From magnetic to compass subtract east deviation, add west. CH = (350 − (-12) − (3)) modulo 360 = 359°. Wind correction is already included in the given heading."
   },
   {
@@ -1095,12 +1095,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "True heading is 8°, variation 11° E, and deviation 4° W. Convert TRUE to MAGNETIC to COMPASS heading. Find compass heading (000°–359°).",
     "choices": [
+      "181°",
       "1°",
-      "15°",
       "357°",
-      "181°"
+      "15°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "From true to magnetic subtract east variation, add west. From magnetic to compass subtract east deviation, add west. CH = (8 − (11) − (-4)) modulo 360 = 1°. Wind correction is already included in the given heading."
   },
   {
@@ -1111,12 +1111,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "Desired TRUE course is 90°, TAS 100 kt, with wind 20 kt blowing directly FROM the LEFT of that course (no along-course component). Find true heading to hold the course, to 0.001° (000°–359.999°).",
     "choices": [
-      "78.463°",
-      "101.537°",
       "90°",
+      "101.537°",
+      "78.463°",
       "258.463°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Crab left into wind. Wind correction magnitude = asin(20/100). TH = (90 − asin(20/100) in degrees) modulo 360 = 78.463°. All directions are true; do not add variation."
   },
   {
@@ -1127,12 +1127,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "Desired TRUE course is 0°, TAS 120 kt, with wind 30 kt blowing directly FROM the LEFT of that course (no along-course component). Find true heading to hold the course, to 0.001° (000°–359.999°).",
     "choices": [
-      "345.522°",
-      "14.478°",
       "0°",
-      "165.522°"
+      "14.478°",
+      "165.522°",
+      "345.522°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Crab left into wind. Wind correction magnitude = asin(30/120). TH = (0 − asin(30/120) in degrees) modulo 360 = 345.522°. All directions are true; do not add variation."
   },
   {
@@ -1143,12 +1143,12 @@
     "reference": "FAA Pilot’s Handbook of Aeronautical Knowledge, Chapter 16 (Navigation: Magnetic Variation; Compass Deviation; Wind Triangle; ADF, figures 16-37 and 16-38. Original exercises, not FAA or PRC exam items.)",
     "question": "Desired TRUE course is 270°, TAS 150 kt, with wind 15 kt blowing directly FROM the LEFT of that course (no along-course component). Find true heading to hold the course, to 0.001° (000°–359.999°).",
     "choices": [
-      "264.261°",
-      "275.739°",
       "270°",
-      "84.261°"
+      "84.261°",
+      "264.261°",
+      "275.739°"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Crab left into wind. Wind correction magnitude = asin(15/150). TH = (270 − asin(15/150) in degrees) modulo 360 = 264.261°. All directions are true; do not add variation."
   },
   {
@@ -1159,12 +1159,12 @@
     "reference": "NASA Glenn: Compressible Area Ratio (Calorically perfect gas mass flow, sonic throat and area–Mach equations. Original exercises; SI units and ideal isentropic assumptions stated in each stem.)",
     "question": "Steady one-dimensional flow passes a nozzle throat at 6 kg/s. LOCAL throat density is 1.2 kg/m³ and LOCAL velocity 250 m/s. Find throat area in m².",
     "choices": [
+      "0.03 m²",
       "0.02 m²",
       "0.01 m²",
-      "0.04 m²",
-      "0.03 m²"
+      "0.04 m²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Continuity: A = mass flow/(local density × local velocity) = 6/(1.2 × 250) = 0.020 m². The given local values avoid confusing total with static conditions; sonic flow is not assumed."
   },
   {
@@ -1175,12 +1175,12 @@
     "reference": "NASA Glenn: Compressible Area Ratio (Calorically perfect gas mass flow, sonic throat and area–Mach equations. Original exercises; SI units and ideal isentropic assumptions stated in each stem.)",
     "question": "Steady one-dimensional flow passes a nozzle throat at 12 kg/s. LOCAL throat density is 1.5 kg/m³ and LOCAL velocity 400 m/s. Find throat area in m².",
     "choices": [
-      "0.02 m²",
-      "0.01 m²",
       "0.04 m²",
-      "0.03 m²"
+      "0.01 m²",
+      "0.03 m²",
+      "0.02 m²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Continuity: A = mass flow/(local density × local velocity) = 12/(1.5 × 400) = 0.020 m². The given local values avoid confusing total with static conditions; sonic flow is not assumed."
   },
   {
@@ -1191,12 +1191,12 @@
     "reference": "NASA Glenn: Compressible Area Ratio (Calorically perfect gas mass flow, sonic throat and area–Mach equations. Original exercises; SI units and ideal isentropic assumptions stated in each stem.)",
     "question": "Air (γ = 1.4, R = 287 J/(kg·K)) flows steadily through an ideal isentropic nozzle, CHOKED at its throat. TOTAL pressure is 500 kPa, TOTAL temperature 300 K, and mass flow 10 kg/s. Find sonic throat area in cm², to 0.001 cm².",
     "choices": [
-      "85.706 cm²",
-      "42.853 cm²",
       "171.412 cm²",
+      "42.853 cm²",
+      "85.706 cm²",
       "128.559 cm²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "At M = 1, mass flux = p0/√T0 × √(γ/R) × [2/(γ+1)]^[(γ+1)/(2(γ−1))] = 1166.779280 kg/(m²·s). Convert 500 kPa to 500000 Pa, then A* = 10/1166.779280 m² × 10000 = 85.706 cm²."
   },
   {
@@ -1208,8 +1208,8 @@
     "question": "Air (γ = 1.4, R = 287 J/(kg·K)) flows steadily through an ideal isentropic nozzle, CHOKED at its throat. TOTAL pressure is 400 kPa, TOTAL temperature 320 K, and mass flow 8 kg/s. Find sonic throat area in cm², to 0.001 cm².",
     "choices": [
       "88.517 cm²",
-      "44.258 cm²",
       "177.034 cm²",
+      "44.258 cm²",
       "132.775 cm²"
     ],
     "correctIndex": 0,
@@ -1223,12 +1223,12 @@
     "reference": "NASA Glenn: Compressible Area Ratio (Calorically perfect gas mass flow, sonic throat and area–Mach equations. Original exercises; SI units and ideal isentropic assumptions stated in each stem.)",
     "question": "Air (γ = 1.4) flows steadily and isentropically through a nozzle, sonic at its throat. At a SUPERSONIC station M = 2, area A = 0.05 m². Find sonic throat area A* in cm², to 0.001 cm².",
     "choices": [
-      "296.296 cm²",
       "148.148 cm²",
-      "592.593 cm²",
-      "444.444 cm²"
+      "444.444 cm²",
+      "296.296 cm²",
+      "592.593 cm²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "A/A* = (1/M){[2/(γ+1)][1+(γ−1)M²/2]}^[(γ+1)/(2(γ−1))] = 1.687500. A* = 0.05/1.687500 m² × 10000 = 296.296 cm². Area at a supersonic station exceeds sonic area."
   },
   {
@@ -1239,12 +1239,12 @@
     "reference": "NASA Glenn: Compressible Area Ratio (Calorically perfect gas mass flow, sonic throat and area–Mach equations. Original exercises; SI units and ideal isentropic assumptions stated in each stem.)",
     "question": "Air (γ = 1.4) flows steadily and isentropically through a nozzle, sonic at its throat. At a SUPERSONIC station M = 3, area A = 0.08 m². Find sonic throat area A* in cm², to 0.001 cm².",
     "choices": [
-      "188.921 cm²",
       "94.461 cm²",
-      "377.843 cm²",
-      "283.382 cm²"
+      "283.382 cm²",
+      "188.921 cm²",
+      "377.843 cm²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "A/A* = (1/M){[2/(γ+1)][1+(γ−1)M²/2]}^[(γ+1)/(2(γ−1))] = 4.234568. A* = 0.08/4.234568 m² × 10000 = 188.921 cm². Area at a supersonic station exceeds sonic area."
   },
   {
@@ -1255,12 +1255,12 @@
     "reference": "NASA Glenn: Compressible Area Ratio (Calorically perfect gas mass flow, sonic throat and area–Mach equations. Original exercises; SI units and ideal isentropic assumptions stated in each stem.)",
     "question": "For steady ideal isentropic air flow (γ = 1.4), total pressure is 600 kPa and total temperature 360 K. At a CHOKED sonic throat, find STATIC throat temperature, to 0.001 K.",
     "choices": [
-      "300 K",
       "150 K",
-      "600 K",
-      "450 K"
+      "450 K",
+      "300 K",
+      "600 K"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "T*/T0 = 2/(γ+1) = 1/1.2; T* = 360/1.2 = 300.000 K. Total and static properties are different."
   },
   {
@@ -1271,12 +1271,12 @@
     "reference": "NASA Glenn: Compressible Area Ratio (Calorically perfect gas mass flow, sonic throat and area–Mach equations. Original exercises; SI units and ideal isentropic assumptions stated in each stem.)",
     "question": "For steady ideal isentropic air flow (γ = 1.4), total pressure is 500 kPa and total temperature 300 K. At a CHOKED sonic throat, find STATIC throat pressure, to 0.001 kPa.",
     "choices": [
-      "264.141 kPa",
+      "396.211 kPa",
       "132.07 kPa",
-      "528.282 kPa",
-      "396.211 kPa"
+      "264.141 kPa",
+      "528.282 kPa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "p*/p0 = [2/(γ+1)]^[γ/(γ−1)] = (1/1.2)^3.5; p* = 500×(1/1.2)^3.5 = 264.141 kPa. Total and static properties are different."
   }
 ]

@@ -3435,3 +3435,159 @@ body:not(.is-electron) .win-desktop-only {
     grid-template-columns: 1fr;
   }
 }
+
+/* ======================== ACTIVE RECALL & WORKFLOW ENHANCEMENTS ======================== */
+
+.box-trouble {
+  background: var(--fail-bg);
+  color: var(--fail-text);
+  border: 1px solid var(--fail-border);
+}
+
+/* Think-First (Cover Choices) Curtain */
+.think-first-box {
+  border: 1.5px dashed var(--navy-300);
+  background: var(--navy-50);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.think-first-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.think-first-copy strong {
+  color: var(--navy-900);
+  font-size: 14.5px;
+}
+
+.think-first-copy span {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.think-first-box .btn kbd {
+  margin-left: 4px;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--white);
+}
+
+/* Feedback Header Actions & Inline Memory Cue */
+.exp-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-memory-cue,
+.review-cue {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 31, 68, 0.05);
+  border-left: 2.5px solid var(--navy-700);
+  font-size: 12.5px;
+  color: var(--navy-900);
+}
+
+.recall-btn kbd {
+  font-size: 10px;
+  min-width: 16px;
+  padding: 0 4px;
+  opacity: 0.72;
+}
+
+.recall-btn.active kbd {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--white);
+  opacity: 1;
+}
+
+/* Home Daily Goal Mini Bar & Focus Next Strip */
+.ret-goal-stat {
+  min-width: 118px;
+}
+
+.goal-mini-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--navy-100);
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.goal-mini-fill {
+  height: 100%;
+  background: var(--navy-900);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+.focus-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-50);
+  border: 1px solid var(--navy-200);
+}
+
+.focus-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--navy-900);
+}
+
+.focus-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+.focus-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Results By-Topic Weak-Spot Drill Rows */
+.topic-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topic-result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topic-result-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+

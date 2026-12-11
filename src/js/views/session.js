@@ -4,6 +4,7 @@ import { formatSeconds } from '../timer.js';
 import { icon } from '../components/icons.js';
 import { openCalculatorModal } from '../components/calculator.js';
 import { showToast } from '../components/toast.js';
+import { escapeHtml } from '../utils.js';
 
 let notePanelOpen = false;
 let paletteDrawerOpen = false;
@@ -45,6 +46,55 @@ function playTone(type) {
   }
 }
 
+export function handleSessionAnswerSelect(choiceIdx) {
+  const ses = store.activeSession;
+  if (!ses) return;
+  const isStudy = ses.mode === 'study';
+  const outcome = store.selectAnswer(choiceIdx);
+  if (outcome && isStudy) {
+    playTone(outcome.isCorrect ? 'correct' : 'incorrect');
+    if (outcome.recovered) {
+      showToast('Recovered! Scheduled for tomorrow.', 'success', 2000);
+    } else if (outcome.requeued) {
+      showToast('Missed — will repeat in 3 items.', 'info', 2200);
+    }
+  }
+}
+
+export function handleSessionConfidenceRate(rating) {
+  const ses = store.activeSession;
+  if (!ses || ses.mode !== 'study') return;
+  const currentIdx = ses.currentIndex;
+  store.rateMemoryConfidence(rating);
+
+  const msg =
+    rating === 'again'
+      ? 'Repeating soon.'
+      : rating === 'hard'
+        ? 'Review in 1 day.'
+        : rating === 'good'
+          ? 'Review in 3 days.'
+          : 'Mastered · 7 days.';
+  showToast(msg, 'info', 1600);
+
+  if (store.data.preferences.autoAdvanceOnRate && store.activeSession && currentIdx < store.activeSession.items.length - 1) {
+    store.goToQuestion(currentIdx + 1);
+  }
+}
+
+export function toggleSessionNotePanel(container) {
+  notePanelOpen = !notePanelOpen;
+  renderSessionView(container);
+  if (notePanelOpen) {
+    container.querySelector('#q-note-textarea')?.focus();
+  }
+}
+
+export function toggleSessionGridDrawer(container) {
+  paletteDrawerOpen = !paletteDrawerOpen;
+  renderSessionView(container);
+}
+
 export function updateSessionTimerDOM(snapshot) {
   const clockEl = document.getElementById('session-clock-value');
   const pillEl = document.getElementById('session-timer-pill');
@@ -76,16 +126,19 @@ export function renderSessionView(container) {
   const hintAlreadyUsed = eliminated.length >= 1;
   const isStudy = ses.mode === 'study';
   const showInstantFeedback = isStudy && store.data.preferences.instantFeedbackInStudy && isAnswered;
+  const choicesHidden = isStudy && ses.recallFirst && !ses.revealedChoices[idx] && !isAnswered;
   const isFlagged = store.isFlagged(q.id);
   const savedNote = store.getNote(q.id);
   const liveScore = store.getLiveScore();
   const snap = ses.timerSnapshot;
   const boxNum = store.getQuestionBox(q.id);
   const boxInfo = BOX_LABELS[boxNum] || BOX_LABELS[0];
+  const isTrouble = store.isTroubleItem(q.id);
   const rating = ses.confidenceRatings[idx] || null;
+  const nextUnansweredIdx = store.findNextUnansweredIndex(idx);
 
   if (lastRenderedQuestionId !== `${q.id}-${idx}`) {
-    notePanelOpen = Boolean(savedNote);
+    notePanelOpen = false;
     lastRenderedQuestionId = `${q.id}-${idx}`;
   }
 
@@ -113,19 +166,17 @@ export function renderSessionView(container) {
         <div class="session-progress-fill" style="width:${progressPct}%"></div>
       </div>
 
-      <!-- Minimal Single-Row Session Bar -->
+      <!-- Clean Single-Row Session Header -->
       <header class="session-topbar minimal-topbar">
         <div class="session-title-block">
-          <span class="mode-badge ${isStudy ? 'badge-study' : 'badge-exam'}">
-            ${ses.isSmartReview ? 'RECALL' : isStudy ? 'STUDY' : 'EXAM'}
-          </span>
-          <strong class="session-name">${ses.title}</strong>
+          ${!isStudy ? `<span class="mode-badge badge-exam">EXAM</span>` : ''}
+          <strong class="session-name">${escapeHtml(ses.title)}</strong>
           <span class="session-sep">&middot;</span>
           <span class="session-counter mono">${idx + 1} / ${ses.items.length}</span>
         </div>
 
         <div class="session-metrics-group">
-          <div class="live-score-inline" id="live-score-box" title="Live session score">
+          <div class="live-score-inline" id="live-score-box" title="Live score">
             ${isStudy ? `
               <span class="score-label">Score</span>
               <strong class="mono">${liveScore.correct}/${liveScore.answered}</strong>
@@ -138,16 +189,26 @@ export function renderSessionView(container) {
             `}
           </div>
 
-          <div class="timer-chip ${snap.paused ? 'timer-paused' : `timer-${snap.urgency}`}" id="session-timer-pill" title="${isCountdown ? 'Time Remaining' : 'Elapsed Time'}">
+          <div class="timer-chip ${snap.paused ? 'timer-paused' : `timer-${snap.urgency}`}" id="session-timer-pill" title="${isCountdown ? 'Time left' : 'Elapsed time'}">
             ${icon('clock')}
             <span class="mono" id="session-clock-value">${timerDisplay}</span>
           </div>
 
-          <button class="btn btn-ghost btn-xs ${paletteDrawerOpen ? 'active-btn' : ''}" id="btn-toggle-palette" title="Toggle question grid">
+          ${isStudy ? `
+            <button
+              class="btn btn-ghost btn-xs ${ses.recallFirst ? 'active-btn' : ''}"
+              id="btn-toggle-recall-first"
+              title="Hide choices until you think of the answer first"
+            >
+              ${ses.recallFirst ? 'Choices Hidden' : 'Think First'}
+            </button>
+          ` : ''}
+
+          <button class="btn btn-ghost btn-xs ${paletteDrawerOpen ? 'active-btn' : ''}" id="btn-toggle-palette" title="Question grid (G)">
             Grid
           </button>
 
-          <button class="btn btn-ghost btn-xs" id="btn-pause-timer" title="Pause or resume timer">
+          <button class="btn btn-ghost btn-xs" id="btn-pause-timer" title="Pause timer">
             ${snap.paused ? 'Resume' : 'Pause'}
           </button>
 
@@ -161,102 +222,127 @@ export function renderSessionView(container) {
         <div class="paused-overlay-card">
           <div class="paused-inner">
             <div class="paused-icon">${icon('pause')}</div>
-            <h2>Session Paused</h2>
-            <p>Timer paused and question hidden to maintain focus.</p>
+            <h2>Paused</h2>
+            <p>Timer paused. Question hidden.</p>
             <button class="btn btn-gold" id="btn-resume-overlay">${icon('play')} Resume</button>
           </div>
         </div>
       ` : `
         <div class="zen-layout ${paletteDrawerOpen ? 'drawer-open' : ''}">
           <!-- Centered Focused Question Column -->
-          <section class="zen-question-col" aria-label="Question Workspace">
+          <section class="zen-question-col" aria-label="Question">
             <div class="question-card zen-card">
               <div class="zen-meta-line">
                 <div class="zen-meta-left">
-                  <span class="zen-topic">${q.topic || (sub ? sub.name : '')}</span>
+                  <span class="zen-topic">${escapeHtml(q.topic || (sub ? sub.name : ''))}</span>
                   <span class="zen-dot">&middot;</span>
-                  <span class="zen-qid mono">${q.id}</span>
-                  <span class="source-badge">${q.sourceOrigin || (q.isCustom ? 'Custom' : 'AI')}</span>
+                  <span class="zen-qid mono">${escapeHtml(q.id)}</span>
+                  <span class="source-badge">${escapeHtml(q.sourceOrigin || (q.isCustom ? 'Custom' : 'AI'))}</span>
                   <span class="memory-pill ${boxInfo.cls}">${boxInfo.label}</span>
-                  ${q.isRequeued ? `<span class="memory-pill box-requeued">Recall Check</span>` : ''}
+                  ${isTrouble ? `<span class="memory-pill box-trouble" title="Missed multiple times">Trouble</span>` : ''}
+                  ${q.isRequeued ? `<span class="memory-pill box-requeued">Retry Check</span>` : ''}
                   ${answer?.retried ? `<span class="memory-pill box-retried">Retried</span>` : ''}
                 </div>
                 ${store.data.preferences.showReferences && q.reference ? `
-                  <span class="q-ref">${q.reference}</span>
+                  <span class="q-ref">${escapeHtml(q.reference)}</span>
                 ` : ''}
               </div>
 
-              <div class="question-stem zen-stem">${q.question}</div>
+              <div class="question-stem zen-stem">${escapeHtml(q.question)}</div>
 
-              <!-- Choices -->
-              <div class="choices-list" role="radiogroup" aria-label="Answer choices">
-                ${q.choices.map((choiceText, cIdx) => {
-                  const isEliminated = eliminated.includes(cIdx);
-                  const isSelected = isAnswered && answer.selectedIndex === cIdx;
-                  const isCorrectChoice = cIdx === q.correctIndex;
+              <!-- Think-First Curtain or Choices -->
+              ${choicesHidden ? `
+                <div class="think-first-box">
+                  <div class="think-first-copy">
+                    <strong>Think of the answer first.</strong>
+                    <span>Retrieve the formula or rule before checking choices.</span>
+                  </div>
+                  <button type="button" class="btn btn-navy btn-sm" id="btn-reveal-choices">
+                    Show Choices <kbd>Space</kbd>
+                  </button>
+                </div>
+              ` : `
+                <div class="choices-list" role="radiogroup" aria-label="Answer choices">
+                  ${q.choices.map((choiceText, cIdx) => {
+                    const isEliminated = eliminated.includes(cIdx);
+                    const isSelected = isAnswered && answer.selectedIndex === cIdx;
+                    const isCorrectChoice = cIdx === q.correctIndex;
 
-                  let stateClass = '';
-                  let statusIcon = '';
+                    let stateClass = '';
+                    let statusIcon = '';
 
-                  if (isEliminated) {
-                    stateClass = 'choice-eliminated';
-                  } else if (showInstantFeedback) {
-                    if (isCorrectChoice) {
-                      stateClass = 'choice-correct';
-                      statusIcon = `<span class="choice-indicator ind-correct">${icon('check')}</span>`;
-                    } else if (isSelected && !isCorrectChoice) {
-                      stateClass = 'choice-incorrect';
-                      statusIcon = `<span class="choice-indicator ind-incorrect">${icon('x')}</span>`;
-                    } else {
-                      stateClass = 'choice-muted';
+                    if (isEliminated) {
+                      stateClass = 'choice-eliminated';
+                    } else if (showInstantFeedback) {
+                      if (isCorrectChoice) {
+                        stateClass = 'choice-correct';
+                        statusIcon = `<span class="choice-indicator ind-correct">${icon('check')}</span>`;
+                      } else if (isSelected && !isCorrectChoice) {
+                        stateClass = 'choice-incorrect';
+                        statusIcon = `<span class="choice-indicator ind-incorrect">${icon('x')}</span>`;
+                      } else {
+                        stateClass = 'choice-muted';
+                      }
+                    } else if (isSelected) {
+                      stateClass = 'choice-selected';
+                      statusIcon = `<span class="choice-indicator ind-selected">Selected</span>`;
                     }
-                  } else if (isSelected) {
-                    stateClass = 'choice-selected';
-                    statusIcon = `<span class="choice-indicator ind-selected">Selected</span>`;
-                  }
 
-                  return `
-                    <button
-                      type="button"
-                      class="choice-btn ${stateClass}"
-                      data-choice-index="${cIdx}"
-                      ${isEliminated || (isStudy && isAnswered) ? 'disabled' : ''}
-                    >
-                      <span class="choice-letter">${letters[cIdx]}</span>
-                      <span class="choice-text">${choiceText}</span>
-                      ${isEliminated ? `<span class="choice-indicator ind-eliminated">Eliminated</span>` : statusIcon}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
+                    return `
+                      <button
+                        type="button"
+                        class="choice-btn ${stateClass}"
+                        data-choice-index="${cIdx}"
+                        ${isEliminated || (isStudy && isAnswered) ? 'disabled' : ''}
+                      >
+                        <span class="choice-letter">${letters[cIdx]}</span>
+                        <span class="choice-text">${escapeHtml(choiceText)}</span>
+                        ${isEliminated ? `<span class="choice-indicator ind-eliminated">Removed</span>` : statusIcon}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
 
-              <!-- Study Mode Feedback + Spaced Repetition Confidence Rating -->
+              <!-- Study Mode Feedback + Spaced Review Schedule -->
               ${showInstantFeedback ? `
                 <div class="explanation-box ${answer.isCorrect ? 'exp-correct' : 'exp-incorrect'}">
                   <div class="exp-header">
                     <div class="exp-status">
                       ${answer.isCorrect
-                        ? `${icon('check')} <strong>Correct</strong>`
-                        : `${icon('x')} <strong>Incorrect</strong> &mdash; Correct answer: <strong>${letters[q.correctIndex]}</strong>`}
+                        ? `${icon('check')} <strong>${answer.recovered ? 'Recovered' : 'Correct'}</strong>`
+                        : `${icon('x')} <strong>Wrong</strong> &mdash; Answer: <strong>${letters[q.correctIndex]}</strong>`}
                     </div>
-                    ${!answer.isCorrect && store.data.preferences.allowRetryInStudy ? `
-                      <button type="button" class="btn btn-xs btn-gold" id="btn-retry-inline">
-                        ${icon('retry')} Try Again
-                      </button>
-                    ` : ''}
+                    <div class="exp-head-actions">
+                      ${!answer.isCorrect && !savedNote ? `
+                        <button type="button" class="btn btn-xs btn-ghost" id="btn-add-cue-inline">
+                          ${icon('note')} Add Cue
+                        </button>
+                      ` : ''}
+                      ${!answer.isCorrect && store.data.preferences.allowRetryInStudy ? `
+                        <button type="button" class="btn btn-xs btn-gold" id="btn-retry-inline">
+                          ${icon('retry')} Try Again
+                        </button>
+                      ` : ''}
+                    </div>
                   </div>
                   ${q.explanation
-                    ? `<p class="exp-body">${q.explanation}</p>`
-                    : `<p class="exp-body">${q.choices[q.correctIndex]}</p>`}
+                    ? `<p class="exp-body">${escapeHtml(q.explanation)}</p>`
+                    : `<p class="exp-body">${escapeHtml(q.choices[q.correctIndex])}</p>`}
 
-                  <!-- Active Recall Memory Interval Selector -->
+                  ${savedNote ? `
+                    <div class="inline-memory-cue">
+                      <strong>Your cue:</strong> ${escapeHtml(savedNote)}
+                    </div>
+                  ` : ''}
+
                   <div class="recall-rating-bar">
-                    <span class="recall-prompt">Memory schedule:</span>
+                    <span class="recall-prompt">Next review:</span>
                     <div class="recall-btns">
-                      <button type="button" class="recall-btn ${rating === 'again' ? 'active' : ''}" data-rate="again">Again <span>Re-queue</span></button>
-                      <button type="button" class="recall-btn ${rating === 'hard' ? 'active' : ''}" data-rate="hard">Hard <span>1d</span></button>
-                      <button type="button" class="recall-btn ${rating === 'good' ? 'active' : ''}" data-rate="good">Good <span>3d</span></button>
-                      <button type="button" class="recall-btn ${rating === 'easy' ? 'active' : ''}" data-rate="easy">Easy <span>7d</span></button>
+                      <button type="button" class="recall-btn ${rating === 'again' ? 'active' : ''}" data-rate="again" title="Repeat soon (1)"><kbd>1</kbd> Again <span>Soon</span></button>
+                      <button type="button" class="recall-btn ${rating === 'hard' ? 'active' : ''}" data-rate="hard" title="Review in 1 day (2)"><kbd>2</kbd> Hard <span>1d</span></button>
+                      <button type="button" class="recall-btn ${rating === 'good' ? 'active' : ''}" data-rate="good" title="Review in 3 days (3)"><kbd>3</kbd> Good <span>3d</span></button>
+                      <button type="button" class="recall-btn ${rating === 'easy' ? 'active' : ''}" data-rate="easy" title="Review in 7 days (4)"><kbd>4</kbd> Easy <span>7d</span></button>
                     </div>
                   </div>
                 </div>
@@ -270,10 +356,10 @@ export function renderSessionView(container) {
                     class="btn btn-hint btn-sm"
                     id="btn-use-hint"
                     ${canUseHint ? '' : 'disabled'}
-                    title="Remove 1 incorrect answer (H)"
+                    title="Remove 1 wrong choice (H)"
                   >
                     ${icon('hint')}
-                    <span>${hintAlreadyUsed ? 'Hint Used' : 'Hint (-1 Wrong)'}</span>
+                    <span>${hintAlreadyUsed ? 'Hint Used' : 'Hint'}</span>
                   </button>
 
                   <button
@@ -293,7 +379,7 @@ export function renderSessionView(container) {
                     type="button"
                     class="btn btn-tool ${isFlagged ? 'active-flag' : ''}"
                     id="btn-flag-question"
-                    title="Flag for review (F)"
+                    title="Flag (F)"
                   >
                     ${icon('flag')}
                     <span>${isFlagged ? 'Flagged' : 'Flag'}</span>
@@ -303,10 +389,10 @@ export function renderSessionView(container) {
                     type="button"
                     class="btn btn-tool ${notePanelOpen || savedNote ? 'active-note' : ''}"
                     id="btn-toggle-note"
-                    title="Personal study note"
+                    title="Memory cue / note (N)"
                   >
                     ${icon('note')}
-                    <span>${savedNote ? 'Note' : 'Add Note'}</span>
+                    <span>${savedNote ? 'Cue' : 'Add Cue'}</span>
                   </button>
 
                   <button type="button" class="btn btn-tool" id="btn-open-calc" title="Calculator (Alt+C)">
@@ -315,27 +401,27 @@ export function renderSessionView(container) {
                 </div>
               </div>
 
-              <!-- Per-Question Study Notes -->
+              <!-- Per-Question Memory Cue / Note -->
               ${notePanelOpen ? `
                 <div class="note-drawer">
                   <div class="note-drawer-head">
-                    <label for="q-note-textarea"><strong>Study Note (${q.id})</strong></label>
+                    <label for="q-note-textarea"><strong>Memory Cue (${escapeHtml(q.id)})</strong></label>
                     <button type="button" class="btn btn-navy btn-xs" id="btn-save-note">Save</button>
                   </div>
                   <textarea
                     id="q-note-textarea"
                     class="note-textarea"
                     rows="2"
-                    placeholder="Add a brief memory cue or formula..."
-                  >${savedNote}</textarea>
+                    placeholder="Write a short formula, rule, or why you missed it..."
+                  >${escapeHtml(savedNote)}</textarea>
                 </div>
               ` : ''}
             </div>
 
-            <!-- Minimal Prev / Next Footer -->
+            <!-- Prev / Next Footer -->
             <div class="session-footer-nav">
               <button type="button" class="btn btn-ghost btn-sm" id="btn-prev-q" ${idx === 0 ? 'disabled' : ''}>
-                ${icon('arrowLeft')} Previous
+                ${icon('arrowLeft')} Prev
               </button>
               <button type="button" class="link-btn" id="btn-abandon-session">Exit</button>
               ${idx < ses.items.length - 1 ? `
@@ -344,7 +430,7 @@ export function renderSessionView(container) {
                 </button>
               ` : `
                 <button type="button" class="btn btn-gold btn-sm" id="btn-finish-bottom">
-                  ${icon('check')} Finish &amp; Score
+                  ${icon('check')} Finish
                 </button>
               `}
             </div>
@@ -352,12 +438,18 @@ export function renderSessionView(container) {
 
           <!-- Collapsible Question Palette Drawer -->
           ${paletteDrawerOpen ? `
-            <aside class="session-sidebar zen-drawer" aria-label="Question Navigator">
+            <aside class="session-sidebar zen-drawer" aria-label="Question Grid">
               <div class="palette-card">
                 <div class="palette-header">
                   <h3>Questions</h3>
                   <span class="palette-count">${liveScore.answered}/${ses.items.length}</span>
                 </div>
+
+                ${nextUnansweredIdx >= 0 && liveScore.answered < ses.items.length ? `
+                  <button type="button" class="btn btn-ghost btn-xs" id="btn-jump-unanswered" style="width:100%;">
+                    Next Unanswered (#${nextUnansweredIdx + 1})
+                  </button>
+                ` : ''}
 
                 <div class="palette-grid">
                   ${ses.items.map((item, i) => {
@@ -381,7 +473,7 @@ export function renderSessionView(container) {
                         type="button"
                         class="palette-item ${cls}"
                         data-jump-index="${i}"
-                        title="Question ${i + 1}${item.isRequeued ? ' (Recall Check)' : ''}"
+                        title="Item ${i + 1}${item.isRequeued ? ' (Retry Check)' : ''}"
                       >
                         ${i + 1}
                         ${flagged ? '<span class="pal-flag-dot"></span>' : ''}
@@ -403,41 +495,38 @@ export function renderSessionView(container) {
     </div>
   `;
 
+  // Think-First toggle & reveal
+  container.querySelector('#btn-toggle-recall-first')?.addEventListener('click', () => {
+    const enabled = store.toggleSessionRecallFirst();
+    showToast(enabled ? 'Think First on — choices hidden until revealed.' : 'Think First off.', 'info', 1800);
+  });
+
+  container.querySelector('#btn-reveal-choices')?.addEventListener('click', () => {
+    store.revealCurrentChoices();
+  });
+
   // Wire choices
   container.querySelectorAll('[data-choice-index]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const choiceIdx = Number(btn.dataset.choiceIndex);
-      const outcome = store.selectAnswer(choiceIdx);
-      if (outcome && isStudy) {
-        playTone(outcome.isCorrect ? 'correct' : 'incorrect');
-        if (outcome.requeued) {
-          showToast('Missed — re-queued in 3–4 items for active recall.', 'info', 2600);
-        }
-      }
+      handleSessionAnswerSelect(Number(btn.dataset.choiceIndex));
     });
   });
 
   // Spaced repetition confidence rating buttons
   container.querySelectorAll('[data-rate]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const r = btn.dataset.rate;
-      store.rateMemoryConfidence(r);
-      const msg =
-        r === 'again'
-          ? 'Re-queued in this session for immediate recall.'
-          : r === 'hard'
-            ? 'Scheduled to review again in 1 day.'
-            : r === 'good'
-              ? 'Scheduled to review again in 3 days.'
-              : 'Marked Mastered — review in 7 days.';
-      showToast(msg, 'info', 2000);
+      handleSessionConfidenceRate(btn.dataset.rate);
     });
   });
 
   // Toggle collapsible palette drawer
   container.querySelector('#btn-toggle-palette')?.addEventListener('click', () => {
-    paletteDrawerOpen = !paletteDrawerOpen;
-    renderSessionView(container);
+    toggleSessionGridDrawer(container);
+  });
+
+  container.querySelector('#btn-jump-unanswered')?.addEventListener('click', () => {
+    const target = store.findNextUnansweredIndex(idx);
+    if (target >= 0) store.goToQuestion(target);
   });
 
   // Hint
@@ -445,16 +534,16 @@ export function renderSessionView(container) {
     const res = store.useHintOnCurrent();
     if (res.ok) {
       playTone('hint');
-      showToast(`Hint: Choice ${res.letter} removed.`, 'gold');
+      showToast(`Removed ${res.letter}.`, 'gold', 1800);
     } else if (res.reason) {
-      showToast(res.reason, 'warning');
+      showToast(res.reason, 'warning', 1800);
     }
   });
 
   // Retry
   const handleRetry = () => {
     const res = store.retryCurrentQuestion();
-    if (res.ok) showToast('Question reset — try again to update your score.', 'info');
+    if (res.ok) showToast('Cleared. Try again.', 'info', 1600);
   };
   container.querySelector('#btn-retry-question')?.addEventListener('click', handleRetry);
   container.querySelector('#btn-retry-inline')?.addEventListener('click', handleRetry);
@@ -462,20 +551,28 @@ export function renderSessionView(container) {
   // Flag
   container.querySelector('#btn-flag-question')?.addEventListener('click', () => {
     const nowFlagged = store.toggleFlag(q.id);
-    showToast(nowFlagged ? `Flagged ${q.id}.` : `Unflagged ${q.id}.`, 'info');
+    showToast(nowFlagged ? 'Flagged.' : 'Unflagged.', 'info', 1600);
   });
 
-  // Notes
+  // Notes / Memory Cue
   container.querySelector('#btn-toggle-note')?.addEventListener('click', () => {
-    notePanelOpen = !notePanelOpen;
-    renderSessionView(container);
+    toggleSessionNotePanel(container);
+  });
+
+  container.querySelector('#btn-add-cue-inline')?.addEventListener('click', () => {
+    if (!notePanelOpen) {
+      toggleSessionNotePanel(container);
+    } else {
+      container.querySelector('#q-note-textarea')?.focus();
+    }
   });
 
   container.querySelector('#btn-save-note')?.addEventListener('click', () => {
     const textarea = container.querySelector('#q-note-textarea');
     if (textarea) {
       store.saveNote(q.id, textarea.value);
-      showToast('Note saved.', 'success');
+      notePanelOpen = false;
+      showToast('Cue saved.', 'success', 1600);
     }
   });
 
@@ -496,7 +593,7 @@ export function renderSessionView(container) {
     const unanswered = ses.items.length - liveScore.answered;
     if (unanswered > 0) {
       const proceed = window.confirm(
-        `You still have ${unanswered} unanswered item${unanswered === 1 ? '' : 's'}. Finish and grade now?`
+        `${unanswered} item${unanswered === 1 ? '' : 's'} unanswered. Finish now?`
       );
       if (!proceed) return;
     }
@@ -506,7 +603,7 @@ export function renderSessionView(container) {
   container.querySelector('#btn-finish-bottom')?.addEventListener('click', handleFinish);
 
   container.querySelector('#btn-abandon-session')?.addEventListener('click', () => {
-    if (window.confirm('Exit this session without generating a score report?')) {
+    if (window.confirm('Exit without saving a score report?')) {
       store.abandonSession();
     }
   });

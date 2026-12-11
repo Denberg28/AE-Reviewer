@@ -7,12 +7,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "If y = 3x² + 2x, what is dy/dx at x = 2?",
     "choices": [
+      "8",
       "14",
       "10",
-      "16",
-      "8"
+      "16"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "dy/dx = 6x + 2; at x = 2 this is 14."
   },
   {
@@ -23,12 +23,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Evaluate the definite integral of 2x from x = 0 to x = 3.",
     "choices": [
-      "9",
-      "6",
+      "18",
       "3",
-      "18"
+      "6",
+      "9"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "An antiderivative is x². Subtracting the endpoint values gives 9 − 0."
   },
   {
@@ -39,12 +39,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "A right triangle has opposite side 3 m and hypotenuse 5 m. What is sin θ?",
     "choices": [
-      "0.6",
       "0.8",
+      "0.75",
       "1.667",
-      "0.75"
+      "0.6"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Sine is opposite divided by hypotenuse: 3/5 = 0.6."
   },
   {
@@ -55,12 +55,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Solve 2x + 7 = 19.",
     "choices": [
+      "12",
       "6",
-      "13",
       "5",
-      "12"
+      "13"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Subtract 7 to obtain 2x = 12, then divide by 2."
   },
   {
@@ -103,12 +103,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "For y = e^(2x), which derivative is correct?",
     "choices": [
-      "2e^(2x)",
+      "e^x",
       "e^(2x)",
       "2x e^(2x)",
-      "e^x"
+      "2e^(2x)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "The chain rule multiplies the exponential by the derivative of 2x, which is 2."
   },
   {
@@ -119,12 +119,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Solve dy/dx = 4 with initial condition y(0) = 3.",
     "choices": [
-      "y = 4x + 3",
       "y = 3x + 4",
-      "y = 4x",
-      "y = 4x² + 3"
+      "y = 4x + 3",
+      "y = 4x² + 3",
+      "y = 4x"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Integrating a constant slope gives y = 4x + C. The initial condition makes C = 3."
   },
   {
@@ -135,12 +135,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "A velocity is v(t) = 3t² m/s. What is acceleration at t = 2 s?",
     "choices": [
-      "12 m/s²",
-      "6 m/s²",
+      "3 m/s²",
       "24 m/s²",
-      "3 m/s²"
+      "12 m/s²",
+      "6 m/s²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Acceleration is dv/dt = 6t, giving 12 m/s²."
   },
   {
@@ -151,12 +151,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "What is the distance between (0, 0) and (3, 4)?",
     "choices": [
-      "5",
-      "7",
+      "25",
       "1",
-      "25"
+      "5",
+      "7"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Use √(3² + 4²) = √25 = 5."
   },
   {
@@ -167,12 +167,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Find the determinant of the matrix with rows (2, 1) and (3, 4).",
     "choices": [
-      "5",
-      "11",
+      "−5",
       "8",
-      "−5"
+      "5",
+      "11"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "For a 2 × 2 matrix the determinant is ad − bc: 2×4 − 1×3 = 5."
   },
   {
@@ -183,12 +183,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "For x ≠ 1, simplify (x² − 1)/(x − 1).",
     "choices": [
-      "x + 1",
-      "x − 1",
       "x² + 1",
-      "1"
+      "x + 1",
+      "1",
+      "x − 1"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Factor the numerator into (x−1)(x+1), then cancel x−1. The restriction x ≠ 1 remains."
   },
   {
@@ -200,9 +200,9 @@
     "question": "For y = 3x² + 5x, evaluate dy/dx at x = 2.",
     "choices": [
       "17",
+      "25.5",
       "8.5",
-      "34",
-      "25.5"
+      "34"
     ],
     "correctIndex": 0,
     "explanation": "dy/dx = 2(3)x + 5. At x = 2, the result is 17."
@@ -215,12 +215,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Evaluate the integral of 3x from 0 to 2.",
     "choices": [
-      "6",
+      "9",
       "3",
-      "12",
-      "9"
+      "6",
+      "12"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Integrate to 3x²/2 and apply the limits: 3×2²/2 = 6."
   },
   {
@@ -232,9 +232,9 @@
     "question": "Solve 3x + 2 = 17.",
     "choices": [
       "5",
-      "2.5",
       "10",
-      "7.5"
+      "7.5",
+      "2.5"
     ],
     "correctIndex": 0,
     "explanation": "Subtract 2, then divide by 3: x = 5."
@@ -247,12 +247,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Find the slope through (0, 2) and (3, 8).",
     "choices": [
-      "2",
-      "1",
       "4",
-      "3"
+      "3",
+      "2",
+      "1"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Slope = (8−2)/(3−0) = 2."
   },
   {
@@ -263,12 +263,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Find the determinant of the 2×2 matrix with rows (2, 1) and (1, 3).",
     "choices": [
-      "5",
+      "7.5",
       "2.5",
       "10",
-      "7.5"
+      "5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Determinant = ad−bc = 2×3−1 = 5."
   },
   {
@@ -279,12 +279,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "With dy/dx = 3 and y(0) = 2, what is y(2)?",
     "choices": [
-      "8",
       "4",
       "16",
-      "12"
+      "12",
+      "8"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Integration gives y = 3x + 2; y(2) = 8."
   },
   {
@@ -295,12 +295,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "A right triangle has legs 6 m and 8 m. What is its hypotenuse?",
     "choices": [
-      "10 m",
       "5 m",
+      "10 m",
       "20 m",
       "15 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Pythagoras: √(6² + 8²) = 10 m."
   },
   {
@@ -311,12 +311,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Velocity is v(t) = 3t² m/s. What is acceleration at t = 2 s?",
     "choices": [
-      "12 m/s²",
+      "18 m/s²",
       "6 m/s²",
-      "24 m/s²",
-      "18 m/s²"
+      "12 m/s²",
+      "24 m/s²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "a(t) = dv/dt = 6t; a(2) = 12 m/s²."
   },
   {
@@ -327,12 +327,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "For y = 4x² + 5x, evaluate dy/dx at x = 3.",
     "choices": [
-      "29",
-      "14.5",
       "58",
-      "43.5"
+      "29",
+      "43.5",
+      "14.5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "dy/dx = 2(4)x + 5. At x = 3, the result is 29."
   },
   {
@@ -343,12 +343,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Evaluate the integral of 4x from 0 to 3.",
     "choices": [
-      "18",
+      "27",
       "9",
       "36",
-      "27"
+      "18"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Integrate to 4x²/2 and apply the limits: 4×3²/2 = 18."
   },
   {
@@ -359,12 +359,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Solve 4x + 3 = 27.",
     "choices": [
-      "6",
+      "9",
       "3",
-      "12",
-      "9"
+      "6",
+      "12"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Subtract 3, then divide by 4: x = 6."
   },
   {
@@ -376,9 +376,9 @@
     "question": "Find the slope through (0, 3) and (4, 11).",
     "choices": [
       "2",
-      "1",
+      "3",
       "4",
-      "3"
+      "1"
     ],
     "correctIndex": 0,
     "explanation": "Slope = (11−3)/(4−0) = 2."
@@ -391,12 +391,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Find the determinant of the 2×2 matrix with rows (3, 1) and (1, 4).",
     "choices": [
-      "11",
-      "5.5",
       "22",
-      "16.5"
+      "11",
+      "16.5",
+      "5.5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Determinant = ad−bc = 3×4−1 = 11."
   },
   {
@@ -407,12 +407,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "With dy/dx = 4 and y(0) = 3, what is y(3)?",
     "choices": [
-      "15",
-      "7.5",
       "30",
-      "22.5"
+      "22.5",
+      "15",
+      "7.5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Integration gives y = 4x + 3; y(3) = 15."
   },
   {
@@ -439,12 +439,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Velocity is v(t) = 4t² m/s. What is acceleration at t = 3 s?",
     "choices": [
-      "24 m/s²",
-      "12 m/s²",
       "48 m/s²",
-      "36 m/s²"
+      "36 m/s²",
+      "24 m/s²",
+      "12 m/s²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "a(t) = dv/dt = 8t; a(3) = 24 m/s²."
   },
   {
@@ -455,12 +455,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "For y = 5x² + 5x, evaluate dy/dx at x = 4.",
     "choices": [
-      "45",
-      "22.5",
+      "67.5",
       "90",
-      "67.5"
+      "45",
+      "22.5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "dy/dx = 2(5)x + 5. At x = 4, the result is 45."
   },
   {
@@ -471,12 +471,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Evaluate the integral of 5x from 0 to 4.",
     "choices": [
-      "40",
       "20",
-      "80",
-      "60"
+      "60",
+      "40",
+      "80"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Integrate to 5x²/2 and apply the limits: 5×4²/2 = 40."
   },
   {
@@ -487,12 +487,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Solve 5x + 4 = 39.",
     "choices": [
-      "7",
-      "3.5",
       "14",
-      "10.5"
+      "10.5",
+      "7",
+      "3.5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Subtract 4, then divide by 5: x = 7."
   },
   {
@@ -503,12 +503,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Find the slope through (0, 4) and (5, 14).",
     "choices": [
+      "3",
       "2",
       "1",
-      "4",
-      "3"
+      "4"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Slope = (14−4)/(5−0) = 2."
   },
   {
@@ -519,12 +519,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Find the determinant of the 2×2 matrix with rows (4, 1) and (1, 5).",
     "choices": [
-      "19",
-      "9.5",
+      "28.5",
       "38",
-      "28.5"
+      "9.5",
+      "19"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Determinant = ad−bc = 4×5−1 = 19."
   },
   {
@@ -535,12 +535,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "With dy/dx = 5 and y(0) = 4, what is y(4)?",
     "choices": [
-      "24",
-      "12",
       "48",
-      "36"
+      "24",
+      "36",
+      "12"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Integration gives y = 5x + 4; y(4) = 24."
   },
   {
@@ -552,8 +552,8 @@
     "question": "A right triangle has legs 12 m and 16 m. What is its hypotenuse?",
     "choices": [
       "20 m",
-      "10 m",
       "40 m",
+      "10 m",
       "30 m"
     ],
     "correctIndex": 0,
@@ -567,12 +567,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Velocity is v(t) = 5t² m/s. What is acceleration at t = 4 s?",
     "choices": [
-      "40 m/s²",
-      "20 m/s²",
+      "60 m/s²",
       "80 m/s²",
-      "60 m/s²"
+      "40 m/s²",
+      "20 m/s²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "a(t) = dv/dt = 10t; a(4) = 40 m/s²."
   },
   {
@@ -583,12 +583,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "For y = 6x² + 5x, evaluate dy/dx at x = 5.",
     "choices": [
-      "65",
-      "32.5",
+      "97.5",
       "130",
-      "97.5"
+      "65",
+      "32.5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "dy/dx = 2(6)x + 5. At x = 5, the result is 65."
   },
   {
@@ -600,9 +600,9 @@
     "question": "Evaluate the integral of 6x from 0 to 5.",
     "choices": [
       "75",
-      "37.5",
       "150",
-      "112.5"
+      "112.5",
+      "37.5"
     ],
     "correctIndex": 0,
     "explanation": "Integrate to 6x²/2 and apply the limits: 6×5²/2 = 75."
@@ -615,12 +615,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Solve 6x + 5 = 53.",
     "choices": [
+      "12",
       "8",
-      "4",
       "16",
-      "12"
+      "4"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Subtract 5, then divide by 6: x = 8."
   },
   {
@@ -631,12 +631,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Find the slope through (0, 5) and (6, 17).",
     "choices": [
-      "2",
       "1",
-      "4",
-      "3"
+      "2",
+      "3",
+      "4"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Slope = (17−5)/(6−0) = 2."
   },
   {
@@ -648,8 +648,8 @@
     "question": "Find the determinant of the 2×2 matrix with rows (5, 1) and (1, 6).",
     "choices": [
       "29",
-      "14.5",
       "58",
+      "14.5",
       "43.5"
     ],
     "correctIndex": 0,
@@ -663,12 +663,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "With dy/dx = 6 and y(0) = 5, what is y(5)?",
     "choices": [
-      "35",
+      "52.5",
       "17.5",
       "70",
-      "52.5"
+      "35"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Integration gives y = 6x + 5; y(5) = 35."
   },
   {
@@ -679,12 +679,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "A right triangle has legs 15 m and 20 m. What is its hypotenuse?",
     "choices": [
-      "25 m",
       "12.5 m",
+      "37.5 m",
       "50 m",
-      "37.5 m"
+      "25 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Pythagoras: √(15² + 20²) = 25 m."
   },
   {
@@ -695,12 +695,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Velocity is v(t) = 6t² m/s. What is acceleration at t = 5 s?",
     "choices": [
-      "60 m/s²",
       "30 m/s²",
+      "60 m/s²",
       "120 m/s²",
       "90 m/s²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "a(t) = dv/dt = 12t; a(5) = 60 m/s²."
   },
   {
@@ -712,9 +712,9 @@
     "question": "For y = 7x² + 5x, evaluate dy/dx at x = 6.",
     "choices": [
       "89",
+      "133.5",
       "44.5",
-      "178",
-      "133.5"
+      "178"
     ],
     "correctIndex": 0,
     "explanation": "dy/dx = 2(7)x + 5. At x = 6, the result is 89."
@@ -729,8 +729,8 @@
     "choices": [
       "126",
       "63",
-      "252",
-      "189"
+      "189",
+      "252"
     ],
     "correctIndex": 0,
     "explanation": "Integrate to 7x²/2 and apply the limits: 7×6²/2 = 126."
@@ -744,9 +744,9 @@
     "question": "Solve 7x + 6 = 69.",
     "choices": [
       "9",
-      "4.5",
+      "13.5",
       "18",
-      "13.5"
+      "4.5"
     ],
     "correctIndex": 0,
     "explanation": "Subtract 6, then divide by 7: x = 9."
@@ -760,9 +760,9 @@
     "question": "Find the slope through (0, 6) and (7, 20).",
     "choices": [
       "2",
-      "1",
       "4",
-      "3"
+      "3",
+      "1"
     ],
     "correctIndex": 0,
     "explanation": "Slope = (20−6)/(7−0) = 2."
@@ -775,12 +775,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Find the determinant of the 2×2 matrix with rows (6, 1) and (1, 7).",
     "choices": [
-      "41",
       "20.5",
+      "61.5",
       "82",
-      "61.5"
+      "41"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Determinant = ad−bc = 6×7−1 = 41."
   },
   {
@@ -793,8 +793,8 @@
     "choices": [
       "48",
       "24",
-      "96",
-      "72"
+      "72",
+      "96"
     ],
     "correctIndex": 0,
     "explanation": "Integration gives y = 7x + 6; y(6) = 48."
@@ -807,12 +807,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "A right triangle has legs 18 m and 24 m. What is its hypotenuse?",
     "choices": [
+      "45 m",
       "30 m",
       "15 m",
-      "60 m",
-      "45 m"
+      "60 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Pythagoras: √(18² + 24²) = 30 m."
   },
   {
@@ -823,12 +823,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Velocity is v(t) = 7t² m/s. What is acceleration at t = 6 s?",
     "choices": [
-      "84 m/s²",
       "42 m/s²",
-      "168 m/s²",
-      "126 m/s²"
+      "126 m/s²",
+      "84 m/s²",
+      "168 m/s²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "a(t) = dv/dt = 14t; a(6) = 84 m/s²."
   },
   {
@@ -839,12 +839,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "For y = 8x² + 5x, evaluate dy/dx at x = 7.",
     "choices": [
+      "175.5",
       "117",
-      "58.5",
       "234",
-      "175.5"
+      "58.5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "dy/dx = 2(8)x + 5. At x = 7, the result is 117."
   },
   {
@@ -855,12 +855,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Evaluate the integral of 8x from 0 to 7.",
     "choices": [
-      "196",
-      "98",
+      "294",
       "392",
-      "294"
+      "98",
+      "196"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Integrate to 8x²/2 and apply the limits: 8×7²/2 = 196."
   },
   {
@@ -871,12 +871,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Solve 8x + 7 = 87.",
     "choices": [
-      "10",
+      "15",
       "5",
       "20",
-      "15"
+      "10"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Subtract 7, then divide by 8: x = 10."
   },
   {
@@ -888,9 +888,9 @@
     "question": "Find the slope through (0, 7) and (8, 23).",
     "choices": [
       "2",
+      "3",
       "1",
-      "4",
-      "3"
+      "4"
     ],
     "correctIndex": 0,
     "explanation": "Slope = (23−7)/(8−0) = 2."
@@ -903,12 +903,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "Find the determinant of the 2×2 matrix with rows (7, 1) and (1, 8).",
     "choices": [
-      "55",
+      "82.5",
       "27.5",
-      "110",
-      "82.5"
+      "55",
+      "110"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Determinant = ad−bc = 7×8−1 = 55."
   },
   {
@@ -935,12 +935,12 @@
     "reference": "OpenStax Algebra and Trigonometry 2e (Equations, functions, trigonometry)",
     "question": "A right triangle has legs 21 m and 28 m. What is its hypotenuse?",
     "choices": [
-      "35 m",
+      "52.5 m",
       "17.5 m",
-      "70 m",
-      "52.5 m"
+      "35 m",
+      "70 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Pythagoras: √(21² + 28²) = 35 m."
   },
   {
@@ -951,12 +951,12 @@
     "reference": "OpenStax Calculus Volume 1 (Chapters 2–6: limits, derivatives, integration)",
     "question": "Velocity is v(t) = 8t² m/s. What is acceleration at t = 7 s?",
     "choices": [
-      "112 m/s²",
-      "56 m/s²",
+      "168 m/s²",
       "224 m/s²",
-      "168 m/s²"
+      "112 m/s²",
+      "56 m/s²"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "a(t) = dv/dt = 16t; a(7) = 112 m/s²."
   }
 ]

@@ -8,9 +8,9 @@
     "question": "Which process uses penetrant and developer to reveal surface-breaking discontinuities in a clean nonporous part?",
     "choices": [
       "Liquid penetrant inspection",
+      "Ultrasonic welding",
       "Eddy-current demagnetization",
-      "Brinell hardness testing",
-      "Ultrasonic welding"
+      "Brinell hardness testing"
     ],
     "correctIndex": 0,
     "explanation": "Liquid penetrant enters open surface flaws; developer helps draw it out to make indications visible."
@@ -23,12 +23,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "Magnetic particle inspection is suitable primarily for which material class?",
     "choices": [
-      "Ferromagnetic materials",
       "All plastics",
       "All aluminum alloys",
-      "Glass fibers"
+      "Glass fibers",
+      "Ferromagnetic materials"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "The method relies on a magnetic field and leakage at discontinuities in ferromagnetic material."
   },
   {
@@ -39,12 +39,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "What combination promotes galvanic corrosion?",
     "choices": [
-      "Dissimilar metals in electrical contact with an electrolyte",
-      "Identical dry plastics touching",
       "A dry isolated metal alone",
+      "Identical dry plastics touching",
+      "Dissimilar metals in electrical contact with an electrolyte",
       "Any two nonconductors without moisture"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "An electrically connected dissimilar-metal pair and electrolyte can form a galvanic cell."
   },
   {
@@ -55,12 +55,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Before drilling or cutting a structural repair, what should determine allowable limits and repair details?",
     "choices": [
+      "A guess based only on sheet color",
       "Applicable approved maintenance or repair data",
       "The fastest available internet video",
-      "Appearance of a different aircraft",
-      "A guess based only on sheet color"
+      "Appearance of a different aircraft"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Use applicable approved data such as the aircraft structural repair manual; generic guidance does not override aircraft-specific requirements."
   },
   {
@@ -71,12 +71,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "What is the principal reinforcing role of fibers in a fiber-reinforced polymer laminate?",
     "choices": [
-      "Carry much of the load along their direction",
-      "Provide only paint color",
       "Eliminate all directional properties",
-      "Melt during normal service"
+      "Melt during normal service",
+      "Carry much of the load along their direction",
+      "Provide only paint color"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Fibers provide high directional stiffness and strength; the matrix transfers load and protects the fibers."
   },
   {
@@ -87,12 +87,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "What is delamination in a composite laminate?",
     "choices": [
-      "Separation between laminate layers",
       "Uniform paint fading",
+      "Separation between laminate layers",
       "A designed bolt clearance",
       "Normal resin mixing"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Delamination is separation between plies and may reduce structural capacity without obvious surface damage."
   },
   {
@@ -103,12 +103,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Why is a torque wrench used when a specified fastener torque is required?",
     "choices": [
-      "To apply a controlled tightening torque",
       "To measure rivet electrical resistance",
+      "To measure sheet thickness",
       "To prove all cracks are absent",
-      "To measure sheet thickness"
+      "To apply a controlled tightening torque"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "A calibrated torque wrench controls the applied torque; specified lubrication and procedure affect the resulting preload."
   },
   {
@@ -119,12 +119,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "What is the main function of safety wire installed correctly on a suitable fastener?",
     "choices": [
-      "Resist loosening rotation",
+      "Restore stripped threads",
       "Increase bolt diameter",
       "Replace required torque",
-      "Restore stripped threads"
+      "Resist loosening rotation"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Safety wire is a locking device arranged to oppose loosening. It does not replace proper tightening or repair damaged threads."
   },
   {
@@ -136,9 +136,9 @@
     "question": "Why are cracks generally unacceptable stress raisers in a loaded aircraft structure?",
     "choices": [
       "They concentrate stress locally",
-      "They always reduce local stress to zero",
+      "They provide controlled lubrication",
       "They guarantee ductile behavior",
-      "They provide controlled lubrication"
+      "They always reduce local stress to zero"
     ],
     "correctIndex": 0,
     "explanation": "A crack tip causes a local stress concentration; crack growth must be evaluated with applicable limits and approved repair data."
@@ -151,12 +151,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "For a flush-riveted thin skin, countersinking versus dimpling should be chosen using what?",
     "choices": [
-      "Applicable repair data and material/thickness limits",
       "Only the technician’s preferred tool",
+      "Applicable repair data and material/thickness limits",
       "Only exterior paint color",
       "The largest available cutter"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Excessive countersinking can remove too much material. The repair data specify an appropriate method for the skin and fastener."
   },
   {
@@ -168,9 +168,9 @@
     "question": "What is traceability in aircraft material control?",
     "choices": [
       "Linking a part or material to its identity and required records",
-      "Sorting only by color",
+      "Using every unmarked offcut",
       "Removing all batch numbers",
-      "Using every unmarked offcut"
+      "Sorting only by color"
     ],
     "correctIndex": 0,
     "explanation": "Traceability connects identity, source and required acceptance documentation; appearance alone cannot establish airworthiness."
@@ -183,12 +183,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "What must happen after a repair before return to service?",
     "choices": [
-      "Required inspection and authorized documentation per applicable rules",
-      "Only repainting",
       "Only verbal approval by a passenger",
-      "Automatic acceptance because it fits"
+      "Only repainting",
+      "Automatic acceptance because it fits",
+      "Required inspection and authorized documentation per applicable rules"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "A completed physical repair still needs the prescribed inspections and authorized records. Applicable Philippine requirements govern local practice."
   },
   {
@@ -199,12 +199,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A hypothetical approved drawing specifies 4 fasteners in a straight row at 20 mm center-to-center pitch. What distance spans the first and last centers?",
     "choices": [
-      "60 mm",
-      "30 mm",
       "120 mm",
+      "30 mm",
+      "60 mm",
       "90 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "There are N−1 gaps: (4−1)×20 = 60 mm. This is drawing arithmetic, not a universal repair spacing rule."
   },
   {
@@ -215,12 +215,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "For a training example only, specified rivet shank length is grip + 1.5d. If grip = 2 mm and d = 4 mm, find shank length.",
     "choices": [
-      "8 mm",
-      "4 mm",
+      "12 mm",
       "16 mm",
-      "12 mm"
+      "4 mm",
+      "8 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "L = grip+1.5d = 2+1.5×4 = 8 mm. Actual fastener selection requires applicable approved data."
   },
   {
@@ -231,12 +231,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A rectangular aluminum sheet is 2 m long, 1 m wide and 1 mm thick. Using density 2700 kg/m³, find mass.",
     "choices": [
-      "5.4 kg",
       "2.7 kg",
-      "10.8 kg",
-      "8.1 kg"
+      "8.1 kg",
+      "5.4 kg",
+      "10.8 kg"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "m = ρLwt = 2700×2×1×0.001 = 5.4 kg. Assumes a uniform, unperforated sheet."
   },
   {
@@ -248,9 +248,9 @@
     "question": "In an idealized joint, 2000 N of shear is shared equally by 4 rivets. What is shear force per rivet?",
     "choices": [
       "500 N",
-      "250 N",
+      "750 N",
       "1,000 N",
-      "750 N"
+      "250 N"
     ],
     "correctIndex": 0,
     "explanation": "Ideal equal sharing gives F/N = 2000/4 = 500 N. Real joint distribution and allowable loads require approved analysis."
@@ -263,12 +263,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A hypothetical approved drawing specifies 5 fasteners in a straight row at 20 mm center-to-center pitch. What distance spans the first and last centers?",
     "choices": [
+      "120 mm",
       "80 mm",
       "40 mm",
-      "160 mm",
-      "120 mm"
+      "160 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "There are N−1 gaps: (5−1)×20 = 80 mm. This is drawing arithmetic, not a universal repair spacing rule."
   },
   {
@@ -279,12 +279,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "For a training example only, specified rivet shank length is grip + 1.5d. If grip = 3 mm and d = 4 mm, find shank length.",
     "choices": [
-      "9 mm",
-      "4.5 mm",
+      "13.5 mm",
       "18 mm",
-      "13.5 mm"
+      "4.5 mm",
+      "9 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "L = grip+1.5d = 3+1.5×4 = 9 mm. Actual fastener selection requires applicable approved data."
   },
   {
@@ -295,12 +295,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A rectangular aluminum sheet is 3 m long, 1 m wide and 1 mm thick. Using density 2700 kg/m³, find mass.",
     "choices": [
+      "12.15 kg",
       "8.1 kg",
       "4.05 kg",
-      "16.2 kg",
-      "12.15 kg"
+      "16.2 kg"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "m = ρLwt = 2700×3×1×0.001 = 8.1 kg. Assumes a uniform, unperforated sheet."
   },
   {
@@ -311,12 +311,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "In an idealized joint, 3000 N of shear is shared equally by 4 rivets. What is shear force per rivet?",
     "choices": [
-      "750 N",
       "375 N",
       "1,500 N",
-      "1,125 N"
+      "1,125 N",
+      "750 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Ideal equal sharing gives F/N = 3000/4 = 750 N. Real joint distribution and allowable loads require approved analysis."
   },
   {
@@ -327,12 +327,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A hypothetical approved drawing specifies 6 fasteners in a straight row at 20 mm center-to-center pitch. What distance spans the first and last centers?",
     "choices": [
-      "100 mm",
-      "50 mm",
+      "150 mm",
       "200 mm",
-      "150 mm"
+      "50 mm",
+      "100 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "There are N−1 gaps: (6−1)×20 = 100 mm. This is drawing arithmetic, not a universal repair spacing rule."
   },
   {
@@ -343,12 +343,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "For a training example only, specified rivet shank length is grip + 1.5d. If grip = 4 mm and d = 4 mm, find shank length.",
     "choices": [
+      "15 mm",
       "10 mm",
       "5 mm",
-      "20 mm",
-      "15 mm"
+      "20 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "L = grip+1.5d = 4+1.5×4 = 10 mm. Actual fastener selection requires applicable approved data."
   },
   {
@@ -361,8 +361,8 @@
     "choices": [
       "10.8 kg",
       "5.4 kg",
-      "21.6 kg",
-      "16.2 kg"
+      "16.2 kg",
+      "21.6 kg"
     ],
     "correctIndex": 0,
     "explanation": "m = ρLwt = 2700×4×1×0.001 = 10.8 kg. Assumes a uniform, unperforated sheet."
@@ -375,12 +375,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "In an idealized joint, 4000 N of shear is shared equally by 4 rivets. What is shear force per rivet?",
     "choices": [
-      "1,000 N",
-      "500 N",
       "2,000 N",
-      "1,500 N"
+      "500 N",
+      "1,500 N",
+      "1,000 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Ideal equal sharing gives F/N = 4000/4 = 1000 N. Real joint distribution and allowable loads require approved analysis."
   },
   {
@@ -391,12 +391,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A hypothetical approved drawing specifies 7 fasteners in a straight row at 20 mm center-to-center pitch. What distance spans the first and last centers?",
     "choices": [
-      "120 mm",
-      "60 mm",
       "240 mm",
-      "180 mm"
+      "120 mm",
+      "180 mm",
+      "60 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "There are N−1 gaps: (7−1)×20 = 120 mm. This is drawing arithmetic, not a universal repair spacing rule."
   },
   {
@@ -407,12 +407,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "For a training example only, specified rivet shank length is grip + 1.5d. If grip = 5 mm and d = 4 mm, find shank length.",
     "choices": [
-      "11 mm",
-      "5.5 mm",
       "22 mm",
-      "16.5 mm"
+      "5.5 mm",
+      "16.5 mm",
+      "11 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "L = grip+1.5d = 5+1.5×4 = 11 mm. Actual fastener selection requires applicable approved data."
   },
   {
@@ -423,12 +423,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A rectangular aluminum sheet is 5 m long, 1 m wide and 1 mm thick. Using density 2700 kg/m³, find mass.",
     "choices": [
-      "13.5 kg",
-      "6.75 kg",
       "27 kg",
-      "20.25 kg"
+      "20.25 kg",
+      "13.5 kg",
+      "6.75 kg"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "m = ρLwt = 2700×5×1×0.001 = 13.5 kg. Assumes a uniform, unperforated sheet."
   },
   {
@@ -455,12 +455,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A hypothetical approved drawing specifies 8 fasteners in a straight row at 20 mm center-to-center pitch. What distance spans the first and last centers?",
     "choices": [
-      "140 mm",
       "70 mm",
       "280 mm",
-      "210 mm"
+      "210 mm",
+      "140 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "There are N−1 gaps: (8−1)×20 = 140 mm. This is drawing arithmetic, not a universal repair spacing rule."
   },
   {
@@ -471,12 +471,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "For a training example only, specified rivet shank length is grip + 1.5d. If grip = 6 mm and d = 4 mm, find shank length.",
     "choices": [
-      "12 mm",
       "6 mm",
       "24 mm",
-      "18 mm"
+      "18 mm",
+      "12 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "L = grip+1.5d = 6+1.5×4 = 12 mm. Actual fastener selection requires applicable approved data."
   },
   {
@@ -487,12 +487,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A rectangular aluminum sheet is 6 m long, 1 m wide and 1 mm thick. Using density 2700 kg/m³, find mass.",
     "choices": [
-      "16.2 kg",
       "8.1 kg",
+      "24.3 kg",
       "32.4 kg",
-      "24.3 kg"
+      "16.2 kg"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "m = ρLwt = 2700×6×1×0.001 = 16.2 kg. Assumes a uniform, unperforated sheet."
   },
   {
@@ -503,12 +503,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "In an idealized joint, 6000 N of shear is shared equally by 4 rivets. What is shear force per rivet?",
     "choices": [
-      "1,500 N",
-      "750 N",
+      "2,250 N",
       "3,000 N",
-      "2,250 N"
+      "1,500 N",
+      "750 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Ideal equal sharing gives F/N = 6000/4 = 1500 N. Real joint distribution and allowable loads require approved analysis."
   },
   {
@@ -519,12 +519,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A hypothetical approved drawing specifies 9 fasteners in a straight row at 20 mm center-to-center pitch. What distance spans the first and last centers?",
     "choices": [
-      "160 mm",
+      "240 mm",
       "80 mm",
       "320 mm",
-      "240 mm"
+      "160 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "There are N−1 gaps: (9−1)×20 = 160 mm. This is drawing arithmetic, not a universal repair spacing rule."
   },
   {
@@ -535,12 +535,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "For a training example only, specified rivet shank length is grip + 1.5d. If grip = 7 mm and d = 4 mm, find shank length.",
     "choices": [
+      "26 mm",
       "13 mm",
       "6.5 mm",
-      "26 mm",
       "19.5 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "L = grip+1.5d = 7+1.5×4 = 13 mm. Actual fastener selection requires applicable approved data."
   },
   {
@@ -551,12 +551,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "A rectangular aluminum sheet is 7 m long, 1 m wide and 1 mm thick. Using density 2700 kg/m³, find mass.",
     "choices": [
-      "18.9 kg",
       "9.45 kg",
-      "37.8 kg",
-      "28.35 kg"
+      "28.35 kg",
+      "18.9 kg",
+      "37.8 kg"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "m = ρLwt = 2700×7×1×0.001 = 18.9 kg. Assumes a uniform, unperforated sheet."
   },
   {
@@ -567,12 +567,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "In an idealized joint, 7000 N of shear is shared equally by 4 rivets. What is shear force per rivet?",
     "choices": [
-      "1,750 N",
       "875 N",
       "3,500 N",
-      "2,625 N"
+      "2,625 N",
+      "1,750 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Ideal equal sharing gives F/N = 7000/4 = 1750 N. Real joint distribution and allowable loads require approved analysis."
   },
   {
@@ -600,8 +600,8 @@
     "question": "What does annealing commonly do to cold-worked metal?",
     "choices": [
       "Reduces hardness and restores ductility",
-      "Always doubles its density",
       "Eliminates every inclusion",
+      "Always doubles its density",
       "Makes every alloy ferromagnetic"
     ],
     "correctIndex": 0,
@@ -615,12 +615,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Why is correct alloy identification needed before heat treatment?",
     "choices": [
-      "Alloys require specific temperatures and procedures",
-      "All metals use identical treatment",
       "Only paint shade matters",
-      "All alloys melt at the same point"
+      "All alloys melt at the same point",
+      "All metals use identical treatment",
+      "Alloys require specific temperatures and procedures"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Heat treatment response depends on composition and prior condition, so the specified alloy process governs."
   },
   {
@@ -632,9 +632,9 @@
     "question": "What is work hardening in a ductile metal?",
     "choices": [
       "Increased strength or hardness from plastic deformation",
-      "Softening by removing paint",
+      "A chemical conversion to plastic",
       "Reduction of density by inspection",
-      "A chemical conversion to plastic"
+      "Softening by removing paint"
     ],
     "correctIndex": 0,
     "explanation": "Cold plastic deformation changes the dislocation structure and generally raises strength while reducing ductility."
@@ -647,12 +647,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "What does a material temper designation communicate?",
     "choices": [
-      "A defined material condition or treatment state",
-      "The aircraft paint code",
       "Only the sheet length",
-      "The fastener manufacturer address"
+      "A defined material condition or treatment state",
+      "The fastener manufacturer address",
+      "The aircraft paint code"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Temper describes the condition produced by specified mechanical or thermal treatment; it matters to material selection."
   },
   {
@@ -663,12 +663,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "Why must allowable corrosion removal limits be checked?",
     "choices": [
-      "Removal reduces remaining structural thickness",
       "All corrosion removal adds strength",
       "Any remaining thickness is acceptable",
-      "Limits only affect paint color"
+      "Limits only affect paint color",
+      "Removal reduces remaining structural thickness"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Blending or removal can reduce section capacity. The approved data control acceptable depth and subsequent action."
   },
   {
@@ -679,12 +679,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "What helps prevent moisture-driven corrosion during storage?",
     "choices": [
-      "Clean dry storage and specified protective measures",
       "Continuous saltwater exposure",
+      "Leaving dissimilar-metal debris in contact",
       "Removing every protective coating",
-      "Leaving dissimilar-metal debris in contact"
+      "Clean dry storage and specified protective measures"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Controlling contamination and moisture reduces corrosion exposure; follow prescribed storage protection."
   },
   {
@@ -695,12 +695,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "Which NDT method uses high-frequency sound to examine a part?",
     "choices": [
+      "Visual inspection alone",
       "Ultrasonic inspection",
       "Liquid penetrant inspection",
-      "Visual inspection alone",
       "Torque testing"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Ultrasonic inspection uses sound propagation and reflected signals. Interpretation requires suitable technique and training."
   },
   {
@@ -711,12 +711,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "Which inspection method can detect surface and near-surface flaws in conductive material using induced currents?",
     "choices": [
-      "Eddy-current inspection",
-      "Dye penetrant only",
       "Magnetic inspection of glass",
-      "A ruler measurement alone"
+      "A ruler measurement alone",
+      "Eddy-current inspection",
+      "Dye penetrant only"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Eddy-current inspection measures changes in induced electrical currents and requires conductive material."
   },
   {
@@ -727,12 +727,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "What must follow magnetic-particle inspection when residual magnetism is unacceptable?",
     "choices": [
-      "Specified demagnetization and verification",
-      "Automatic scrapping of every part",
+      "Painting without checking requirements",
       "Adding unapproved filler",
-      "Painting without checking requirements"
+      "Specified demagnetization and verification",
+      "Automatic scrapping of every part"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Residual magnetism can be detrimental; apply the specified demagnetization and check procedure when required."
   },
   {
@@ -743,12 +743,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "Why must penetrant inspection surfaces be cleaned properly?",
     "choices": [
-      "Contamination can block penetrant entry into flaws",
       "Oil makes every crack easier to see",
-      "Paint is required over every crack",
-      "Cleaning replaces required inspection"
+      "Cleaning replaces required inspection",
+      "Contamination can block penetrant entry into flaws",
+      "Paint is required over every crack"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Contamination or coatings can obscure openings and produce unreliable indications; preparation is essential."
   },
   {
@@ -759,12 +759,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "What does a borescope enable in inspection?",
     "choices": [
-      "Viewing areas with restricted direct access",
       "Measuring all stresses automatically",
+      "Viewing areas with restricted direct access",
       "Repairing a crack without tools",
       "Replacing every inspection requirement"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "A borescope provides visual access to otherwise difficult areas; it does not replace other required methods."
   },
   {
@@ -775,12 +775,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Why are drill chips removed before closing a structure?",
     "choices": [
-      "Loose debris can cause damage or interference",
-      "Chips are intentional reinforcement",
       "All chips dissolve in service",
-      "Debris never affects control systems"
+      "Loose debris can cause damage or interference",
+      "Debris never affects control systems",
+      "Chips are intentional reinforcement"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Tool and debris control helps prevent foreign-object damage, corrosion and mechanical interference."
   },
   {
@@ -791,12 +791,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "What is the purpose of deburring a drilled metal hole?",
     "choices": [
-      "Remove unwanted sharp edges and burrs",
-      "Remove all surrounding structural material",
       "Increase every hole by one size",
-      "Hide an oversized hole"
+      "Remove all surrounding structural material",
+      "Hide an oversized hole",
+      "Remove unwanted sharp edges and burrs"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Careful deburring removes sharp remnants without exceeding dimensional limits or damaging the part."
   },
   {
@@ -808,9 +808,9 @@
     "question": "Why must a drill be held in the specified alignment?",
     "choices": [
       "To control hole geometry and avoid skewed holes",
-      "To guarantee no inspection is needed",
+      "To change the alloy composition",
       "To eliminate required tooling",
-      "To change the alloy composition"
+      "To guarantee no inspection is needed"
     ],
     "correctIndex": 0,
     "explanation": "Misalignment can produce unacceptable hole geometry or damage. Applicable dimensions and practices still govern."
@@ -823,12 +823,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "What is a cleco-type temporary fastener used for?",
     "choices": [
-      "Holding aligned sheets temporarily during assembly",
-      "Permanent substitution for all structural rivets",
       "Measuring magnetic field strength",
-      "Repairing every enlarged hole"
+      "Repairing every enlarged hole",
+      "Permanent substitution for all structural rivets",
+      "Holding aligned sheets temporarily during assembly"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Temporary fasteners hold work in alignment until the specified permanent fastening is completed."
   },
   {
@@ -839,12 +839,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "What is the primary purpose of a doubler in an approved sheet-metal repair?",
     "choices": [
-      "Reinforce and transfer load around the repaired region",
       "Cover damage without carrying load",
+      "Guarantee original strength regardless of design",
       "Replace every inspection step",
-      "Guarantee original strength regardless of design"
+      "Reinforce and transfer load around the repaired region"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "A properly designed repair doubler provides a load path. Its dimensions and attachment require approved data."
   },
   {
@@ -855,12 +855,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "Why must structural fasteners be of the specified type and material?",
     "choices": [
-      "Strength, fit and compatibility depend on the specification",
       "All fasteners of equal color are equivalent",
+      "Strength, fit and compatibility depend on the specification",
       "Any longer fastener is automatically acceptable",
       "Only packaging style matters"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Fastener substitution can change joint strength, corrosion resistance and fit; use authorized specifications."
   },
   {
@@ -872,9 +872,9 @@
     "question": "What does a crack-stop hole by itself establish?",
     "choices": [
       "No automatic approval of the damaged structure",
-      "Permanent airworthiness in every case",
+      "Elimination of all future fatigue",
       "Full restoration of original section",
-      "Elimination of all future fatigue"
+      "Permanent airworthiness in every case"
     ],
     "correctIndex": 0,
     "explanation": "Any stop-drilling technique and subsequent disposition must follow applicable approved data; a hole alone proves no acceptability."
@@ -889,8 +889,8 @@
     "choices": [
       "Laminate strength and stiffness depend on ply orientation",
       "All composite plies are isotropic",
-      "Direction only changes surface gloss",
-      "Fiber direction is irrelevant under load"
+      "Fiber direction is irrelevant under load",
+      "Direction only changes surface gloss"
     ],
     "correctIndex": 0,
     "explanation": "Load-carrying capability depends on the layup, so the specified orientation and ply sequence must be preserved."
@@ -904,9 +904,9 @@
     "question": "Why are specified composite cure temperature and time controlled?",
     "choices": [
       "They affect the final resin and bond properties",
-      "Every resin cures identically at any temperature",
       "Curing only controls exterior color",
-      "Cure schedules replace surface preparation"
+      "Cure schedules replace surface preparation",
+      "Every resin cures identically at any temperature"
     ],
     "correctIndex": 0,
     "explanation": "Cure requirements are system-specific. Incomplete or improper curing can compromise mechanical properties."
@@ -919,12 +919,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Why is composite sanding dust controlled with suitable protection?",
     "choices": [
-      "Dust exposure and contamination require appropriate controls",
-      "Every composite dust is harmless",
+      "Protection is only needed outdoors",
       "Dust improves adhesive bonding automatically",
-      "Protection is only needed outdoors"
+      "Every composite dust is harmless",
+      "Dust exposure and contamination require appropriate controls"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Follow material safety data and workshop controls for dust collection, personal protection and contamination prevention."
   },
   {
@@ -935,12 +935,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Why must a measuring tool have suitable calibration status?",
     "choices": [
-      "Measurement decisions depend on known tool accuracy",
       "Calibration changes the part alloy",
       "Calibration removes every human error",
+      "Measurement decisions depend on known tool accuracy",
       "Any damaged tool is accurate after labeling"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Calibration and tool condition support reliable dimensional inspection; use a tool appropriate to the tolerance."
   },
   {
@@ -951,12 +951,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "When a part fails its applicable inspection limits, what is the correct disposition?",
     "choices": [
-      "Follow authorized rejection, repair or engineering disposition",
       "Install it if the color matches",
       "Erase identification and reuse it",
+      "Follow authorized rejection, repair or engineering disposition",
       "Ignore the limit after one successful flight"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Nonconforming parts require documented authorized disposition and must not be accepted solely by appearance."
   }
 ]

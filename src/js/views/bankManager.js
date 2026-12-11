@@ -3,6 +3,7 @@ import { store } from '../state.js';
 import { icon, subjectIcon } from '../components/icons.js';
 import { isElectronDesktop } from '../storage.js';
 import { showToast } from '../components/toast.js';
+import { escapeHtml } from '../utils.js';
 import {
   base64ToUint8Array,
   downloadExcelTemplate,
@@ -39,36 +40,34 @@ export function renderBankManagerView(container) {
     <div class="view-page bank-page">
       <div class="page-header">
         <div>
-          <h1 class="page-title">AE Question Bank &amp; Dataset Manager</h1>
-          <p class="page-subtitle">
-            Import instructor Excel spreadsheets (.xlsx/.csv) or AE-Prepware bank.json files, or export and manage your study bank.
-          </p>
+          <h1 class="page-title">Question Bank</h1>
+          <p class="page-subtitle">Import, export, or add questions.</p>
         </div>
         <div class="header-btn-group">
           <button class="btn btn-primary btn-sm" id="btn-download-template">
-            ${icon('download')} Download Excel Template (.xlsx)
+            ${icon('download')} Excel Template
           </button>
         </div>
       </div>
 
-      <!-- Import / Export Dataset Action Panel -->
+      <!-- Import / Export Panel -->
       <section class="panel-card io-panel">
         <div class="io-grid">
           <div class="io-block">
             <div class="io-block-head">
-              <strong>Import Dataset (Excel / CSV / JSON)</strong>
-              <span class="muted">Supports .xlsx, .xls, .csv, .json &amp; AE-Prepware bank.json</span>
+              <strong>Import</strong>
+              <span class="muted">.xlsx, .csv, .json</span>
             </div>
             <p class="io-desc">
-              Rows with a <code>Subject</code> column route automatically to their matching PRC AELE subject. Blank Subject cells import into <strong>${sub ? sub.name : 'selected subject'}</strong>.
+              Matches the <code>Subject</code> column automatically. Blank rows go to <strong>${escapeHtml(sub ? sub.shortName : 'this subject')}</strong>.
             </p>
             <div class="io-controls">
               <button class="btn btn-navy btn-sm" id="btn-import-dataset">
-                ${icon('upload')} Import Excel / CSV / JSON
+                ${icon('upload')} Import File
               </button>
               <label class="inline-check">
                 <input type="checkbox" id="chk-replace-mode" ${importReplaceMode ? 'checked' : ''} />
-                <span>Replace existing questions in affected subject(s)</span>
+                <span>Replace existing</span>
               </label>
               <input
                 type="file"
@@ -81,21 +80,21 @@ export function renderBankManagerView(container) {
 
           <div class="io-block">
             <div class="io-block-head">
-              <strong>Export Question Bank</strong>
-              <span class="muted">Compatible with the Excel upload template</span>
+              <strong>Export</strong>
+              <span class="muted">Excel or JSON backup</span>
             </div>
             <p class="io-desc">
-              Export <strong>${sub ? sub.shortName : ''}</strong> (${subjectQuestions.length} items) or the entire AE database (${all.length} items) for editing in Microsoft Excel or backup.
+              Save <strong>${escapeHtml(sub ? sub.shortName : '')}</strong> (${subjectQuestions.length}) or all subjects (${all.length}).
             </p>
             <div class="io-controls">
               <button class="btn btn-ghost btn-sm" id="btn-export-sub-xlsx" ${subjectQuestions.length === 0 ? 'disabled' : ''}>
-                ${icon('download')} Export ${sub?.shortName} (.xlsx)
+                ${icon('download')} ${escapeHtml(sub?.shortName || '')} (.xlsx)
               </button>
               <button class="btn btn-ghost btn-sm" id="btn-export-all-xlsx" ${all.length === 0 ? 'disabled' : ''}>
-                ${icon('download')} Export All (.xlsx)
+                ${icon('download')} All (.xlsx)
               </button>
               <button class="btn btn-ghost btn-sm" id="btn-export-all-json" ${all.length === 0 ? 'disabled' : ''}>
-                ${icon('download')} Export JSON
+                ${icon('download')} JSON
               </button>
             </div>
           </div>
@@ -112,8 +111,8 @@ export function renderBankManagerView(container) {
               class="bank-sub-tab ${s.id === selectedSubject ? 'active' : ''}"
               data-bank-sub="${s.id}"
             >
-              <strong>${s.shortName}</strong>
-              <span class="bank-sub-count">${s.weight}% &middot; ${count} ${count === 1 ? 'item' : 'items'}</span>
+              <strong>${escapeHtml(s.shortName)}</strong>
+              <span class="bank-sub-count">${s.weight}% &middot; ${count}</span>
             </button>
           `;
         }).join('')}
@@ -125,34 +124,34 @@ export function renderBankManagerView(container) {
           <div class="panel-head">
             <div style="display:flex;align-items:center;gap:8px;">
               <span class="sub-icon-inline">${subjectIcon(selectedSubject)}</span>
-              <h2>Add Question to ${sub ? sub.shortName : ''}</h2>
+              <h2>Add Question</h2>
             </div>
-            <span class="muted">PRC weight: ${sub?.weight}%</span>
+            <span class="muted">${escapeHtml(sub?.shortName || '')}</span>
           </div>
 
           <form id="add-question-form" class="bank-form">
             <div class="form-row-2">
               <div class="form-group">
                 <label class="form-label" for="bq-topic">Topic</label>
-                <input type="text" id="bq-topic" class="form-input" placeholder="e.g., Compressible Flow, Beam Bending, PD 1570" />
+                <input type="text" id="bq-topic" class="form-input" placeholder="e.g., Compressible Flow, Beams" />
               </div>
               <div class="form-group">
-                <label class="form-label" for="bq-ref">Reference / Locator (Optional)</label>
-                <input type="text" id="bq-ref" class="form-input" placeholder="e.g., NASA Glenn / FAA-H-8083 / PD 1570" />
+                <label class="form-label" for="bq-ref">Reference (optional)</label>
+                <input type="text" id="bq-ref" class="form-input" placeholder="e.g., NASA Glenn / PD 1570" />
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="bq-question">Question Stem</label>
-              <textarea id="bq-question" class="form-textarea" rows="3" placeholder="Enter the multiple-choice question..." required></textarea>
+              <label class="form-label" for="bq-question">Question</label>
+              <textarea id="bq-question" class="form-textarea" rows="3" placeholder="Enter question..." required></textarea>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Answer Choices (Choice D optional for 3-choice items)</label>
+              <label class="form-label">Choices (mark correct answer)</label>
               <div class="choice-inputs">
                 ${[0, 1, 2, 3].map((i) => `
                   <div class="choice-input-row">
-                    <label class="radio-correct" title="Mark ${letters[i]} as correct answer">
+                    <label class="radio-correct" title="Mark ${letters[i]} as answer">
                       <input type="radio" name="bq-correct" value="${i}" ${i === 0 ? 'checked' : ''} />
                       <span>${letters[i]}</span>
                     </label>
@@ -160,7 +159,7 @@ export function renderBankManagerView(container) {
                       type="text"
                       id="bq-choice-${i}"
                       class="form-input"
-                      placeholder="Choice ${letters[i]}${i === 3 ? ' (Optional)' : ''}"
+                      placeholder="Choice ${letters[i]}${i === 3 ? ' (optional)' : ''}"
                       ${i < 2 ? 'required' : ''}
                     />
                   </div>
@@ -169,12 +168,12 @@ export function renderBankManagerView(container) {
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="bq-explanation">Explanation (Optional)</label>
-              <textarea id="bq-explanation" class="form-textarea" rows="2" placeholder="Explain the formula, principle, or statute..."></textarea>
+              <label class="form-label" for="bq-explanation">Explanation (optional)</label>
+              <textarea id="bq-explanation" class="form-textarea" rows="2" placeholder="Formula, rule, or reason..."></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary">
-              ${icon('plus')} Add to ${sub?.shortName} Bank
+              ${icon('plus')} Add Question
             </button>
           </form>
         </section>
@@ -183,14 +182,14 @@ export function renderBankManagerView(container) {
         <section class="panel-card">
           <div class="panel-head">
             <div>
-              <h2>${sub?.name} (${subjectQuestions.length} loaded)</h2>
+              <h2>${escapeHtml(sub?.name || '')} (${subjectQuestions.length})</h2>
             </div>
             <div class="header-btn-group">
               ${subjectQuestions.length > 0 ? `
-                <button class="btn btn-danger btn-xs" id="btn-clear-subject">Clear Subject</button>
+                <button class="btn btn-danger btn-xs" id="btn-clear-subject">Clear</button>
               ` : ''}
               ${store.data.deletedDefaultIds.length > 0 ? `
-                <button class="btn btn-ghost btn-xs" id="btn-restore-defaults">Restore Default AE Bank</button>
+                <button class="btn btn-ghost btn-xs" id="btn-restore-defaults">Restore Defaults</button>
               ` : ''}
             </div>
           </div>
@@ -201,8 +200,8 @@ export function renderBankManagerView(container) {
                 type="text"
                 id="bank-filter-input"
                 class="form-input"
-                placeholder="Filter ${subjectQuestions.length} questions by keyword, topic, or ID..."
-                value="${bankSearch.replace(/"/g, '&quot;')}"
+                placeholder="Filter by keyword, topic, or ID..."
+                value="${escapeHtml(bankSearch)}"
               />
               ${totalPages > 1 ? `
                 <div class="pager-controls">
@@ -218,21 +217,21 @@ export function renderBankManagerView(container) {
             ${pageItems.length === 0 ? `
               <div class="empty-state">
                 ${subjectQuestions.length === 0
-                  ? `This subject is currently blank (0 questions). Download the Excel Template above, add your questions, and click <strong>Import Excel / CSV / JSON</strong>.`
-                  : 'No questions matched your filter.'}
+                  ? 'No questions in this subject. Import a file or add one on the left.'
+                  : 'No matching questions.'}
               </div>
             ` : pageItems.map((q, idx) => `
               <div class="bank-q-row">
                 <div class="bank-q-main">
                   <div class="q-tags">
-                    <span class="q-id-badge">${q.id}</span>
-                    <span class="q-topic-badge">${q.topic}</span>
-                    <span class="source-badge">${q.sourceOrigin || (q.isCustom ? 'Custom' : 'AI')}</span>
+                    <span class="q-id-badge">${escapeHtml(q.id)}</span>
+                    <span class="q-topic-badge">${escapeHtml(q.topic)}</span>
+                    <span class="source-badge">${escapeHtml(q.sourceOrigin || (q.isCustom ? 'Custom' : 'AI'))}</span>
                   </div>
-                  <p class="bank-q-text">${pageStart + idx + 1}. ${q.question}</p>
-                  <div class="bank-q-ans">Correct: <strong>${letters[q.correctIndex] || 'A'}.</strong> ${q.choices[q.correctIndex]}</div>
+                  <p class="bank-q-text">${pageStart + idx + 1}. ${escapeHtml(q.question)}</p>
+                  <div class="bank-q-ans">Answer: <strong>${letters[q.correctIndex] || 'A'}.</strong> ${escapeHtml(q.choices[q.correctIndex])}</div>
                 </div>
-                <button class="icon-btn danger" data-del-q="${q.id}" title="Delete question" aria-label="Delete ${q.id}">
+                <button class="icon-btn danger" data-del-q="${escapeHtml(q.id)}" title="Delete" aria-label="Delete ${escapeHtml(q.id)}">
                   ${icon('trash')}
                 </button>
               </div>
@@ -254,7 +253,7 @@ export function renderBankManagerView(container) {
 
   container.querySelector('#btn-download-template')?.addEventListener('click', async () => {
     const ok = await downloadExcelTemplate();
-    if (ok) showToast('AE-Reviewer-Template.xlsx downloaded.', 'success');
+    if (ok) showToast('Template downloaded.', 'success');
   });
 
   container.querySelector('#chk-replace-mode')?.addEventListener('change', (e) => {
@@ -270,11 +269,7 @@ export function renderBankManagerView(container) {
       });
 
       if (questions.length === 0) {
-        showToast(
-          `No valid questions found in ${fileName}. Check that Question, Choice A/B, and Correct Answer (A–D) columns are filled.`,
-          'warning',
-          4500
-        );
+        showToast(`No valid questions found in ${fileName}.`, 'warning', 4000);
         return;
       }
 
@@ -287,12 +282,12 @@ export function renderBankManagerView(container) {
       }
       bankPage = 1;
       showToast(
-        `Imported ${added} question${added === 1 ? '' : 's'} from ${format}${skipped > 0 ? ` (${skipped} row${skipped === 1 ? '' : 's'} skipped)` : ''}.`,
+        `Imported ${added} from ${format}${skipped > 0 ? ` (${skipped} skipped)` : ''}.`,
         'success',
-        4000
+        3500
       );
     } catch (err) {
-      showToast(`Import failed: ${err.message}`, 'warning', 4500);
+      showToast(`Import failed: ${err.message}`, 'warning', 4000);
     }
   };
 
@@ -320,17 +315,17 @@ export function renderBankManagerView(container) {
   container.querySelector('#btn-export-sub-xlsx')?.addEventListener('click', async () => {
     const safeName = (sub?.shortName || selectedSubject).replace(/[^a-zA-Z0-9_-]+/g, '-');
     const ok = await exportQuestionsToExcel(subjectQuestions, `AE-${safeName}-Dataset.xlsx`);
-    if (ok) showToast(`Exported ${subjectQuestions.length} ${sub?.shortName} questions to Excel.`, 'success');
+    if (ok) showToast(`Exported ${subjectQuestions.length} items.`, 'success');
   });
 
   container.querySelector('#btn-export-all-xlsx')?.addEventListener('click', async () => {
     const ok = await exportQuestionsToExcel(all, 'AE-Full-Question-Bank.xlsx');
-    if (ok) showToast(`Exported ${all.length} total questions to Excel.`, 'success');
+    if (ok) showToast(`Exported ${all.length} items.`, 'success');
   });
 
   container.querySelector('#btn-export-all-json')?.addEventListener('click', async () => {
     const ok = await exportQuestionsToJson(all, 'AE-Full-Question-Bank.json');
-    if (ok) showToast(`Exported ${all.length} total questions to JSON.`, 'success');
+    if (ok) showToast(`Exported ${all.length} items.`, 'success');
   });
 
   container.querySelector('#add-question-form')?.addEventListener('submit', (e) => {
@@ -343,7 +338,7 @@ export function renderBankManagerView(container) {
     const choices = rawChoices.filter(Boolean);
     const correctIndex = Number(container.querySelector('input[name="bq-correct"]:checked')?.value || 0);
     if (correctIndex >= choices.length) {
-      showToast('Selected correct answer letter cannot be an empty choice.', 'warning');
+      showToast('Correct answer cannot be empty.', 'warning');
       return;
     }
 
@@ -357,7 +352,7 @@ export function renderBankManagerView(container) {
       correctIndex,
       explanation,
     });
-    showToast(`Question added to ${sub?.name}.`, 'success');
+    showToast('Question added.', 'success');
   });
 
   const filterInput = container.querySelector('#bank-filter-input');
@@ -386,23 +381,23 @@ export function renderBankManagerView(container) {
   container.querySelectorAll('[data-del-q]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.delQ;
-      if (window.confirm(`Remove question ${id} from ${sub?.name}?`)) {
+      if (window.confirm(`Delete ${id}?`)) {
         store.deleteQuestion(id);
-        showToast(`Question ${id} removed.`, 'info');
+        showToast('Deleted.', 'info');
       }
     });
   });
 
   container.querySelector('#btn-clear-subject')?.addEventListener('click', () => {
-    if (window.confirm(`Clear all ${subjectQuestions.length} questions from ${sub?.name} so it starts blank?`)) {
+    if (window.confirm(`Clear all ${subjectQuestions.length} items from ${sub?.name}?`)) {
       store.clearSubjectQuestions(selectedSubject);
       bankPage = 1;
-      showToast(`${sub?.name} cleared to blank questionnaire.`, 'info');
+      showToast('Subject cleared.', 'info');
     }
   });
 
   container.querySelector('#btn-restore-defaults')?.addEventListener('click', () => {
     store.restoreDefaultQuestions();
-    showToast('Default AE foundation question bank restored.', 'success');
+    showToast('Defaults restored.', 'success');
   });
 }

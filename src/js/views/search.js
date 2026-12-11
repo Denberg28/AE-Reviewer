@@ -2,10 +2,11 @@ import { SUBJECTS, getSubjectById } from '../../data/subjects.js';
 import { store } from '../state.js';
 import { icon } from '../components/icons.js';
 import { showToast } from '../components/toast.js';
+import { escapeHtml } from '../utils.js';
 
 let searchQuery = '';
 let searchSubject = 'all';
-let searchTag = 'all'; // 'all' | 'flagged' | 'missed' | 'noted'
+let searchTag = 'all'; // 'all' | 'trouble' | 'missed' | 'flagged' | 'noted'
 let searchPage = 1;
 const PAGE_SIZE = 50;
 
@@ -17,6 +18,7 @@ export function renderSearchView(container) {
     if (searchSubject !== 'all' && q.subjectId !== searchSubject) return false;
     if (searchTag === 'flagged' && !store.isFlagged(q.id)) return false;
     if (searchTag === 'missed' && !store.data.questionStats[q.id]?.missed) return false;
+    if (searchTag === 'trouble' && !store.isTroubleItem(q.id)) return false;
     if (searchTag === 'noted' && !store.getNote(q.id)) return false;
 
     if (!qLower) return true;
@@ -44,11 +46,11 @@ export function renderSearchView(container) {
     <div class="view-page search-page">
       <div class="page-header">
         <div>
-          <h1 class="page-title">AE Question Search</h1>
-          <p class="page-subtitle">Search across questions, answers, explanations, topics, references, and personal notes.</p>
+          <h1 class="page-title">Search</h1>
+          <p class="page-subtitle">Find questions, topics, references, or notes.</p>
         </div>
         <button class="btn btn-primary" id="btn-study-search-results" ${matches.length === 0 ? 'disabled' : ''}>
-          ${icon('play')} Study Results (${Math.min(matches.length, 50)}${matches.length > 50 ? ' of ' + matches.length : ''})
+          ${icon('play')} Study Matches (${Math.min(matches.length, 50)}${matches.length > 50 ? ' of ' + matches.length : ''})
         </button>
       </div>
 
@@ -60,34 +62,35 @@ export function renderSearchView(container) {
               type="text"
               id="search-keyword-input"
               class="form-input search-input"
-              placeholder="Search keyword, topic, or ID (e.g., airfoil, nozzle, beam, Brayton, PD 1570, derivative)..."
-              value="${searchQuery.replace(/"/g, '&quot;')}"
+              placeholder="Search keyword, topic, or ID..."
+              value="${escapeHtml(searchQuery)}"
             />
           </div>
           <select id="search-subject-select" class="form-select">
             <option value="all">All Subjects (${all.length})</option>
             ${SUBJECTS.map((s) => {
               const cnt = store.getQuestionsBySubject(s.id).length;
-              return `<option value="${s.id}" ${searchSubject === s.id ? 'selected' : ''}>${s.name} (${cnt})</option>`;
+              return `<option value="${s.id}" ${searchSubject === s.id ? 'selected' : ''}>${escapeHtml(s.name)} (${cnt})</option>`;
             }).join('')}
           </select>
           <select id="search-tag-select" class="form-select">
             <option value="all" ${searchTag === 'all' ? 'selected' : ''}>All Items</option>
-            <option value="flagged" ${searchTag === 'flagged' ? 'selected' : ''}>Flagged Only</option>
-            <option value="missed" ${searchTag === 'missed' ? 'selected' : ''}>Missed Only</option>
-            <option value="noted" ${searchTag === 'noted' ? 'selected' : ''}>With Notes</option>
+            <option value="trouble" ${searchTag === 'trouble' ? 'selected' : ''}>Trouble Items</option>
+            <option value="missed" ${searchTag === 'missed' ? 'selected' : ''}>Missed</option>
+            <option value="flagged" ${searchTag === 'flagged' ? 'selected' : ''}>Flagged</option>
+            <option value="noted" ${searchTag === 'noted' ? 'selected' : ''}>With Cue / Note</option>
           </select>
         </div>
       </section>
 
       <div class="search-results-bar">
         <div class="search-results-count">
-          Showing <strong>${matches.length === 0 ? 0 : start + 1}–${Math.min(start + PAGE_SIZE, matches.length)}</strong> of <strong>${matches.length}</strong> matching questions (${all.length} total in bank)
+          Showing <strong>${matches.length === 0 ? 0 : start + 1}–${Math.min(start + PAGE_SIZE, matches.length)}</strong> of <strong>${matches.length}</strong> (${all.length} total)
         </div>
         ${totalPages > 1 ? `
           <div class="pager-controls">
             <button type="button" class="btn btn-ghost btn-xs" id="btn-search-prev" ${searchPage <= 1 ? 'disabled' : ''}>Prev</button>
-            <span class="mono muted">Page ${searchPage} / ${totalPages}</span>
+            <span class="mono muted">${searchPage} / ${totalPages}</span>
             <button type="button" class="btn btn-ghost btn-xs" id="btn-search-next" ${searchPage >= totalPages ? 'disabled' : ''}>Next</button>
           </div>
         ` : ''}
@@ -95,30 +98,32 @@ export function renderSearchView(container) {
 
       <div class="search-results-list">
         ${pageMatches.length === 0 ? `
-          <div class="panel-card empty-state">No questions matched your search filter.</div>
+          <div class="panel-card empty-state">No matching questions.</div>
         ` : pageMatches.map((q) => {
           const sub = getSubjectById(q.subjectId);
           const note = store.getNote(q.id);
           const flagged = store.isFlagged(q.id);
+          const trouble = store.isTroubleItem(q.id);
           return `
             <details class="search-item-card">
               <summary class="search-item-summary">
                 <div class="search-item-meta">
-                  <span class="q-id-badge">${q.id}</span>
-                  <span class="q-topic-badge">${sub ? sub.shortName : q.subjectId}</span>
-                  <span class="source-badge">${q.sourceOrigin || (q.isCustom ? 'Custom' : 'AI')}</span>
-                  <span class="muted">${q.topic}</span>
+                  <span class="q-id-badge">${escapeHtml(q.id)}</span>
+                  <span class="q-topic-badge">${escapeHtml(sub ? sub.shortName : q.subjectId)}</span>
+                  <span class="source-badge">${escapeHtml(q.sourceOrigin || (q.isCustom ? 'Custom' : 'AI'))}</span>
+                  <span class="muted">${escapeHtml(q.topic)}</span>
+                  ${trouble ? `<span class="memory-pill box-trouble">Trouble</span>` : ''}
                   ${flagged ? `<span class="q-hint-badge">Flagged</span>` : ''}
                 </div>
-                <div class="search-item-q">${q.question}</div>
+                <div class="search-item-q">${escapeHtml(q.question)}</div>
               </summary>
               <div class="search-item-body">
                 <div class="search-correct-ans">
-                  <strong>Answer (${letters[q.correctIndex]}):</strong> ${q.choices[q.correctIndex]}
+                  <strong>Answer (${letters[q.correctIndex]}):</strong> ${escapeHtml(q.choices[q.correctIndex])}
                 </div>
-                ${q.explanation ? `<p class="search-exp">${q.explanation}</p>` : ''}
-                ${q.reference ? `<div class="exp-ref">Reference: ${q.reference}</div>` : ''}
-                ${note ? `<div class="search-note"><strong>Your Note:</strong> ${note}</div>` : ''}
+                ${q.explanation ? `<p class="search-exp">${escapeHtml(q.explanation)}</p>` : ''}
+                ${q.reference ? `<div class="exp-ref">Ref: ${escapeHtml(q.reference)}</div>` : ''}
+                ${note ? `<div class="search-note"><strong>Cue:</strong> ${escapeHtml(note)}</div>` : ''}
               </div>
             </details>
           `;
@@ -167,8 +172,8 @@ export function renderSearchView(container) {
     const res = store.startSession({
       mode: 'study',
       questionIds: subset.map((m) => m.id),
-      timeMinutes: Math.max(10, subset.length * 2),
-      title: searchQuery ? `Search Study: "${searchQuery}"` : 'Filtered Question Study',
+      timeMinutes: 0,
+      title: searchQuery ? `Search · ${searchQuery}` : 'Filtered Study',
     });
     if (!res.ok) showToast(res.error, 'warning');
   });

@@ -48,15 +48,20 @@ jobs:
           body: |
             ## AE Reviewer ${{ github.ref_name }} — Windows Edition
 
-            Minimalist **Philippine Aeronautical Engineers Licensure Examination (PRC AELE)** desktop reviewer for Windows 10/11, styled in crisp **White and Navy Blue** with bespoke AE subject icons, Leitner Spaced Repetition, Excel/JSON bank management, and a built-in AE Scientific Calculator.
+            Minimalist **Philippine Aeronautical Engineers Licensure Examination (PRC AELE)** desktop reviewer for Windows 10/11 in crisp **White and Navy Blue** with bespoke AE subject icons, active recall tools, Leitner Spaced Repetition, Excel/JSON bank management, and a built-in AE Scientific Calculator.
 
             ### Downloads
             - **Setup Installer (`AE-Reviewer-*-Setup.exe`)** — Standard Windows x64 installer with Desktop & Start Menu shortcuts
             - **Portable (`AE-Reviewer-*-Portable.exe`)** — Standalone Windows x64 executable (no installation required)
 
-            ### What's Included
-            - **6 Official PRC AELE Subjects (3-Day Exam Blueprint)**: Mathematics (10%), Aerodynamics (25%), Aircraft Structures & Design (20%), Aircraft Construction, Repair & Modification (15%), Aircraft Power Plant (20%), and Engineering Economics, Management, Laws & Ethics (10%) — ordered per PRC Resolution 04 (2026) with bespoke SVG subject emblems.
-            - **379 Active Public Foundation Items**: Pre-loaded AI-labeled starter foundations (60 Math, 80 Aerodynamics including bearing/heading/nozzle calculations, 59 Structures, 60 Construction, 60 Power Plant, 60 Economics/Laws/Ethics) with original explanations and source locators. *Self-paced starter foundations only; independent faculty review and expanded PRC TOS coverage remain necessary.*
-            - **Excel / CSV / JSON & AE-Prepware Compatibility**: Download `AE-Reviewer-Template.xlsx` inside the app (or from `database/`), import `.xlsx`/`.xls`/`.csv`/`.json` (including `AE-Prepware` `bank.json` exports), and export per-subject or full banks.
-            - **Minimalistic White & Navy Focus UI**: Distraction-free reading canvas, custom `AE` airfoil desktop icon, Leitner 4-box Spaced Repetition, Smart Recall, PRC Weighted Practice Average (PD 1570 Sec. 17 benchmark), `Hint (-1 Wrong)`, `Retry`, live score, timer, notes, flagging, and **AE Scientific Calculator (`Alt+C`)** with ISA/Aero/Structures/Propulsion/Econ quick formulas.
+            ### What's New in ${{ github.ref_name }}
+            - **Randomized Answer Choices**: Balanced A–D answer distribution across all 379 bundled items, choice shuffling enabled by default on every session, and fresh letter shuffling on retries and re-queued checks.
+            - **Cleaner, Direct UI**: Removed `RECALL` / `Smart Recall` header clutter and simplified labels, buttons, and prompts throughout the app.
+            - **Active Recall & Mastery Measures**: Added **Think-First mode** (`Space` to reveal choices), honest delayed-recovery tracking, **Trouble Item** (leech) detection, **Focus Next** weak-topic bar & daily goal tracker, **By Topic** results diagnosis with 1-click `Drill`, inline personal memory cues, and fast keyboard scheduling (`1`–`4` with auto-advance).
+            - **Workflow Fixes**: Fixed re-queue index shifting, fixed `Enter` skipping unanswered items, added `Next Unanswered` jump in the Question Grid, and expanded automated tests (11/11 passing).
+
+            ### Included Blueprint & Tools
+            - **6 Official PRC AELE Subjects (3-Day Blueprint)**: Mathematics (10%), Aerodynamics (25%), Aircraft Structures & Design (20%), Aircraft Construction, Repair & Modification (15%), Aircraft Power Plant (20%), and Engineering Economics, Management, Laws & Ethics (10%).
+            - **379 Active Public Foundation Items** with explanations and source locators, plus full `.xlsx`/`.csv`/`.json` and `AE-Prepware` `bank.json` import/export.
+            - **AE Scientific Calculator (`Alt+C`)** with ISA, Aerodynamics, Compressible Flow, Structures, Power Plant, Weight & Balance, and Engineering Economy quick formulas.
           make_latest: true

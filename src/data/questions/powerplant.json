@@ -7,12 +7,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "What is the ideal four-stroke spark-ignition engine sequence?",
     "choices": [
-      "Intake, compression, power, exhaust",
+      "Power, intake, exhaust, compression",
       "Intake, power, compression, exhaust",
       "Compression, intake, exhaust, power",
-      "Power, intake, exhaust, compression"
+      "Intake, compression, power, exhaust"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Each operating cycle contains these four piston strokes, normally across two crankshaft revolutions."
   },
   {
@@ -23,12 +23,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "A four-stroke single cylinder completes one power stroke in how many crankshaft revolutions?",
     "choices": [
-      "2",
-      "1",
       "4",
-      "0.5"
+      "0.5",
+      "1",
+      "2"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Four strokes require 720° of crank rotation, equal to two complete revolutions."
   },
   {
@@ -41,8 +41,8 @@
     "choices": [
       "10:1",
       "9:1",
-      "8:1",
-      "5:1"
+      "5:1",
+      "8:1"
     ],
     "correctIndex": 0,
     "explanation": "(450+50)/50 = 10. Include clearance volume in the total volume at bottom dead center."
@@ -55,12 +55,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "What supplies most of the shaft work needed by a simple turbojet compressor?",
     "choices": [
-      "The turbine",
       "The fuel pump alone",
-      "The inlet lip",
-      "The exhaust cone alone"
+      "The exhaust cone alone",
+      "The turbine",
+      "The inlet lip"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "The turbine extracts energy from the hot gas stream and transmits shaft work to the compressor."
   },
   {
@@ -71,12 +71,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "What is the main purpose of a compressor in a gas turbine engine?",
     "choices": [
-      "Increase air pressure before combustion",
-      "Remove all oxygen",
       "Convert exhaust thrust directly into lift",
-      "Eliminate the need for a turbine"
+      "Remove all oxygen",
+      "Eliminate the need for a turbine",
+      "Increase air pressure before combustion"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "The compressor raises pressure before heat addition in the combustor."
   },
   {
@@ -87,12 +87,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "Which ideal thermodynamic cycle models the basic constant-pressure gas turbine?",
     "choices": [
-      "Brayton cycle",
       "Otto cycle",
-      "Rankine cycle",
-      "Carnot refrigeration cycle"
+      "Carnot refrigeration cycle",
+      "Brayton cycle",
+      "Rankine cycle"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "The ideal Brayton cycle uses isentropic compression/expansion and constant-pressure heat addition/rejection."
   },
   {
@@ -104,8 +104,8 @@
     "question": "For a heat engine receiving 1,000 J and delivering 300 J net work, what is thermal efficiency?",
     "choices": [
       "30%",
-      "70%",
       "3%",
+      "70%",
       "300%"
     ],
     "correctIndex": 0,
@@ -119,12 +119,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A shaft delivers 100 N·m at 100 rad/s. What is shaft power?",
     "choices": [
-      "10 kW",
-      "1 kW",
+      "0.1 kW",
       "100 kW",
-      "0.1 kW"
+      "10 kW",
+      "1 kW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "P = Tω = 100×100 = 10000 W = 10 kW."
   },
   {
@@ -136,9 +136,9 @@
     "question": "What is the principal function of a propeller?",
     "choices": [
       "Convert shaft power into propulsive thrust",
-      "Create fuel by compression",
       "Replace all wing lift",
-      "Store electrical charge"
+      "Store electrical charge",
+      "Create fuel by compression"
     ],
     "correctIndex": 0,
     "explanation": "A rotating propeller accelerates air and converts engine shaft power into thrust, with aerodynamic losses."
@@ -151,12 +151,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "Why is engine lubrication necessary?",
     "choices": [
-      "Reduce friction and help remove heat between moving surfaces",
       "Increase dry metal contact",
+      "Prevent every possible engine failure",
       "Replace combustion air",
-      "Prevent every possible engine failure"
+      "Reduce friction and help remove heat between moving surfaces"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "An oil film reduces friction and wear. Oil also transports heat and contaminants; it does not eliminate every failure mode."
   },
   {
@@ -167,12 +167,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "Ignoring fuel mass and pressure thrust, mass flow 20 kg/s accelerated from 100 to 300 m/s produces what thrust?",
     "choices": [
-      "4,000 N",
-      "6,000 N",
       "2,000 N",
+      "6,000 N",
+      "4,000 N",
       "8,000 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "F = ṁ(Ve−V0) = 20×(300−100) = 4000 N under the stated assumptions."
   },
   {
@@ -183,12 +183,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "A detonation event in a spark-ignition engine is best described as what?",
     "choices": [
-      "Abnormal rapid combustion of the end gas",
-      "Normal spark timing in every cycle",
+      "A harmless oil pressure change",
       "An intentional cooling process",
-      "A harmless oil pressure change"
+      "Normal spark timing in every cycle",
+      "Abnormal rapid combustion of the end gas"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Detonation involves abnormal end-gas autoignition and pressure waves. It differs from preignition, which begins before the scheduled spark."
   },
   {
@@ -199,12 +199,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A shaft delivers 40 N·m at 120 rad/s. What is shaft power?",
     "choices": [
-      "4.8 kW",
       "2.4 kW",
       "9.6 kW",
-      "7.2 kW"
+      "7.2 kW",
+      "4.8 kW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "P = Tω = 40×120 = 4800 W = 4.8 kW."
   },
   {
@@ -216,8 +216,8 @@
     "question": "An engine cylinder has swept volume 100 cm³ and clearance volume 50 cm³. Find compression ratio.",
     "choices": [
       "3 :1",
-      "1.5 :1",
       "6 :1",
+      "1.5 :1",
       "4.5 :1"
     ],
     "correctIndex": 0,
@@ -231,12 +231,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "A heat engine receives 1000 J and delivers 200 J net work. Find thermal efficiency.",
     "choices": [
-      "20 %",
-      "10 %",
+      "30 %",
       "40 %",
-      "30 %"
+      "10 %",
+      "20 %"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "η = Wnet/Qin = 200/1000 = 20%."
   },
   {
@@ -248,9 +248,9 @@
     "question": "Neglecting fuel mass and pressure thrust, a jet accelerates 2 kg/s from 100 to 300 m/s. Find thrust.",
     "choices": [
       "400 N",
-      "200 N",
+      "600 N",
       "800 N",
-      "600 N"
+      "200 N"
     ],
     "correctIndex": 0,
     "explanation": "F = ṁ(Ve−V0) = 2×(300−100) = 400 N."
@@ -263,12 +263,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "For an ideal heat-engine balance with Qin = 2000 J and rejected heat 1200 J per cycle, find net work.",
     "choices": [
+      "1,600 J",
       "800 J",
       "400 J",
-      "1,600 J",
       "1,200 J"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Wnet = Qin−Qout = 2000−1200 = 800 J."
   },
   {
@@ -279,12 +279,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "A 100 kW engine consumes 20 kg of fuel per hour. Find brake specific fuel consumption.",
     "choices": [
+      "0.4 kg/(kW·h)",
       "0.2 kg/(kW·h)",
       "0.1 kg/(kW·h)",
-      "0.4 kg/(kW·h)",
       "0.3 kg/(kW·h)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "BSFC = fuel rate/brake power = 20/100 = 0.2 kg/(kW·h)."
   },
   {
@@ -296,9 +296,9 @@
     "question": "A four-stroke single cylinder runs at 2000 rpm. How many power strokes per minute occur ideally?",
     "choices": [
       "1,000 strokes/min",
+      "1,500 strokes/min",
       "500 strokes/min",
-      "2,000 strokes/min",
-      "1,500 strokes/min"
+      "2,000 strokes/min"
     ],
     "correctIndex": 0,
     "explanation": "One power stroke occurs per two crank revolutions: 2000/2 = 1000 per minute."
@@ -312,9 +312,9 @@
     "question": "Fuel lower heating value is 40 MJ/kg and mass flow is 2 kg/s. Find chemical energy input rate.",
     "choices": [
       "80 MW",
-      "40 MW",
       "160 MW",
-      "120 MW"
+      "120 MW",
+      "40 MW"
     ],
     "correctIndex": 0,
     "explanation": "Energy rate = ṁ×LHV = 2×40 = 80 MJ/s = 80 MW."
@@ -327,12 +327,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A shaft delivers 60 N·m at 120 rad/s. What is shaft power?",
     "choices": [
-      "7.2 kW",
+      "10.8 kW",
       "3.6 kW",
-      "14.4 kW",
-      "10.8 kW"
+      "7.2 kW",
+      "14.4 kW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "P = Tω = 60×120 = 7200 W = 7.2 kW."
   },
   {
@@ -344,9 +344,9 @@
     "question": "An engine cylinder has swept volume 150 cm³ and clearance volume 50 cm³. Find compression ratio.",
     "choices": [
       "4 :1",
-      "2 :1",
       "8 :1",
-      "6 :1"
+      "6 :1",
+      "2 :1"
     ],
     "correctIndex": 0,
     "explanation": "r = (Vs+Vc)/Vc = (150+50)/50 = 4:1."
@@ -359,12 +359,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "A heat engine receives 1000 J and delivers 300 J net work. Find thermal efficiency.",
     "choices": [
-      "30 %",
-      "15 %",
       "60 %",
-      "45 %"
+      "30 %",
+      "45 %",
+      "15 %"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "η = Wnet/Qin = 300/1000 = 30%."
   },
   {
@@ -375,12 +375,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "Neglecting fuel mass and pressure thrust, a jet accelerates 3 kg/s from 100 to 300 m/s. Find thrust.",
     "choices": [
-      "600 N",
-      "300 N",
+      "900 N",
       "1,200 N",
-      "900 N"
+      "300 N",
+      "600 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "F = ṁ(Ve−V0) = 3×(300−100) = 600 N."
   },
   {
@@ -391,12 +391,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "For an ideal heat-engine balance with Qin = 3000 J and rejected heat 1800 J per cycle, find net work.",
     "choices": [
-      "1,200 J",
-      "600 J",
       "2,400 J",
+      "600 J",
+      "1,200 J",
       "1,800 J"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Wnet = Qin−Qout = 3000−1800 = 1200 J."
   },
   {
@@ -407,12 +407,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "A 100 kW engine consumes 30 kg of fuel per hour. Find brake specific fuel consumption.",
     "choices": [
-      "0.3 kg/(kW·h)",
+      "0.45 kg/(kW·h)",
       "0.15 kg/(kW·h)",
-      "0.6 kg/(kW·h)",
-      "0.45 kg/(kW·h)"
+      "0.3 kg/(kW·h)",
+      "0.6 kg/(kW·h)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "BSFC = fuel rate/brake power = 30/100 = 0.3 kg/(kW·h)."
   },
   {
@@ -423,12 +423,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "A four-stroke single cylinder runs at 3000 rpm. How many power strokes per minute occur ideally?",
     "choices": [
+      "2,250 strokes/min",
       "1,500 strokes/min",
-      "750 strokes/min",
       "3,000 strokes/min",
-      "2,250 strokes/min"
+      "750 strokes/min"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "One power stroke occurs per two crank revolutions: 3000/2 = 1500 per minute."
   },
   {
@@ -439,12 +439,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "Fuel lower heating value is 40 MJ/kg and mass flow is 3 kg/s. Find chemical energy input rate.",
     "choices": [
-      "120 MW",
-      "60 MW",
       "240 MW",
-      "180 MW"
+      "60 MW",
+      "180 MW",
+      "120 MW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Energy rate = ṁ×LHV = 3×40 = 120 MJ/s = 120 MW."
   },
   {
@@ -455,12 +455,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A shaft delivers 80 N·m at 120 rad/s. What is shaft power?",
     "choices": [
-      "9.6 kW",
       "4.8 kW",
+      "9.6 kW",
       "19.2 kW",
       "14.4 kW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "P = Tω = 80×120 = 9600 W = 9.6 kW."
   },
   {
@@ -472,8 +472,8 @@
     "question": "An engine cylinder has swept volume 200 cm³ and clearance volume 50 cm³. Find compression ratio.",
     "choices": [
       "5 :1",
-      "2.5 :1",
       "10 :1",
+      "2.5 :1",
       "7.5 :1"
     ],
     "correctIndex": 0,
@@ -487,12 +487,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "A heat engine receives 1000 J and delivers 400 J net work. Find thermal efficiency.",
     "choices": [
-      "40 %",
       "20 %",
       "80 %",
-      "60 %"
+      "60 %",
+      "40 %"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "η = Wnet/Qin = 400/1000 = 40%."
   },
   {
@@ -504,9 +504,9 @@
     "question": "Neglecting fuel mass and pressure thrust, a jet accelerates 4 kg/s from 100 to 300 m/s. Find thrust.",
     "choices": [
       "800 N",
+      "1,200 N",
       "400 N",
-      "1,600 N",
-      "1,200 N"
+      "1,600 N"
     ],
     "correctIndex": 0,
     "explanation": "F = ṁ(Ve−V0) = 4×(300−100) = 800 N."
@@ -520,9 +520,9 @@
     "question": "For an ideal heat-engine balance with Qin = 4000 J and rejected heat 2400 J per cycle, find net work.",
     "choices": [
       "1,600 J",
+      "2,400 J",
       "800 J",
-      "3,200 J",
-      "2,400 J"
+      "3,200 J"
     ],
     "correctIndex": 0,
     "explanation": "Wnet = Qin−Qout = 4000−2400 = 1600 J."
@@ -536,8 +536,8 @@
     "question": "A 100 kW engine consumes 40 kg of fuel per hour. Find brake specific fuel consumption.",
     "choices": [
       "0.4 kg/(kW·h)",
-      "0.2 kg/(kW·h)",
       "0.8 kg/(kW·h)",
+      "0.2 kg/(kW·h)",
       "0.6 kg/(kW·h)"
     ],
     "correctIndex": 0,
@@ -551,12 +551,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "A four-stroke single cylinder runs at 4000 rpm. How many power strokes per minute occur ideally?",
     "choices": [
-      "2,000 strokes/min",
-      "1,000 strokes/min",
       "4,000 strokes/min",
+      "1,000 strokes/min",
+      "2,000 strokes/min",
       "3,000 strokes/min"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "One power stroke occurs per two crank revolutions: 4000/2 = 2000 per minute."
   },
   {
@@ -567,12 +567,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "Fuel lower heating value is 40 MJ/kg and mass flow is 4 kg/s. Find chemical energy input rate.",
     "choices": [
-      "160 MW",
       "80 MW",
-      "320 MW",
-      "240 MW"
+      "240 MW",
+      "160 MW",
+      "320 MW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Energy rate = ṁ×LHV = 4×40 = 160 MJ/s = 160 MW."
   },
   {
@@ -584,9 +584,9 @@
     "question": "A shaft delivers 100 N·m at 120 rad/s. What is shaft power?",
     "choices": [
       "12 kW",
-      "6 kW",
       "24 kW",
-      "18 kW"
+      "18 kW",
+      "6 kW"
     ],
     "correctIndex": 0,
     "explanation": "P = Tω = 100×120 = 12000 W = 12 kW."
@@ -599,12 +599,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "An engine cylinder has swept volume 250 cm³ and clearance volume 50 cm³. Find compression ratio.",
     "choices": [
-      "6 :1",
       "3 :1",
-      "12 :1",
-      "9 :1"
+      "9 :1",
+      "6 :1",
+      "12 :1"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "r = (Vs+Vc)/Vc = (250+50)/50 = 6:1."
   },
   {
@@ -615,12 +615,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "A heat engine receives 1000 J and delivers 500 J net work. Find thermal efficiency.",
     "choices": [
-      "50 %",
       "25 %",
+      "75 %",
       "100 %",
-      "75 %"
+      "50 %"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "η = Wnet/Qin = 500/1000 = 50%."
   },
   {
@@ -631,12 +631,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "Neglecting fuel mass and pressure thrust, a jet accelerates 5 kg/s from 100 to 300 m/s. Find thrust.",
     "choices": [
-      "1,000 N",
       "500 N",
       "2,000 N",
+      "1,000 N",
       "1,500 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "F = ṁ(Ve−V0) = 5×(300−100) = 1000 N."
   },
   {
@@ -648,9 +648,9 @@
     "question": "For an ideal heat-engine balance with Qin = 5000 J and rejected heat 3000 J per cycle, find net work.",
     "choices": [
       "2,000 J",
+      "3,000 J",
       "1,000 J",
-      "4,000 J",
-      "3,000 J"
+      "4,000 J"
     ],
     "correctIndex": 0,
     "explanation": "Wnet = Qin−Qout = 5000−3000 = 2000 J."
@@ -664,8 +664,8 @@
     "question": "A 100 kW engine consumes 50 kg of fuel per hour. Find brake specific fuel consumption.",
     "choices": [
       "0.5 kg/(kW·h)",
-      "0.25 kg/(kW·h)",
       "1 kg/(kW·h)",
+      "0.25 kg/(kW·h)",
       "0.75 kg/(kW·h)"
     ],
     "correctIndex": 0,
@@ -679,12 +679,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "A four-stroke single cylinder runs at 5000 rpm. How many power strokes per minute occur ideally?",
     "choices": [
-      "2,500 strokes/min",
-      "1,250 strokes/min",
+      "3,750 strokes/min",
       "5,000 strokes/min",
-      "3,750 strokes/min"
+      "2,500 strokes/min",
+      "1,250 strokes/min"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "One power stroke occurs per two crank revolutions: 5000/2 = 2500 per minute."
   },
   {
@@ -695,12 +695,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "Fuel lower heating value is 40 MJ/kg and mass flow is 5 kg/s. Find chemical energy input rate.",
     "choices": [
-      "200 MW",
-      "100 MW",
       "400 MW",
-      "300 MW"
+      "100 MW",
+      "300 MW",
+      "200 MW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Energy rate = ṁ×LHV = 5×40 = 200 MJ/s = 200 MW."
   },
   {
@@ -712,9 +712,9 @@
     "question": "A shaft delivers 120 N·m at 120 rad/s. What is shaft power?",
     "choices": [
       "14.4 kW",
-      "7.2 kW",
       "28.8 kW",
-      "21.6 kW"
+      "21.6 kW",
+      "7.2 kW"
     ],
     "correctIndex": 0,
     "explanation": "P = Tω = 120×120 = 14400 W = 14.4 kW."
@@ -727,12 +727,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "An engine cylinder has swept volume 300 cm³ and clearance volume 50 cm³. Find compression ratio.",
     "choices": [
+      "10.5 :1",
       "7 :1",
-      "3.5 :1",
       "14 :1",
-      "10.5 :1"
+      "3.5 :1"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "r = (Vs+Vc)/Vc = (300+50)/50 = 7:1."
   },
   {
@@ -743,12 +743,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "A heat engine receives 1000 J and delivers 600 J net work. Find thermal efficiency.",
     "choices": [
+      "90 %",
       "60 %",
       "30 %",
-      "120 %",
-      "90 %"
+      "120 %"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "η = Wnet/Qin = 600/1000 = 60%."
   },
   {
@@ -760,9 +760,9 @@
     "question": "Neglecting fuel mass and pressure thrust, a jet accelerates 6 kg/s from 100 to 300 m/s. Find thrust.",
     "choices": [
       "1,200 N",
-      "600 N",
+      "1,800 N",
       "2,400 N",
-      "1,800 N"
+      "600 N"
     ],
     "correctIndex": 0,
     "explanation": "F = ṁ(Ve−V0) = 6×(300−100) = 1200 N."
@@ -775,12 +775,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "For an ideal heat-engine balance with Qin = 6000 J and rejected heat 3600 J per cycle, find net work.",
     "choices": [
+      "3,600 J",
       "2,400 J",
       "1,200 J",
-      "4,800 J",
-      "3,600 J"
+      "4,800 J"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Wnet = Qin−Qout = 6000−3600 = 2400 J."
   },
   {
@@ -791,12 +791,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "A 100 kW engine consumes 60 kg of fuel per hour. Find brake specific fuel consumption.",
     "choices": [
-      "0.6 kg/(kW·h)",
       "0.3 kg/(kW·h)",
       "1.2 kg/(kW·h)",
+      "0.6 kg/(kW·h)",
       "0.9 kg/(kW·h)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "BSFC = fuel rate/brake power = 60/100 = 0.6 kg/(kW·h)."
   },
   {
@@ -808,9 +808,9 @@
     "question": "A four-stroke single cylinder runs at 6000 rpm. How many power strokes per minute occur ideally?",
     "choices": [
       "3,000 strokes/min",
+      "4,500 strokes/min",
       "1,500 strokes/min",
-      "6,000 strokes/min",
-      "4,500 strokes/min"
+      "6,000 strokes/min"
     ],
     "correctIndex": 0,
     "explanation": "One power stroke occurs per two crank revolutions: 6000/2 = 3000 per minute."
@@ -823,12 +823,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "Fuel lower heating value is 40 MJ/kg and mass flow is 6 kg/s. Find chemical energy input rate.",
     "choices": [
+      "360 MW",
       "240 MW",
-      "120 MW",
       "480 MW",
-      "360 MW"
+      "120 MW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Energy rate = ṁ×LHV = 6×40 = 240 MJ/s = 240 MW."
   },
   {
@@ -839,12 +839,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A shaft delivers 140 N·m at 120 rad/s. What is shaft power?",
     "choices": [
+      "25.2 kW",
       "16.8 kW",
-      "8.4 kW",
       "33.6 kW",
-      "25.2 kW"
+      "8.4 kW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "P = Tω = 140×120 = 16800 W = 16.8 kW."
   },
   {
@@ -855,12 +855,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "An engine cylinder has swept volume 350 cm³ and clearance volume 50 cm³. Find compression ratio.",
     "choices": [
-      "8 :1",
-      "4 :1",
       "16 :1",
-      "12 :1"
+      "12 :1",
+      "8 :1",
+      "4 :1"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "r = (Vs+Vc)/Vc = (350+50)/50 = 8:1."
   },
   {
@@ -872,9 +872,9 @@
     "question": "A heat engine receives 1000 J and delivers 700 J net work. Find thermal efficiency.",
     "choices": [
       "70 %",
-      "35 %",
+      "105 %",
       "140 %",
-      "105 %"
+      "35 %"
     ],
     "correctIndex": 0,
     "explanation": "η = Wnet/Qin = 700/1000 = 70%."
@@ -887,12 +887,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "Neglecting fuel mass and pressure thrust, a jet accelerates 7 kg/s from 100 to 300 m/s. Find thrust.",
     "choices": [
-      "1,400 N",
-      "700 N",
+      "2,100 N",
       "2,800 N",
-      "2,100 N"
+      "1,400 N",
+      "700 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "F = ṁ(Ve−V0) = 7×(300−100) = 1400 N."
   },
   {
@@ -903,12 +903,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "For an ideal heat-engine balance with Qin = 7000 J and rejected heat 4200 J per cycle, find net work.",
     "choices": [
-      "2,800 J",
-      "1,400 J",
       "5,600 J",
-      "4,200 J"
+      "2,800 J",
+      "4,200 J",
+      "1,400 J"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Wnet = Qin−Qout = 7000−4200 = 2800 J."
   },
   {
@@ -920,9 +920,9 @@
     "question": "A 100 kW engine consumes 70 kg of fuel per hour. Find brake specific fuel consumption.",
     "choices": [
       "0.7 kg/(kW·h)",
-      "0.35 kg/(kW·h)",
       "1.4 kg/(kW·h)",
-      "1.05 kg/(kW·h)"
+      "1.05 kg/(kW·h)",
+      "0.35 kg/(kW·h)"
     ],
     "correctIndex": 0,
     "explanation": "BSFC = fuel rate/brake power = 70/100 = 0.7 kg/(kW·h)."
@@ -935,12 +935,12 @@
     "reference": "FAA AMT Handbook – Powerplant (8083-32B) (Powerplant: reciprocating engines, turbine engines, lubrication, propellers)",
     "question": "A four-stroke single cylinder runs at 7000 rpm. How many power strokes per minute occur ideally?",
     "choices": [
-      "3,500 strokes/min",
       "1,750 strokes/min",
+      "5,250 strokes/min",
       "7,000 strokes/min",
-      "5,250 strokes/min"
+      "3,500 strokes/min"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "One power stroke occurs per two crank revolutions: 7000/2 = 3500 per minute."
   },
   {
@@ -951,12 +951,12 @@
     "reference": "OpenStax University Physics Volume 2 (Chapters 2–4: thermodynamics and heat engines)",
     "question": "Fuel lower heating value is 40 MJ/kg and mass flow is 7 kg/s. Find chemical energy input rate.",
     "choices": [
-      "280 MW",
-      "140 MW",
+      "420 MW",
       "560 MW",
-      "420 MW"
+      "140 MW",
+      "280 MW"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Energy rate = ṁ×LHV = 7×40 = 280 MJ/s = 280 MW."
   }
 ]

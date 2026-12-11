@@ -2,6 +2,7 @@ import { SUBJECTS, SUBJECT_CATEGORIES, getSubjectById } from '../../data/subject
 import { store } from '../state.js';
 import { icon, subjectIcon } from './icons.js';
 import { showToast } from './toast.js';
+import { escapeHtml } from '../utils.js';
 
 export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds = [] } = {}) {
   const modalRoot = document.getElementById('modal-root');
@@ -21,7 +22,7 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
   let selectedTopic = 'all';
   let itemLimitPreset = '20'; // '20' | '50' | '100' | 'all' | 'custom'
   let customLimit = 30;
-  let timerPreset = store.data.preferences.defaultTimerPreset || 'proportional';
+  let timerPreset = defaultMode === 'study' ? 'untimed' : (store.data.preferences.defaultTimerPreset || 'proportional');
   let customMinutes = 60;
 
   const getAvailableTopics = () => {
@@ -39,6 +40,8 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
       pool = pool.filter((q) => store.isDueForReview(q.id));
     } else if (selectedFilter === 'missed') {
       pool = pool.filter((q) => store.data.questionStats[q.id]?.missed);
+    } else if (selectedFilter === 'trouble') {
+      pool = pool.filter((q) => store.isTroubleItem(q.id));
     } else if (selectedFilter === 'flagged') {
       pool = pool.filter((q) => store.isFlagged(q.id));
     } else if (selectedFilter === 'unseen') {
@@ -91,11 +94,11 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
     modalRoot.classList.add('open');
     modalRoot.innerHTML = `
       <div class="modal-backdrop" data-close-modal></div>
-      <div class="modal-dialog modal-launch" role="dialog" aria-modal="true" aria-label="Configure AE Session">
+      <div class="modal-dialog modal-launch" role="dialog" aria-modal="true" aria-label="New Session">
         <div class="modal-header">
           <div>
-            <h2 class="modal-title">Configure ${selectedMode === 'exam' ? 'Practice Exam' : 'Study Session'}</h2>
-            <p class="modal-subtitle">Select PRC AELE subjects, topic filter, question count, and timer allocation</p>
+            <h2 class="modal-title">${selectedMode === 'exam' ? 'New Exam' : 'New Study Session'}</h2>
+            <p class="modal-subtitle">Pick subjects, topic, count, and timer.</p>
           </div>
           <button class="icon-btn" data-close-modal aria-label="Close">${icon('x')}</button>
         </div>
@@ -103,15 +106,15 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
         <div class="modal-body launch-body">
           <!-- Mode Selector -->
           <div class="form-group">
-            <label class="form-label">Session Mode</label>
+            <label class="form-label">Mode</label>
             <div class="mode-toggle-grid">
               <button type="button" class="mode-card ${selectedMode === 'study' ? 'active' : ''}" data-mode="study">
-                <div class="mode-card-head">${icon('book')} <strong>Study Mode</strong></div>
-                <span>Instant answers &amp; explanations, Hint (remove 1 wrong), Per-Question Retry, Live Score.</span>
+                <div class="mode-card-head">${icon('book')} <strong>Study</strong></div>
+                <span>Instant answers, explanations, hints, and spaced review.</span>
               </button>
               <button type="button" class="mode-card ${selectedMode === 'exam' ? 'active' : ''}" data-mode="exam">
-                <div class="mode-card-head">${icon('exam')} <strong>Practice Exam</strong></div>
-                <span>Timed PRC-style simulation. Score &amp; detailed review revealed after grading.</span>
+                <div class="mode-card-head">${icon('exam')} <strong>Exam</strong></div>
+                <span>Timed mock exam. Score shown at the end.</span>
               </button>
             </div>
           </div>
@@ -119,9 +122,9 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
           <!-- Subject Selection -->
           <div class="form-group">
             <div class="label-row">
-              <label class="form-label">PRC AELE Subjects (${selectedSubjects.size} selected &middot; ${totalWeight}% weight)</label>
+              <label class="form-label">Subjects (${selectedSubjects.size} selected &middot; ${totalWeight}%)</label>
               <div class="quick-select-links">
-                <button type="button" class="link-btn" data-select-group="populated">All Populated</button>
+                <button type="button" class="link-btn" data-select-group="populated">All</button>
                 <button type="button" class="link-btn" data-select-group="day1">Day 1</button>
                 <button type="button" class="link-btn" data-select-group="day2">Day 2</button>
                 <button type="button" class="link-btn" data-select-group="day3">Day 3</button>
@@ -133,8 +136,8 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
                 return `
                   <div class="sub-check-group">
                     <div class="sub-check-group-title">
-                      <span>${cat.name}</span>
-                      <span class="muted">${cat.typicalItemsLabel}</span>
+                      <span>${escapeHtml(cat.name)}</span>
+                      <span class="muted">${escapeHtml(cat.typicalItemsLabel)}</span>
                     </div>
                     <div class="sub-check-list">
                       ${subs.map((s) => {
@@ -144,8 +147,8 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
                           <label class="sub-check-item ${checked ? 'checked' : ''} ${qCount === 0 ? 'sub-check-empty' : ''}">
                             <input type="checkbox" value="${s.id}" ${checked ? 'checked' : ''} data-subject-checkbox />
                             <span class="sub-icon-inline">${subjectIcon(s.id)}</span>
-                            <span class="sub-check-name">${s.name}</span>
-                            <span class="sub-check-meta">${s.weight}% &bull; ${qCount} loaded</span>
+                            <span class="sub-check-name">${escapeHtml(s.name)}</span>
+                            <span class="sub-check-meta">${s.weight}% &bull; ${qCount}</span>
                           </label>
                         `;
                       }).join('')}
@@ -159,22 +162,23 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
           <!-- Topic & Filter Row -->
           <div class="launch-two-col">
             <div class="form-group">
-              <label class="form-label" for="launch-filter">Question Filter</label>
+              <label class="form-label" for="launch-filter">Filter</label>
               <select id="launch-filter" class="form-select">
-                <option value="all" ${selectedFilter === 'all' ? 'selected' : ''}>All Questions in Selection</option>
-                <option value="due" ${selectedFilter === 'due' ? 'selected' : ''}>Due for Review (Spaced Repetition)</option>
-                <option value="missed" ${selectedFilter === 'missed' ? 'selected' : ''}>Missed / Weak Questions Only</option>
-                <option value="flagged" ${selectedFilter === 'flagged' ? 'selected' : ''}>Flagged / Bookmarked Only</option>
-                <option value="unseen" ${selectedFilter === 'unseen' ? 'selected' : ''}>New / Unseen Questions Only</option>
+                <option value="all" ${selectedFilter === 'all' ? 'selected' : ''}>All Questions</option>
+                <option value="due" ${selectedFilter === 'due' ? 'selected' : ''}>Due for Review</option>
+                <option value="trouble" ${selectedFilter === 'trouble' ? 'selected' : ''}>Trouble Items (2+ misses)</option>
+                <option value="missed" ${selectedFilter === 'missed' ? 'selected' : ''}>Missed / Weak</option>
+                <option value="flagged" ${selectedFilter === 'flagged' ? 'selected' : ''}>Flagged</option>
+                <option value="unseen" ${selectedFilter === 'unseen' ? 'selected' : ''}>New / Unseen</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="launch-topic">Topic Filter</label>
+              <label class="form-label" for="launch-topic">Topic</label>
               <select id="launch-topic" class="form-select" ${topics.length === 0 ? 'disabled' : ''}>
-                <option value="all">All Topics (${topics.length || 'Select 1 subject'})</option>
+                <option value="all">All Topics (${topics.length || 'Pick 1 subject'})</option>
                 ${topics.map((tp) => `
-                  <option value="${tp.replace(/"/g, '&quot;')}" ${selectedTopic === tp ? 'selected' : ''}>${tp}</option>
+                  <option value="${escapeHtml(tp)}" ${selectedTopic === tp ? 'selected' : ''}>${escapeHtml(tp)}</option>
                 `).join('')}
               </select>
             </div>
@@ -183,34 +187,34 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
           <!-- Question Count & Timer Row -->
           <div class="launch-two-col">
             <div class="form-group">
-              <label class="form-label" for="launch-count">Number of Questions</label>
+              <label class="form-label" for="launch-count">Count</label>
               <select id="launch-count" class="form-select">
-                <option value="20" ${itemLimitPreset === '20' ? 'selected' : ''}>20 Questions (PRC Foundations Drill)</option>
-                <option value="50" ${itemLimitPreset === '50' ? 'selected' : ''}>50 Questions (Subject Drill)</option>
-                <option value="100" ${itemLimitPreset === '100' ? 'selected' : ''}>100 Questions (Full Subject Mock)</option>
-                <option value="all" ${itemLimitPreset === 'all' ? 'selected' : ''}>All Matching (${poolCount} items)</option>
-                <option value="custom" ${itemLimitPreset === 'custom' ? 'selected' : ''}>Custom Count</option>
+                <option value="20" ${itemLimitPreset === '20' ? 'selected' : ''}>20 items</option>
+                <option value="50" ${itemLimitPreset === '50' ? 'selected' : ''}>50 items</option>
+                <option value="100" ${itemLimitPreset === '100' ? 'selected' : ''}>100 items</option>
+                <option value="all" ${itemLimitPreset === 'all' ? 'selected' : ''}>All (${poolCount})</option>
+                <option value="custom" ${itemLimitPreset === 'custom' ? 'selected' : ''}>Custom</option>
               </select>
               ${itemLimitPreset === 'custom' ? `
                 <div class="custom-time-row">
                   <input type="number" id="launch-custom-limit" class="form-input" min="1" max="${Math.max(1, poolCount)}" value="${customLimit}" />
-                  <span>questions</span>
+                  <span>items</span>
                 </div>
               ` : ''}
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="launch-timer-preset">Time Allocation</label>
+              <label class="form-label" for="launch-timer-preset">Timer</label>
               <select id="launch-timer-preset" class="form-select">
-                <option value="proportional" ${timerPreset === 'proportional' ? 'selected' : ''}>Proportional (~2.5 min/item: ${proportionalMin} min)</option>
-                <option value="official" ${timerPreset === 'official' ? 'selected' : ''}>Official PRC Exam Slot (${officialMin} min)</option>
-                <option value="custom" ${timerPreset === 'custom' ? 'selected' : ''}>Custom Duration</option>
-                ${selectedMode === 'study' ? `<option value="untimed" ${timerPreset === 'untimed' ? 'selected' : ''}>Untimed (Elapsed Clock Only)</option>` : ''}
+                <option value="proportional" ${timerPreset === 'proportional' ? 'selected' : ''}>Auto (${proportionalMin} min)</option>
+                <option value="official" ${timerPreset === 'official' ? 'selected' : ''}>Official PRC (${officialMin} min)</option>
+                <option value="custom" ${timerPreset === 'custom' ? 'selected' : ''}>Custom</option>
+                ${selectedMode === 'study' ? `<option value="untimed" ${timerPreset === 'untimed' ? 'selected' : ''}>Untimed</option>` : ''}
               </select>
               ${timerPreset === 'custom' ? `
                 <div class="custom-time-row">
                   <input type="number" id="launch-custom-min" class="form-input" min="1" max="480" value="${customMinutes}" />
-                  <span>minutes</span>
+                  <span>min</span>
                 </div>
               ` : ''}
             </div>
@@ -219,19 +223,19 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
           <!-- Summary Strip -->
           <div class="launch-summary">
             <div>
-              <span class="summary-k">Session Length</span>
-              <strong class="summary-v">${sessionItemCount} ${sessionItemCount === 1 ? 'item' : 'items'}</strong>
-              <span class="summary-sub">Pool: ${poolCount} available</span>
+              <span class="summary-k">Items</span>
+              <strong class="summary-v">${sessionItemCount}</strong>
+              <span class="summary-sub">${poolCount} available</span>
             </div>
             <div>
               <span class="summary-k">Timer</span>
               <strong class="summary-v">${resolvedMinutes > 0 ? `${resolvedMinutes} min` : 'Untimed'}</strong>
-              <span class="summary-sub">${selectedMode === 'exam' ? 'Auto-submits at 00:00' : 'Pauseable countdown'}</span>
+              <span class="summary-sub">${selectedMode === 'exam' ? 'Auto-grades at 00:00' : 'Can pause anytime'}</span>
             </div>
             <div>
-              <span class="summary-k">Practice Benchmark</span>
+              <span class="summary-k">Target</span>
               <strong class="summary-v">${store.data.preferences.passingScore}%</strong>
-              <span class="summary-sub">PD 1570 target: 75% GWA</span>
+              <span class="summary-sub">PRC ref: 75%</span>
             </div>
           </div>
         </div>
@@ -239,7 +243,7 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
         <div class="modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
           <button type="button" class="btn btn-primary" id="btn-launch-start" ${sessionItemCount === 0 ? 'disabled' : ''}>
-            ${icon('play')} Start ${selectedMode === 'exam' ? 'Practice Exam' : 'Study Session'}
+            ${icon('play')} Start ${selectedMode === 'exam' ? 'Exam' : 'Study'}
           </button>
         </div>
       </div>
@@ -253,7 +257,7 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
       btn.addEventListener('click', () => {
         selectedMode = btn.dataset.mode;
         if (selectedMode === 'exam' && timerPreset === 'untimed') {
-          timerPreset = 'proportional';
+          timerPreset = store.data.preferences.defaultTimerPreset || 'proportional';
         }
         render();
       });
@@ -311,7 +315,7 @@ export function openLaunchModal({ defaultMode = 'study', preselectedSubjectIds =
 
     modalRoot.querySelector('#btn-launch-start')?.addEventListener('click', () => {
       if (selectedSubjects.size === 0) {
-        showToast('Select at least one subject.', 'warning');
+        showToast('Pick at least one subject.', 'warning');
         return;
       }
       const timeToUse =

@@ -64,8 +64,8 @@ export function openCalculatorModal() {
     <div class="modal-dialog modal-calc" role="dialog" aria-modal="true" aria-label="AE Scientific Calculator">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title">AE Scientific Calculator &amp; Quick Formulas</h2>
-          <p class="modal-subtitle">Built-in desktop utility for Aerodynamics, Structures, Propulsion, and Engineering Economy</p>
+          <h2 class="modal-title">Calculator &amp; Formulas</h2>
+          <p class="modal-subtitle">Quick math and AE reference.</p>
         </div>
         <button class="icon-btn" data-close-modal aria-label="Close calculator">${icon('x')}</button>
       </div>

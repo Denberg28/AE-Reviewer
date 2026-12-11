@@ -4,7 +4,14 @@ import { isElectronDesktop } from './storage.js';
 import { openCalculatorModal } from './components/calculator.js';
 import { showToast } from './components/toast.js';
 import { renderHomeView } from './views/home.js';
-import { renderSessionView, updateSessionTimerDOM } from './views/session.js';
+import {
+  renderSessionView,
+  updateSessionTimerDOM,
+  handleSessionAnswerSelect,
+  handleSessionConfidenceRate,
+  toggleSessionNotePanel,
+  toggleSessionGridDrawer,
+} from './views/session.js';
 import { renderResultsView } from './views/results.js';
 import { renderHistoryView } from './views/history.js';
 import { renderSearchView } from './views/search.js';
@@ -69,19 +76,22 @@ function updateSidebarShell() {
   const ctxEl = document.getElementById('titlebar-context');
   if (ctxEl) {
     if (store.currentView === 'session' && store.activeSession) {
-      ctxEl.textContent = `${store.activeSession.mode === 'exam' ? 'Exam' : 'Study'} · ${store.activeSession.title}`;
+      ctxEl.textContent =
+        store.activeSession.mode === 'exam'
+          ? `Exam · ${store.activeSession.title}`
+          : store.activeSession.title;
     } else if (store.currentView === 'results' && store.lastResult) {
-      ctxEl.textContent = `Report · ${store.lastResult.title} (${store.lastResult.percentage}%)`;
+      ctxEl.textContent = `Results · ${store.lastResult.title} (${store.lastResult.percentage}%)`;
     } else if (store.currentView === 'bank') {
       ctxEl.textContent = 'Question Bank';
     } else if (store.currentView === 'history') {
-      ctxEl.textContent = 'Progress & Retention';
+      ctxEl.textContent = 'Progress';
     } else if (store.currentView === 'search') {
       ctxEl.textContent = 'Search';
     } else if (store.currentView === 'preferences') {
       ctxEl.textContent = 'Settings';
     } else {
-      ctxEl.textContent = 'Study Hub';
+      ctxEl.textContent = 'Subjects';
     }
   }
 }
@@ -134,31 +144,54 @@ function setupKeyboardShortcuts() {
 
     if (store.currentView === 'session' && store.activeSession && !store.activeSession.timerSnapshot.paused) {
       const ses = store.activeSession;
+      const idx = ses.currentIndex;
+      const ans = ses.answers[idx];
+      const isAnswered = Boolean(ans && typeof ans.selectedIndex === 'number');
+      const choicesHidden = ses.mode === 'study' && ses.recallFirst && !ses.revealedChoices[idx] && !isAnswered;
       const key = e.key.toLowerCase();
 
-      if (['a', 'b', 'c', 'd'].includes(key)) {
-        const idx = key.charCodeAt(0) - 97;
-        store.selectAnswer(idx);
+      if (e.code === 'Space' && choicesHidden) {
+        e.preventDefault();
+        store.revealCurrentChoices();
+        return;
+      }
+
+      if (['a', 'b', 'c', 'd'].includes(key) && !choicesHidden) {
+        const choiceIdx = key.charCodeAt(0) - 97;
+        handleSessionAnswerSelect(choiceIdx);
+      } else if (ses.mode === 'study' && isAnswered && ['1', '2', '3', '4'].includes(key)) {
+        const map = { '1': 'again', '2': 'hard', '3': 'good', '4': 'easy' };
+        e.preventDefault();
+        handleSessionConfidenceRate(map[key]);
       } else if (key === 'h') {
         const res = store.useHintOnCurrent();
-        if (res.ok) showToast(`Hint: Choice ${res.letter} removed.`, 'gold');
-        else if (res.reason) showToast(res.reason, 'warning');
+        if (res.ok) showToast(`Removed ${res.letter}.`, 'gold', 1800);
+        else if (res.reason) showToast(res.reason, 'warning', 1800);
       } else if (key === 'r') {
         const res = store.retryCurrentQuestion();
-        if (res.ok) showToast('Question reset — select a new answer.', 'info');
+        if (res.ok) showToast('Cleared. Try again.', 'info', 1800);
       } else if (key === 'f') {
-        const q = ses.items[ses.currentIndex];
+        const q = ses.items[idx];
         if (q) {
           const flagged = store.toggleFlag(q.id);
-          showToast(flagged ? `Flagged ${q.id}.` : `Unflagged ${q.id}.`, 'info');
+          showToast(flagged ? 'Flagged.' : 'Unflagged.', 'info', 1600);
         }
-      } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && ses.answers[ses.currentIndex]?.selectedIndex !== null)) {
-        if (ses.currentIndex < ses.items.length - 1) {
+      } else if (key === 'n') {
+        const main = document.getElementById('main-content');
+        if (main) toggleSessionNotePanel(main);
+      } else if (key === 'g') {
+        const main = document.getElementById('main-content');
+        if (main) toggleSessionGridDrawer(main);
+      } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && isAnswered)) {
+        if (idx < ses.items.length - 1) {
           e.preventDefault();
-          store.goToQuestion(ses.currentIndex + 1);
+          store.goToQuestion(idx + 1);
+        } else if (e.key === 'Enter' && isAnswered) {
+          e.preventDefault();
+          store.finishSession('submitted');
         }
       } else if (e.key === 'ArrowLeft') {
-        store.goToQuestion(ses.currentIndex - 1);
+        store.goToQuestion(idx - 1);
       }
     }
   });

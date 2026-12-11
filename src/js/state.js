@@ -2,13 +2,18 @@ import { DEFAULT_QUESTIONS } from '../data/questions/index.js';
 import { SUBJECTS, getSubjectById } from '../data/subjects.js';
 import { loadPersistedData, savePersistedData } from './storage.js';
 import { SessionTimer } from './timer.js';
+import { shuffleArray, shuffleQuestionChoices } from './utils.js';
 
 export const DEFAULT_PREFERENCES = {
+  prefsVersion: 2,
   passingScore: 75,
   instantFeedbackInStudy: true,
   showReferences: true,
   shuffleQuestions: true,
-  shuffleChoices: false,
+  shuffleChoices: true,
+  recallFirstMode: false,
+  autoAdvanceOnRate: true,
+  dailyGoal: 20,
   allowHintInExam: true,
   allowRetryInStudy: true,
   requeueMissedInStudy: true,
@@ -38,7 +43,7 @@ function createEmptyStore() {
     deletedDefaultIds: [],
     flaggedIds: [],
     notesById: {},
-    // questionStats[qId] = { attempts, correct, lastCorrect, missed, box (0..4), nextReviewAt (ms), lastSeenAt (ms) }
+    // questionStats[qId] = { attempts, correct, lastCorrect, missed, box (0..4), streak, lapses, nextReviewAt (ms), lastSeenAt (ms) }
     questionStats: {},
     history: [],
     studyActivity: {}, // { 'YYYY-MM-DD': countReviewed }
@@ -46,16 +51,20 @@ function createEmptyStore() {
   };
 }
 
-function shuffleArray(list) {
-  const arr = [...list];
-  for (let i = arr.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+function shiftIndexedMap(mapObj, insertAt) {
+  if (!mapObj) return;
+  const keys = Object.keys(mapObj)
+    .map(Number)
+    .filter((k) => Number.isInteger(k) && k >= insertAt)
+    .sort((a, b) => b - a);
+
+  for (const k of keys) {
+    mapObj[k + 1] = mapObj[k];
+    delete mapObj[k];
   }
-  return arr;
 }
 
-class AppStore {
+export class AppStore {
   constructor() {
     this.data = createEmptyStore();
     this.currentView = 'home';
@@ -70,15 +79,28 @@ class AppStore {
   async init() {
     const loaded = await loadPersistedData();
     if (loaded) {
+      const loadedPrefs = loaded.preferences || {};
+      const needsChoiceShuffleMigration = (loadedPrefs.prefsVersion || 1) < 2;
+      const mergedPrefs = {
+        ...DEFAULT_PREFERENCES,
+        ...loadedPrefs,
+        prefsVersion: DEFAULT_PREFERENCES.prefsVersion,
+      };
+      if (needsChoiceShuffleMigration) {
+        // Upgrade legacy default (shuffleChoices: false) so answers are randomized out of the box
+        mergedPrefs.shuffleChoices = true;
+      }
+
       this.data = {
         ...createEmptyStore(),
         ...loaded,
         studyActivity: loaded.studyActivity || {},
-        preferences: {
-          ...DEFAULT_PREFERENCES,
-          ...(loaded.preferences || {}),
-        },
+        preferences: mergedPrefs,
       };
+
+      if (needsChoiceShuffleMigration) {
+        this.persist();
+      }
     }
     this.notify();
   }
@@ -145,6 +167,12 @@ class AppStore {
     if (!st || !st.attempts) return 0;
     if (typeof st.box === 'number') return st.box;
     return st.lastCorrect ? 2 : 1;
+  }
+
+  isTroubleItem(questionId) {
+    const st = this.data.questionStats[questionId];
+    if (!st) return false;
+    return (st.lapses || 0) >= 2 && this.getQuestionBox(questionId) < 4;
   }
 
   isDueForReview(questionId, now = Date.now()) {
@@ -312,7 +340,6 @@ class AppStore {
 
     let streak = 0;
     const cursor = new Date();
-    // If nothing reviewed today yet, still count streak up to yesterday
     if (todayCount === 0) {
       cursor.setDate(cursor.getDate() - 1);
     }
@@ -335,6 +362,7 @@ class AppStore {
     let learning = 0;
     let mastered = 0;
     let due = 0;
+    let trouble = 0;
 
     for (const q of questionList) {
       const box = this.getQuestionBox(q.id);
@@ -344,9 +372,10 @@ class AppStore {
       else mastered += 1;
 
       if (this.isDueForReview(q.id, now)) due += 1;
+      if (this.isTroubleItem(q.id)) trouble += 1;
     }
 
-    return { total: questionList.length, unseen, weak, learning, mastered, due };
+    return { total: questionList.length, unseen, weak, learning, mastered, due, trouble };
   }
 
   getTopicRetentionStats(subjectId) {
@@ -360,12 +389,50 @@ class AppStore {
     return Array.from(map.entries())
       .map(([topic, list]) => {
         const mem = this.getMemoryBreakdown(list);
+        const attempted = list.length - mem.unseen;
         const retentionPct = mem.total > 0
           ? Math.round(((mem.mastered + mem.learning * 0.5) / mem.total) * 100)
           : 0;
-        return { topic, ...mem, retentionPct };
+        return { topic, subjectId, attempted, ...mem, retentionPct };
       })
-      .sort((a, b) => b.weak - a.weak || b.due - a.due || a.retentionPct - b.retentionPct);
+      .sort((a, b) => b.trouble - a.trouble || b.weak - a.weak || b.due - a.due || a.retentionPct - b.retentionPct);
+  }
+
+  getNextBestRecommendation() {
+    const overall = this.getOverallStats();
+    const dailyGoal = this.data.preferences.dailyGoal || 20;
+    let weakestTopic = null;
+
+    for (const sub of SUBJECTS) {
+      const topics = this.getTopicRetentionStats(sub.id);
+      for (const tp of topics) {
+        if (tp.weak > 0 || tp.trouble > 0 || tp.due > 0) {
+          if (
+            !weakestTopic ||
+            tp.trouble > weakestTopic.trouble ||
+            (tp.trouble === weakestTopic.trouble && tp.weak > weakestTopic.weak) ||
+            (tp.trouble === weakestTopic.trouble && tp.weak === weakestTopic.weak && tp.due > weakestTopic.due) ||
+            (tp.trouble === weakestTopic.trouble && tp.weak === weakestTopic.weak && tp.due === weakestTopic.due && tp.retentionPct < weakestTopic.retentionPct)
+          ) {
+            weakestTopic = {
+              ...tp,
+              subjectName: sub.name,
+              shortName: sub.shortName,
+            };
+          }
+        }
+      }
+    }
+
+    return {
+      dueCount: overall.memory.due,
+      weakCount: overall.memory.weak,
+      troubleCount: overall.memory.trouble,
+      todayCount: overall.todayCount,
+      dailyGoal,
+      goalMet: overall.todayCount >= dailyGoal,
+      weakestTopic,
+    };
   }
 
   getSubjectPerformance(subjectId) {
@@ -487,33 +554,66 @@ class AppStore {
     };
   }
 
-  // --- SMART SPACED-REPETITION SESSION BUILDER ---
+  // --- PRIORITIZED REVIEW SESSION BUILDERS ---
 
-  startSmartReviewSession({ subjectId = null, targetCount = 20 } = {}) {
+  startSmartReviewSession({ subjectId = null, targetCount = 20, title = null } = {}) {
     const pool = subjectId ? this.getQuestionsBySubject(subjectId) : this.getAllQuestions();
     if (pool.length === 0) {
-      return { ok: false, error: 'No questions loaded yet. Import a dataset in Question Bank first.' };
+      return { ok: false, error: 'No questions loaded. Import a dataset in Question Bank first.' };
     }
 
     const now = Date.now();
-    const dueWeak = shuffleArray(pool.filter((q) => this.getQuestionBox(q.id) === 1));
+    const trouble = shuffleArray(pool.filter((q) => this.isTroubleItem(q.id)));
+    const troubleIds = new Set(trouble.map((q) => q.id));
+    const dueWeak = shuffleArray(
+      pool.filter((q) => !troubleIds.has(q.id) && this.getQuestionBox(q.id) === 1)
+    );
     const dueScheduled = shuffleArray(
-      pool.filter((q) => this.getQuestionBox(q.id) >= 2 && this.isDueForReview(q.id, now))
+      pool.filter((q) => !troubleIds.has(q.id) && this.getQuestionBox(q.id) >= 2 && this.isDueForReview(q.id, now))
     );
     const unseen = shuffleArray(pool.filter((q) => this.getQuestionBox(q.id) === 0));
     const other = shuffleArray(
-      pool.filter((q) => this.getQuestionBox(q.id) >= 2 && !this.isDueForReview(q.id, now))
+      pool.filter((q) => !troubleIds.has(q.id) && this.getQuestionBox(q.id) >= 2 && !this.isDueForReview(q.id, now))
     );
 
-    const prioritized = [...dueWeak, ...dueScheduled, ...unseen, ...other].slice(0, targetCount);
+    const prioritized = [...trouble, ...dueWeak, ...dueScheduled, ...unseen, ...other].slice(0, targetCount);
     const sub = subjectId ? getSubjectById(subjectId) : null;
 
     return this.startSession({
       mode: 'study',
       subjectIds: subjectId ? [subjectId] : [...new Set(prioritized.map((q) => q.subjectId))],
       questionIds: prioritized.map((q) => q.id),
-      timeMinutes: 0, // Untimed calm active-recall flow with elapsed clock
-      title: sub ? `Smart Recall — ${sub.name}` : 'Smart Spaced-Repetition Recall',
+      timeMinutes: 0,
+      title: title || (sub ? sub.name : 'Mixed Review'),
+      isSmartReview: true,
+    });
+  }
+
+  startWeakTopicSession(subjectId, topic, targetCount = 20) {
+    const pool = this.getQuestionsBySubject(subjectId).filter((q) => (q.topic || 'General') === topic);
+    if (pool.length === 0) {
+      return { ok: false, error: 'No questions found for this topic.' };
+    }
+
+    const now = Date.now();
+    const trouble = shuffleArray(pool.filter((q) => this.isTroubleItem(q.id)));
+    const troubleIds = new Set(trouble.map((q) => q.id));
+    const weak = shuffleArray(pool.filter((q) => !troubleIds.has(q.id) && this.getQuestionBox(q.id) === 1));
+    const due = shuffleArray(
+      pool.filter((q) => !troubleIds.has(q.id) && this.getQuestionBox(q.id) >= 2 && this.isDueForReview(q.id, now))
+    );
+    const unseen = shuffleArray(pool.filter((q) => this.getQuestionBox(q.id) === 0));
+    const other = shuffleArray(
+      pool.filter((q) => !troubleIds.has(q.id) && this.getQuestionBox(q.id) >= 2 && !this.isDueForReview(q.id, now))
+    );
+
+    const ordered = [...trouble, ...weak, ...due, ...unseen, ...other].slice(0, targetCount);
+    return this.startSession({
+      mode: 'study',
+      subjectIds: [subjectId],
+      questionIds: ordered.map((q) => q.id),
+      timeMinutes: 0,
+      title: topic,
       isSmartReview: true,
     });
   }
@@ -523,7 +623,7 @@ class AppStore {
   startSession({
     mode = 'study',
     subjectIds = [],
-    filter = 'all', // 'all' | 'due' | 'missed' | 'flagged' | 'unseen'
+    filter = 'all', // 'all' | 'due' | 'missed' | 'trouble' | 'flagged' | 'unseen'
     topicFilter = 'all',
     questionLimit = null,
     timeMinutes = null,
@@ -547,6 +647,8 @@ class AppStore {
         pool = pool.filter((q) => this.isDueForReview(q.id));
       } else if (filter === 'missed') {
         pool = pool.filter((q) => this.data.questionStats[q.id]?.missed);
+      } else if (filter === 'trouble') {
+        pool = pool.filter((q) => this.isTroubleItem(q.id));
       } else if (filter === 'flagged') {
         pool = pool.filter((q) => this.isFlagged(q.id));
       } else if (filter === 'unseen') {
@@ -566,19 +668,13 @@ class AppStore {
       pool = pool.slice(0, Number(questionLimit));
     }
 
+    const shouldShuffleChoices = Boolean(this.data.preferences.shuffleChoices);
     const items = pool.map((q) => {
-      let choiceEntries = q.choices.map((text, idx) => ({
-        text,
-        isCorrect: idx === q.correctIndex,
-      }));
-      if (this.data.preferences.shuffleChoices) {
-        choiceEntries = shuffleArray(choiceEntries);
-      }
-      const correctIndex = choiceEntries.findIndex((c) => c.isCorrect);
+      const prepared = shouldShuffleChoices
+        ? shuffleQuestionChoices(q)
+        : { ...q, choices: [...q.choices] };
       return {
-        ...q,
-        choices: choiceEntries.map((c) => c.text),
-        correctIndex,
+        ...prepared,
         isRequeued: false,
       };
     });
@@ -598,10 +694,10 @@ class AppStore {
     let sessionTitle = title;
     if (!sessionTitle) {
       if (resolvedSubjectIds.length === 1) {
-        const baseName = getSubjectById(resolvedSubjectIds[0])?.name || 'AE Session';
+        const baseName = getSubjectById(resolvedSubjectIds[0])?.name || 'Study';
         sessionTitle = topicFilter && topicFilter !== 'all' ? `${baseName} · ${topicFilter}` : baseName;
       } else if (resolvedSubjectIds.length === SUBJECTS.length) {
-        sessionTitle = 'Full AE Board Review';
+        sessionTitle = 'All Subjects';
       } else {
         sessionTitle = `${resolvedSubjectIds.length} Subjects`;
       }
@@ -611,6 +707,7 @@ class AppStore {
       id: `SES-${Date.now()}`,
       mode,
       isSmartReview,
+      recallFirst: mode === 'study' && Boolean(this.data.preferences.recallFirstMode),
       title: sessionTitle,
       subjectIds: resolvedSubjectIds,
       filter,
@@ -621,6 +718,7 @@ class AppStore {
       answers: {},
       eliminatedChoices: {},
       confidenceRatings: {}, // { [idx]: 'again' | 'hard' | 'good' | 'easy' }
+      revealedChoices: {},   // { [idx]: true } when recallFirst is active
       requeuedIds: new Set(),
       hintsUsed: 0,
       retriesUsed: 0,
@@ -655,6 +753,15 @@ class AppStore {
     return { ok: true };
   }
 
+  _insertSessionItem(ses, insertAt, item) {
+    const safePos = Math.max(0, Math.min(ses.items.length, insertAt));
+    shiftIndexedMap(ses.answers, safePos);
+    shiftIndexedMap(ses.eliminatedChoices, safePos);
+    shiftIndexedMap(ses.confidenceRatings, safePos);
+    shiftIndexedMap(ses.revealedChoices, safePos);
+    ses.items.splice(safePos, 0, item);
+  }
+
   stopActiveTimer() {
     if (this.timer) {
       this.timer.stop();
@@ -670,11 +777,41 @@ class AppStore {
     return paused;
   }
 
+  toggleSessionRecallFirst() {
+    const ses = this.activeSession;
+    if (!ses || ses.mode !== 'study') return false;
+    ses.recallFirst = !ses.recallFirst;
+    this.data.preferences.recallFirstMode = ses.recallFirst;
+    this.persist();
+    this.notify();
+    return ses.recallFirst;
+  }
+
+  revealCurrentChoices() {
+    const ses = this.activeSession;
+    if (!ses || ses.finished) return false;
+    ses.revealedChoices[ses.currentIndex] = true;
+    this.notify();
+    return true;
+  }
+
   goToQuestion(index) {
     if (!this.activeSession) return;
     const max = this.activeSession.items.length - 1;
     this.activeSession.currentIndex = Math.max(0, Math.min(max, index));
     this.notify();
+  }
+
+  findNextUnansweredIndex(fromIndex = 0) {
+    const ses = this.activeSession;
+    if (!ses) return -1;
+    const len = ses.items.length;
+    for (let offset = 1; offset <= len; offset += 1) {
+      const i = (fromIndex + offset) % len;
+      const ans = ses.answers[i];
+      if (!ans || ans.selectedIndex === null) return i;
+    }
+    return -1;
   }
 
   selectAnswer(choiceIndex) {
@@ -683,6 +820,9 @@ class AppStore {
     const idx = ses.currentIndex;
     const q = ses.items[idx];
     if (choiceIndex < 0 || choiceIndex >= q.choices.length) return null;
+
+    // Ensure choices are marked revealed if recallFirst was enabled
+    ses.revealedChoices[idx] = true;
 
     const eliminated = ses.eliminatedChoices[idx] || [];
     if (eliminated.includes(choiceIndex)) return null;
@@ -695,20 +835,27 @@ class AppStore {
     const isCorrect = choiceIndex === q.correctIndex;
     const usedHint = eliminated.length > 0;
     const priorAttempts = prevAnswer ? prevAnswer.attempts : 0;
+    const isImmediateRetry = Boolean(prevAnswer?.retried);
+    const recovered = Boolean(q.isRequeued && isCorrect);
 
     ses.answers[idx] = {
       selectedIndex: choiceIndex,
       isCorrect,
       attempts: priorAttempts + 1,
-      retried: prevAnswer ? prevAnswer.retried : false,
+      retried: isImmediateRetry,
+      recovered,
     };
 
     let requeued = false;
     if (ses.mode === 'study') {
-      this._recordQuestionStat(q.id, isCorrect, { usedHint });
+      this._recordQuestionStat(q.id, isCorrect, {
+        usedHint,
+        isImmediateRetry,
+        isRequeued: Boolean(q.isRequeued),
+      });
       this._incrementDailyActivity();
 
-      // Memory retention loop: if missed in Study Mode, re-queue once 3-4 cards later for spaced reinforcement
+      // Active recall loop: if missed in Study Mode, re-queue 3 items later with freshly shuffled choices
       if (
         !isCorrect &&
         this.data.preferences.requeueMissedInStudy &&
@@ -717,11 +864,11 @@ class AppStore {
       ) {
         ses.requeuedIds.add(q.id);
         const insertAt = Math.min(ses.items.length, idx + 4);
-        ses.items.splice(insertAt, 0, {
-          ...q,
-          isRequeued: true,
-        });
-        // Shift existing keyed state for indices >= insertAt (rare, only if user jumped ahead)
+        const requeuedItem = this.data.preferences.shuffleChoices
+          ? shuffleQuestionChoices(q, { avoidCorrectIndex: q.correctIndex })
+          : { ...q, choices: [...q.choices] };
+        requeuedItem.isRequeued = true;
+        this._insertSessionItem(ses, insertAt, requeuedItem);
         requeued = true;
       }
 
@@ -729,11 +876,11 @@ class AppStore {
     }
 
     this.notify();
-    return { isCorrect, q, requeued };
+    return { isCorrect, q, requeued, recovered };
   }
 
   /**
-   * Optional self-rating in Study Mode to fine-tune Spaced Repetition review interval.
+   * Self-rating in Study Mode to fine-tune Spaced Repetition review interval.
    */
   rateMemoryConfidence(rating) {
     const ses = this.activeSession;
@@ -749,16 +896,23 @@ class AppStore {
       lastCorrect: false,
       missed: false,
       box: 1,
+      streak: 0,
+      lapses: 0,
     };
 
     if (rating === 'again') {
       st.box = 1;
       st.missed = true;
+      st.streak = 0;
       st.nextReviewAt = now;
       if (!ses.requeuedIds.has(`${q.id}-again-${idx}`)) {
         ses.requeuedIds.add(`${q.id}-again-${idx}`);
         const insertAt = Math.min(ses.items.length, idx + 3);
-        ses.items.splice(insertAt, 0, { ...q, isRequeued: true });
+        const requeuedItem = this.data.preferences.shuffleChoices
+          ? shuffleQuestionChoices(q, { avoidCorrectIndex: q.correctIndex })
+          : { ...q, choices: [...q.choices] };
+        requeuedItem.isRequeued = true;
+        this._insertSessionItem(ses, insertAt, requeuedItem);
       }
     } else if (rating === 'hard') {
       st.box = 2;
@@ -787,7 +941,7 @@ class AppStore {
     if (!ses || ses.finished) return { ok: false, reason: 'No active session.' };
 
     if (ses.mode === 'exam' && !this.data.preferences.allowHintInExam) {
-      return { ok: false, reason: 'Hints are disabled for Practice Exam mode in Settings.' };
+      return { ok: false, reason: 'Hints are off in Exam mode.' };
     }
 
     const idx = ses.currentIndex;
@@ -795,12 +949,15 @@ class AppStore {
     const currentAns = ses.answers[idx];
 
     if (ses.mode === 'study' && currentAns && currentAns.selectedIndex !== null) {
-      return { ok: false, reason: 'Answer submitted. Click Retry to try again.' };
+      return { ok: false, reason: 'Already answered. Click Retry first.' };
     }
+
+    // Reveal choices if Think-First mode was hiding them
+    ses.revealedChoices[idx] = true;
 
     const eliminated = ses.eliminatedChoices[idx] || [];
     if (eliminated.length >= 1) {
-      return { ok: false, reason: 'Hint already used on this question.' };
+      return { ok: false, reason: 'Hint already used on this item.' };
     }
 
     const wrongIndices = q.choices
@@ -808,7 +965,7 @@ class AppStore {
       .filter((i) => i !== q.correctIndex && !eliminated.includes(i));
 
     if (wrongIndices.length === 0) {
-      return { ok: false, reason: 'No incorrect choices left to eliminate.' };
+      return { ok: false, reason: 'No wrong choices left to remove.' };
     }
 
     let candidates = wrongIndices;
@@ -839,7 +996,21 @@ class AppStore {
     const idx = ses.currentIndex;
     const prev = ses.answers[idx];
     if (!prev || prev.selectedIndex === null) {
-      return { ok: false, reason: 'Answer the question first before retrying.' };
+      return { ok: false, reason: 'Answer first before retrying.' };
+    }
+
+    // Re-shuffle choices on retry so the learner identifies the answer concept, not the letter
+    const currentItem = ses.items[idx];
+    if (this.data.preferences.shuffleChoices && currentItem) {
+      const reshuffled = shuffleQuestionChoices(currentItem, {
+        avoidCorrectIndex: currentItem.correctIndex,
+      });
+      ses.items[idx] = {
+        ...currentItem,
+        choices: reshuffled.choices,
+        correctIndex: reshuffled.correctIndex,
+      };
+      delete ses.eliminatedChoices[idx];
     }
 
     ses.answers[idx] = {
@@ -886,8 +1057,12 @@ class AppStore {
     const total = ses.items.length;
     let correct = 0;
     let answered = 0;
+    let requeuedCount = 0;
+    let recoveredCount = 0;
 
     const subjectMap = new Map();
+    const topicMap = new Map();
+
     const details = ses.items.map((q, idx) => {
       const ans = ses.answers[idx];
       const selectedIndex = ans ? ans.selectedIndex : null;
@@ -896,6 +1071,10 @@ class AppStore {
 
       if (selectedIndex !== null) answered += 1;
       if (isCorrect) correct += 1;
+      if (q.isRequeued) {
+        requeuedCount += 1;
+        if (isCorrect) recoveredCount += 1;
+      }
 
       if (ses.mode === 'exam') {
         this._recordQuestionStat(q.id, isCorrect, { usedHint: hintUsed });
@@ -916,10 +1095,26 @@ class AppStore {
       entry.total += 1;
       if (isCorrect) entry.correct += 1;
 
+      const topicName = q.topic || 'General';
+      const topicKey = `${q.subjectId}::${topicName}`;
+      if (!topicMap.has(topicKey)) {
+        const sub = getSubjectById(q.subjectId);
+        topicMap.set(topicKey, {
+          subjectId: q.subjectId,
+          subjectShortName: sub ? sub.shortName : q.subjectId,
+          topic: topicName,
+          correct: 0,
+          total: 0,
+        });
+      }
+      const tEntry = topicMap.get(topicKey);
+      tEntry.total += 1;
+      if (isCorrect) tEntry.correct += 1;
+
       return {
         questionId: q.id,
         subjectId: q.subjectId,
-        topic: q.topic,
+        topic: topicName,
         reference: q.reference,
         question: q.question,
         choices: q.choices,
@@ -942,6 +1137,13 @@ class AppStore {
       percentage: s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0,
     }));
 
+    const topicBreakdown = Array.from(topicMap.values())
+      .map((t) => ({
+        ...t,
+        percentage: t.total > 0 ? Math.round((t.correct / t.total) * 100) : 0,
+      }))
+      .sort((a, b) => a.percentage - b.percentage || b.total - a.total);
+
     const result = {
       id: ses.id,
       completedAt: new Date().toISOString(),
@@ -954,6 +1156,8 @@ class AppStore {
       answered,
       correct,
       incorrect: total - correct,
+      requeuedCount,
+      recoveredCount,
       percentage,
       passingScore,
       passed,
@@ -962,6 +1166,7 @@ class AppStore {
       hintsUsed: ses.hintsUsed,
       retriesUsed: ses.retriesUsed,
       subjectBreakdown,
+      topicBreakdown,
       details,
     };
 
@@ -1000,7 +1205,7 @@ class AppStore {
     this.data.studyActivity[key] = (this.data.studyActivity[key] || 0) + 1;
   }
 
-  _recordQuestionStat(questionId, isCorrect, { usedHint = false } = {}) {
+  _recordQuestionStat(questionId, isCorrect, { usedHint = false, isImmediateRetry = false, isRequeued = false } = {}) {
     const now = Date.now();
     const existing = this.data.questionStats[questionId] || {
       attempts: 0,
@@ -1008,21 +1213,44 @@ class AppStore {
       lastCorrect: false,
       missed: false,
       box: 0,
+      streak: 0,
+      lapses: 0,
       nextReviewAt: now,
       lastSeenAt: now,
     };
+
     existing.attempts += 1;
     if (isCorrect) existing.correct += 1;
-    existing.lastCorrect = Boolean(isCorrect);
-    existing.missed = !isCorrect;
     existing.lastSeenAt = now;
 
     const prevBox = typeof existing.box === 'number' ? existing.box : 0;
+
     if (!isCorrect) {
-      existing.box = 1; // Weak — needs immediate reinforcement
+      existing.lastCorrect = false;
+      existing.missed = true;
+      existing.streak = 0;
+      existing.lapses = (existing.lapses || 0) + 1;
+      existing.box = 1; // Weak — needs reinforcement
+    } else if (isImmediateRetry) {
+      // Same-card retry right after seeing the answer does not falsely promote mastery
+      existing.lastCorrect = true;
+      existing.box = Math.max(1, Math.min(prevBox || 1, 1));
+      existing.missed = true;
     } else if (usedHint) {
+      existing.lastCorrect = true;
+      existing.missed = false;
+      existing.streak = (existing.streak || 0) + 1;
       existing.box = Math.max(2, Math.min(prevBox || 2, 2)); // Cap at Learning if Hint assisted
+    } else if (isRequeued) {
+      // Successful delayed recall in the same session proves short-term recovery
+      existing.lastCorrect = true;
+      existing.missed = false;
+      existing.streak = 1;
+      existing.box = Math.max(2, prevBox);
     } else {
+      existing.lastCorrect = true;
+      existing.missed = false;
+      existing.streak = (existing.streak || 0) + 1;
       existing.box = Math.min(4, Math.max(2, prevBox + 1));
     }
 

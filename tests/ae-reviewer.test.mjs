@@ -8,6 +8,8 @@ import { SUBJECTS, SUBJECT_CATEGORIES, resolveSubjectId, getSubjectById } from '
 import { SUBJECT_ICONS, subjectIcon } from '../src/js/components/icons.js';
 import { evaluateAeExpression } from '../src/js/components/calculator.js';
 import { parseDatasetBuffer, buildWorkbookObject } from '../src/js/io/spreadsheet.js';
+import { escapeHtml, shuffleQuestionChoices } from '../src/js/utils.js';
+import { AppStore, DEFAULT_PREFERENCES } from '../src/js/state.js';
 
 const repoRoot = path.resolve(import.meta.dirname, '..');
 
@@ -49,11 +51,13 @@ test('Every AE subject has a bespoke vector SVG icon', () => {
   }
 });
 
-test('Bundled starter bank has 379 valid active items with unique IDs and valid keys', () => {
+test('Bundled starter bank has 379 valid active items with balanced A-D answer distribution', () => {
   const questions = loadBundledQuestions();
   assert.equal(questions.length, 379);
 
   const seenIds = new Set();
+  const globalDist = { 0: 0, 1: 0, 2: 0, 3: 0 };
+
   for (const q of questions) {
     assert.ok(q.id, 'Question missing id');
     assert.ok(!seenIds.has(q.id), `Duplicate question id: ${q.id}`);
@@ -67,7 +71,117 @@ test('Bundled starter bank has 379 valid active items with unique IDs and valid 
       `Out-of-range correctIndex for ${q.id}`
     );
     assert.ok(q.sourceOrigin, `Missing sourceOrigin for ${q.id}`);
+    globalDist[q.correctIndex] = (globalDist[q.correctIndex] || 0) + 1;
   }
+
+  // Ensure answers are genuinely distributed across A, B, C, D (never all letter A)
+  for (const idx of [0, 1, 2, 3]) {
+    assert.ok(globalDist[idx] >= 60, `Expected balanced distribution for choice index ${idx}, got ${globalDist[idx]}`);
+  }
+});
+
+test('shuffleQuestionChoices preserves correct answer text and avoids previous letter slot', () => {
+  const sample = {
+    id: 'TEST-1',
+    question: '2 + 2 = ?',
+    choices: ['4', '3', '5', '6'],
+    correctIndex: 0,
+  };
+
+  for (let i = 0; i < 30; i += 1) {
+    const shuffled = shuffleQuestionChoices(sample, { avoidCorrectIndex: 0 });
+    assert.equal(shuffled.choices[shuffled.correctIndex], '4');
+    assert.notEqual(shuffled.correctIndex, 0, 'Should move correct answer away from previous letter slot');
+    assert.equal(shuffled.choices.length, 4);
+  }
+});
+
+test('escapeHtml safely escapes HTML special characters', () => {
+  assert.equal(escapeHtml('x < 5 & y > 2 "ok"'), 'x &lt; 5 &amp; y &gt; 2 &quot;ok&quot;');
+});
+
+test('AppStore defaults to shuffled choices, clean titles, safe re-queue shifting, honest retry, and topic breakdown', () => {
+  assert.equal(DEFAULT_PREFERENCES.shuffleChoices, true);
+
+  const testStore = new AppStore();
+  const started = testStore.startSmartReviewSession({ subjectId: 'math', targetCount: 6 });
+  assert.equal(started.ok, true);
+  assert.equal(testStore.activeSession.title, 'Mathematics');
+  assert.ok(!/smart recall/i.test(testStore.activeSession.title));
+
+  // Jump ahead and answer index 4 first to verify index-shift integrity when index 0 gets re-queued at index 4
+  testStore.goToQuestion(4);
+  const item4 = testStore.activeSession.items[4];
+  testStore.selectAnswer(item4.correctIndex);
+  assert.equal(testStore.activeSession.answers[4].isCorrect, true);
+
+  // Return to index 0 and intentionally answer WRONG
+  testStore.goToQuestion(0);
+  const item0 = testStore.activeSession.items[0];
+  const wrongIdx = item0.choices.findIndex((_, i) => i !== item0.correctIndex);
+  const missOutcome = testStore.selectAnswer(wrongIdx);
+  assert.equal(missOutcome.isCorrect, false);
+  assert.equal(missOutcome.requeued, true);
+
+  // Re-queued copy inserted at index 4 -> original answered item4 must have shifted to index 5!
+  assert.equal(testStore.activeSession.items[4].id, item0.id);
+  assert.equal(testStore.activeSession.items[4].isRequeued, true);
+  assert.notEqual(testStore.activeSession.items[4].correctIndex, item0.correctIndex);
+  assert.equal(testStore.activeSession.answers[4], undefined);
+  assert.equal(testStore.activeSession.answers[5].isCorrect, true);
+
+  // Immediate same-card retry should NOT falsely promote box above 1
+  const retryRes = testStore.retryCurrentQuestion();
+  assert.equal(retryRes.ok, true);
+  const retriedItem0 = testStore.activeSession.items[0];
+  testStore.selectAnswer(retriedItem0.correctIndex);
+  assert.equal(testStore.getQuestionBox(item0.id), 1);
+
+  // Answering the delayed re-queued card at index 4 correctly DOES recover mastery to Box 2
+  testStore.goToQuestion(4);
+  const requeuedCopy = testStore.activeSession.items[4];
+  const recOutcome = testStore.selectAnswer(requeuedCopy.correctIndex);
+  assert.equal(recOutcome.recovered, true);
+  assert.equal(testStore.getQuestionBox(item0.id), 2);
+
+  // Think-First mode toggle and reveal
+  assert.equal(testStore.toggleSessionRecallFirst(), true);
+  testStore.goToQuestion(1);
+  assert.equal(testStore.activeSession.revealedChoices[1], undefined);
+  testStore.revealCurrentChoices();
+  assert.equal(testStore.activeSession.revealedChoices[1], true);
+
+  // Finish session and verify topicBreakdown & recovery stats
+  const result = testStore.finishSession('submitted');
+  assert.ok(Array.isArray(result.topicBreakdown) && result.topicBreakdown.length > 0);
+  assert.equal(result.requeuedCount, 1);
+  assert.equal(result.recoveredCount, 1);
+  testStore.stopActiveTimer();
+});
+
+test('AppStore flags items missed 2+ times as Trouble items and surfaces recommendations', () => {
+  const testStore = new AppStore();
+  testStore.startSmartReviewSession({ subjectId: 'aero', targetCount: 4 });
+  const item = testStore.activeSession.items[0];
+  const wrong1 = item.choices.findIndex((_, i) => i !== item.correctIndex);
+  testStore.selectAnswer(wrong1);
+  assert.equal(testStore.isTroubleItem(item.id), false);
+
+  // Miss the re-queued copy too (2nd lapse -> Trouble item)
+  const rqIdx = testStore.activeSession.items.findIndex((it, idx) => idx > 0 && it.id === item.id);
+  assert.ok(rqIdx > 0);
+  testStore.goToQuestion(rqIdx);
+  const rqItem = testStore.activeSession.items[rqIdx];
+  const wrong2 = rqItem.choices.findIndex((_, i) => i !== rqItem.correctIndex);
+  testStore.selectAnswer(wrong2);
+
+  assert.equal(testStore.isTroubleItem(item.id), true);
+  const rec = testStore.getNextBestRecommendation();
+  assert.equal(rec.troubleCount, 1);
+  assert.ok(rec.weakestTopic);
+  assert.equal(rec.weakestTopic.subjectId, 'aero');
+
+  testStore.abandonSession();
 });
 
 test('AE scientific calculator evaluates arithmetic, trig (DEG/RAD), roots, powers, and rejects invalid input', () => {

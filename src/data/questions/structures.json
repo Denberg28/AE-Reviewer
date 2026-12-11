@@ -8,9 +8,9 @@
     "question": "A 10,000 N axial tensile load acts on 100 mm². What is average normal stress?",
     "choices": [
       "100 MPa",
-      "10 MPa",
       "1 MPa",
-      "1,000 MPa"
+      "1,000 MPa",
+      "10 MPa"
     ],
     "correctIndex": 0,
     "explanation": "σ = F/A = 10000/100 = 100 N/mm² = 100 MPa."
@@ -23,12 +23,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 2 m bar elongates by 1 mm. What is engineering strain?",
     "choices": [
-      "0.0005",
+      "2",
       "0.002",
-      "0.5",
-      "2"
+      "0.0005",
+      "0.5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Strain = ΔL/L = 0.001/2 = 0.0005, dimensionless."
   },
   {
@@ -39,12 +39,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "With E = 70 GPa and elastic strain 0.001, what is uniaxial stress?",
     "choices": [
-      "70 MPa",
+      "0.07 MPa",
       "7 MPa",
-      "700 MPa",
-      "0.07 MPa"
+      "70 MPa",
+      "700 MPa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Within the linear elastic range, σ = Eε = 70×10⁹×0.001 = 70×10⁶ Pa."
   },
   {
@@ -55,12 +55,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A simply supported 4 m beam has a 1,000 N point load at midspan. What is each vertical reaction?",
     "choices": [
-      "500 N",
+      "2,000 N",
       "1,000 N",
       "250 N",
-      "2,000 N"
+      "500 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Symmetry gives equal reactions; their sum must balance the 1000 N downward load."
   },
   {
@@ -71,12 +71,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "Using σ = My/I, where is bending normal stress zero in a homogeneous beam under pure bending?",
     "choices": [
-      "At the neutral axis",
-      "At the outermost fiber",
       "At every upper surface",
-      "Only at supports"
+      "Only at supports",
+      "At the outermost fiber",
+      "At the neutral axis"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Distance y from the neutral axis is zero there, making bending normal stress zero."
   },
   {
@@ -103,12 +103,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "Which structural member primarily carries axial compressive load?",
     "choices": [
-      "A strut",
+      "An unbonded sealant bead",
       "A tension-only cable",
       "A flexible wire in slack",
-      "An unbonded sealant bead"
+      "A strut"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "A strut is designed to resist compression; instability by buckling must be considered."
   },
   {
@@ -119,12 +119,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "In Euler buckling with fixed E, I and end conditions, doubling column length changes critical load by what factor?",
     "choices": [
-      "One quarter",
-      "Two",
       "Four",
-      "One half"
+      "One quarter",
+      "One half",
+      "Two"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Pcr = π²EI/(KL)². Doubling L increases the denominator fourfold."
   },
   {
@@ -135,12 +135,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 100 kg mass is at x = 1 m and a 300 kg mass is at x = 3 m. Where is their combined CG?",
     "choices": [
-      "2.5 m",
       "2.0 m",
       "1.5 m",
+      "2.5 m",
       "4.0 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "xCG = Σmx/Σm = (100×1 + 300×3)/400 = 2.5 m."
   },
   {
@@ -151,12 +151,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Allowable stress is 150 MPa and applied stress is 100 MPa. Using MS = allowable/applied − 1, what is margin of safety?",
     "choices": [
-      "0.5",
+      "−0.5",
       "1.5",
-      "50 MPa",
-      "−0.5"
+      "0.5",
+      "50 MPa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "MS = 150/100 − 1 = 0.5; it is dimensionless."
   },
   {
@@ -167,12 +167,12 @@
     "reference": "FAA AMT Handbook – Airframe (8083-31B) (Airframe: aircraft structures, sheet-metal repair, corrosion, nondestructive inspection)",
     "question": "Which describes fatigue failure?",
     "choices": [
-      "Crack initiation and growth under repeated loading",
       "Only instantaneous melting",
-      "Only overload above ultimate stress",
-      "A guaranteed increase in strength with cycles"
+      "Crack initiation and growth under repeated loading",
+      "A guaranteed increase in strength with cycles",
+      "Only overload above ultimate stress"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Repeated stress cycles can grow cracks even when nominal stress is below static ultimate strength."
   },
   {
@@ -183,12 +183,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "An axial force of 4000 N acts on 100 mm². Find average normal stress.",
     "choices": [
+      "60 MPa",
       "40 MPa",
       "20 MPa",
-      "80 MPa",
-      "60 MPa"
+      "80 MPa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "σ = F/A = 4000/100 = 40 N/mm² = 40 MPa."
   },
   {
@@ -199,12 +199,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 1000 mm bar extends by 2 mm. Find engineering strain.",
     "choices": [
-      "0.002",
-      "0.001",
       "0.004",
-      "0.003"
+      "0.003",
+      "0.002",
+      "0.001"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "ε = ΔL/L = 2/1000 = 0.002, dimensionless."
   },
   {
@@ -216,9 +216,9 @@
     "question": "An elastic bar has F = 2000 N, L = 1000 mm, A = 100 mm² and E = 100000 N/mm². Find extension FL/(AE).",
     "choices": [
       "0.2 mm",
-      "0.1 mm",
+      "0.3 mm",
       "0.4 mm",
-      "0.3 mm"
+      "0.1 mm"
     ],
     "correctIndex": 0,
     "explanation": "ΔL = 2000×1000/(100×100000) = 0.2 mm. Assumes uniform axial loading and linear elasticity."
@@ -231,12 +231,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A simply supported beam carries only a central 2000 N point load. What is each support reaction?",
     "choices": [
+      "1,500 N",
       "1,000 N",
       "500 N",
-      "2,000 N",
-      "1,500 N"
+      "2,000 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Symmetry and vertical equilibrium give each reaction P/2 = 1000 N."
   },
   {
@@ -263,12 +263,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "Equal 100 kg masses lie at x = 2 m and x = 6 m. Find their combined CG.",
     "choices": [
-      "4 m",
       "2 m",
+      "6 m",
       "8 m",
-      "6 m"
+      "4 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "xCG = (100×2 + 100×6)/200 = 4 m."
   },
   {
@@ -279,12 +279,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 40 N force acts perpendicular to a 0.5 m lever. Find torque magnitude.",
     "choices": [
-      "20 N·m",
       "10 N·m",
-      "40 N·m",
-      "30 N·m"
+      "20 N·m",
+      "30 N·m",
+      "40 N·m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "T = Fr = 40×0.5 = 20 N·m."
   },
   {
@@ -313,8 +313,8 @@
     "choices": [
       "60 MPa",
       "30 MPa",
-      "120 MPa",
-      "90 MPa"
+      "90 MPa",
+      "120 MPa"
     ],
     "correctIndex": 0,
     "explanation": "σ = F/A = 6000/100 = 60 N/mm² = 60 MPa."
@@ -327,12 +327,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 1000 mm bar extends by 3 mm. Find engineering strain.",
     "choices": [
-      "0.003",
-      "0.002",
       "0.006",
-      "0.005"
+      "0.002",
+      "0.005",
+      "0.003"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "ε = ΔL/L = 3/1000 = 0.003, dimensionless."
   },
   {
@@ -343,12 +343,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "An elastic bar has F = 3000 N, L = 1000 mm, A = 100 mm² and E = 100000 N/mm². Find extension FL/(AE).",
     "choices": [
-      "0.3 mm",
+      "0.45 mm",
       "0.15 mm",
-      "0.6 mm",
-      "0.45 mm"
+      "0.3 mm",
+      "0.6 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "ΔL = 3000×1000/(100×100000) = 0.3 mm. Assumes uniform axial loading and linear elasticity."
   },
   {
@@ -360,9 +360,9 @@
     "question": "A simply supported beam carries only a central 3000 N point load. What is each support reaction?",
     "choices": [
       "1,500 N",
-      "750 N",
       "3,000 N",
-      "2,250 N"
+      "2,250 N",
+      "750 N"
     ],
     "correctIndex": 0,
     "explanation": "Symmetry and vertical equilibrium give each reaction P/2 = 1500 N."
@@ -375,12 +375,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A simply supported 4 m beam carries a central 3000 N point load. Find maximum bending moment.",
     "choices": [
-      "3,000 N·m",
-      "1,500 N·m",
+      "4,500 N·m",
       "6,000 N·m",
-      "4,500 N·m"
+      "1,500 N·m",
+      "3,000 N·m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "Mmax = PL/4 = 3000×4/4 = 3000 N·m."
   },
   {
@@ -391,12 +391,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "Equal 100 kg masses lie at x = 3 m and x = 7 m. Find their combined CG.",
     "choices": [
-      "5 m",
-      "2.5 m",
+      "7.5 m",
       "10 m",
-      "7.5 m"
+      "5 m",
+      "2.5 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "xCG = (100×3 + 100×7)/200 = 5 m."
   },
   {
@@ -407,12 +407,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 60 N force acts perpendicular to a 0.5 m lever. Find torque magnitude.",
     "choices": [
+      "45 N·m",
       "30 N·m",
       "15 N·m",
-      "60 N·m",
-      "45 N·m"
+      "60 N·m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "T = Fr = 60×0.5 = 30 N·m."
   },
   {
@@ -423,12 +423,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Allowable stress is 400 MPa and applied stress is 100 MPa. Find MS = allowable/applied − 1.",
     "choices": [
-      "3",
+      "4.5",
       "1.5",
       "6",
-      "4.5"
+      "3"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "MS = 400/100−1 = 3, dimensionless."
   },
   {
@@ -455,12 +455,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 1000 mm bar extends by 4 mm. Find engineering strain.",
     "choices": [
-      "0.004",
-      "0.002",
       "0.008",
+      "0.002",
+      "0.004",
       "0.006"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "ε = ΔL/L = 4/1000 = 0.004, dimensionless."
   },
   {
@@ -471,12 +471,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "An elastic bar has F = 4000 N, L = 1000 mm, A = 100 mm² and E = 100000 N/mm². Find extension FL/(AE).",
     "choices": [
-      "0.4 mm",
       "0.2 mm",
       "0.8 mm",
+      "0.4 mm",
       "0.6 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "ΔL = 4000×1000/(100×100000) = 0.4 mm. Assumes uniform axial loading and linear elasticity."
   },
   {
@@ -488,9 +488,9 @@
     "question": "A simply supported beam carries only a central 4000 N point load. What is each support reaction?",
     "choices": [
       "2,000 N",
+      "3,000 N",
       "1,000 N",
-      "4,000 N",
-      "3,000 N"
+      "4,000 N"
     ],
     "correctIndex": 0,
     "explanation": "Symmetry and vertical equilibrium give each reaction P/2 = 2000 N."
@@ -504,8 +504,8 @@
     "question": "A simply supported 4 m beam carries a central 4000 N point load. Find maximum bending moment.",
     "choices": [
       "4,000 N·m",
-      "2,000 N·m",
       "8,000 N·m",
+      "2,000 N·m",
       "6,000 N·m"
     ],
     "correctIndex": 0,
@@ -519,12 +519,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "Equal 100 kg masses lie at x = 4 m and x = 8 m. Find their combined CG.",
     "choices": [
-      "6 m",
-      "3 m",
       "12 m",
+      "3 m",
+      "6 m",
       "9 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "xCG = (100×4 + 100×8)/200 = 6 m."
   },
   {
@@ -535,12 +535,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 80 N force acts perpendicular to a 0.5 m lever. Find torque magnitude.",
     "choices": [
-      "40 N·m",
-      "20 N·m",
       "80 N·m",
-      "60 N·m"
+      "60 N·m",
+      "40 N·m",
+      "20 N·m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "T = Fr = 80×0.5 = 40 N·m."
   },
   {
@@ -551,12 +551,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Allowable stress is 500 MPa and applied stress is 100 MPa. Find MS = allowable/applied − 1.",
     "choices": [
-      "4",
-      "2",
       "8",
-      "6"
+      "6",
+      "2",
+      "4"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "MS = 500/100−1 = 4, dimensionless."
   },
   {
@@ -567,12 +567,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "An axial force of 10000 N acts on 100 mm². Find average normal stress.",
     "choices": [
-      "100 MPa",
-      "50 MPa",
       "200 MPa",
-      "150 MPa"
+      "100 MPa",
+      "150 MPa",
+      "50 MPa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "σ = F/A = 10000/100 = 100 N/mm² = 100 MPa."
   },
   {
@@ -585,8 +585,8 @@
     "choices": [
       "0.005",
       "0.003",
-      "0.01",
-      "0.007"
+      "0.007",
+      "0.01"
     ],
     "correctIndex": 0,
     "explanation": "ε = ΔL/L = 5/1000 = 0.005, dimensionless."
@@ -599,12 +599,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "An elastic bar has F = 5000 N, L = 1000 mm, A = 100 mm² and E = 100000 N/mm². Find extension FL/(AE).",
     "choices": [
+      "0.75 mm",
       "0.5 mm",
       "0.25 mm",
-      "1 mm",
-      "0.75 mm"
+      "1 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "ΔL = 5000×1000/(100×100000) = 0.5 mm. Assumes uniform axial loading and linear elasticity."
   },
   {
@@ -615,12 +615,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A simply supported beam carries only a central 5000 N point load. What is each support reaction?",
     "choices": [
-      "2,500 N",
       "1,250 N",
       "5,000 N",
+      "2,500 N",
       "3,750 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Symmetry and vertical equilibrium give each reaction P/2 = 2500 N."
   },
   {
@@ -631,12 +631,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A simply supported 4 m beam carries a central 5000 N point load. Find maximum bending moment.",
     "choices": [
-      "5,000 N·m",
       "2,500 N·m",
       "10,000 N·m",
+      "5,000 N·m",
       "7,500 N·m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Mmax = PL/4 = 5000×4/4 = 5000 N·m."
   },
   {
@@ -647,12 +647,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "Equal 100 kg masses lie at x = 5 m and x = 9 m. Find their combined CG.",
     "choices": [
-      "7 m",
       "3.5 m",
       "14 m",
-      "10.5 m"
+      "10.5 m",
+      "7 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "xCG = (100×5 + 100×9)/200 = 7 m."
   },
   {
@@ -663,12 +663,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 100 N force acts perpendicular to a 0.5 m lever. Find torque magnitude.",
     "choices": [
-      "50 N·m",
-      "25 N·m",
       "100 N·m",
+      "25 N·m",
+      "50 N·m",
       "75 N·m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "T = Fr = 100×0.5 = 50 N·m."
   },
   {
@@ -679,12 +679,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Allowable stress is 600 MPa and applied stress is 100 MPa. Find MS = allowable/applied − 1.",
     "choices": [
-      "5",
-      "2.5",
+      "7.5",
       "10",
-      "7.5"
+      "2.5",
+      "5"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "MS = 600/100−1 = 5, dimensionless."
   },
   {
@@ -695,12 +695,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "An axial force of 12000 N acts on 100 mm². Find average normal stress.",
     "choices": [
-      "120 MPa",
+      "180 MPa",
       "60 MPa",
       "240 MPa",
-      "180 MPa"
+      "120 MPa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "σ = F/A = 12000/100 = 120 N/mm² = 120 MPa."
   },
   {
@@ -712,8 +712,8 @@
     "question": "A 1000 mm bar extends by 6 mm. Find engineering strain.",
     "choices": [
       "0.006",
-      "0.003",
       "0.012",
+      "0.003",
       "0.009"
     ],
     "correctIndex": 0,
@@ -728,9 +728,9 @@
     "question": "An elastic bar has F = 6000 N, L = 1000 mm, A = 100 mm² and E = 100000 N/mm². Find extension FL/(AE).",
     "choices": [
       "0.6 mm",
+      "0.9 mm",
       "0.3 mm",
-      "1.2 mm",
-      "0.9 mm"
+      "1.2 mm"
     ],
     "correctIndex": 0,
     "explanation": "ΔL = 6000×1000/(100×100000) = 0.6 mm. Assumes uniform axial loading and linear elasticity."
@@ -759,12 +759,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A simply supported 4 m beam carries a central 6000 N point load. Find maximum bending moment.",
     "choices": [
-      "6,000 N·m",
+      "9,000 N·m",
       "3,000 N·m",
-      "12,000 N·m",
-      "9,000 N·m"
+      "6,000 N·m",
+      "12,000 N·m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Mmax = PL/4 = 6000×4/4 = 6000 N·m."
   },
   {
@@ -777,8 +777,8 @@
     "choices": [
       "8 m",
       "4 m",
-      "16 m",
-      "12 m"
+      "12 m",
+      "16 m"
     ],
     "correctIndex": 0,
     "explanation": "xCG = (100×6 + 100×10)/200 = 8 m."
@@ -793,8 +793,8 @@
     "choices": [
       "60 N·m",
       "30 N·m",
-      "120 N·m",
-      "90 N·m"
+      "90 N·m",
+      "120 N·m"
     ],
     "correctIndex": 0,
     "explanation": "T = Fr = 120×0.5 = 60 N·m."
@@ -808,9 +808,9 @@
     "question": "Allowable stress is 700 MPa and applied stress is 100 MPa. Find MS = allowable/applied − 1.",
     "choices": [
       "6",
-      "3",
+      "9",
       "12",
-      "9"
+      "3"
     ],
     "correctIndex": 0,
     "explanation": "MS = 700/100−1 = 6, dimensionless."
@@ -823,12 +823,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "An axial force of 14000 N acts on 100 mm². Find average normal stress.",
     "choices": [
-      "140 MPa",
-      "70 MPa",
       "280 MPa",
+      "70 MPa",
+      "140 MPa",
       "210 MPa"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "σ = F/A = 14000/100 = 140 N/mm² = 140 MPa."
   },
   {
@@ -839,12 +839,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 1000 mm bar extends by 7 mm. Find engineering strain.",
     "choices": [
-      "0.007",
       "0.004",
+      "0.007",
       "0.014",
       "0.011"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "ε = ΔL/L = 7/1000 = 0.007, dimensionless."
   },
   {
@@ -855,12 +855,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "An elastic bar has F = 7000 N, L = 1000 mm, A = 100 mm² and E = 100000 N/mm². Find extension FL/(AE).",
     "choices": [
-      "0.7 mm",
+      "1.05 mm",
       "0.35 mm",
       "1.4 mm",
-      "1.05 mm"
+      "0.7 mm"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "ΔL = 7000×1000/(100×100000) = 0.7 mm. Assumes uniform axial loading and linear elasticity."
   },
   {
@@ -871,12 +871,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A simply supported beam carries only a central 7000 N point load. What is each support reaction?",
     "choices": [
-      "3,500 N",
       "1,750 N",
+      "3,500 N",
       "7,000 N",
       "5,250 N"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Symmetry and vertical equilibrium give each reaction P/2 = 3500 N."
   },
   {
@@ -888,8 +888,8 @@
     "question": "A simply supported 4 m beam carries a central 7000 N point load. Find maximum bending moment.",
     "choices": [
       "7,000 N·m",
-      "3,500 N·m",
       "14,000 N·m",
+      "3,500 N·m",
       "10,500 N·m"
     ],
     "correctIndex": 0,
@@ -903,12 +903,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "Equal 100 kg masses lie at x = 7 m and x = 11 m. Find their combined CG.",
     "choices": [
-      "9 m",
       "4.5 m",
-      "18 m",
-      "13.5 m"
+      "9 m",
+      "13.5 m",
+      "18 m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "xCG = (100×7 + 100×11)/200 = 9 m."
   },
   {
@@ -919,12 +919,12 @@
     "reference": "OpenStax University Physics Volume 1 (Chapters 5, 6, 10, 12: forces, circular motion, torque, elasticity)",
     "question": "A 140 N force acts perpendicular to a 0.5 m lever. Find torque magnitude.",
     "choices": [
-      "70 N·m",
-      "35 N·m",
       "140 N·m",
-      "105 N·m"
+      "70 N·m",
+      "105 N·m",
+      "35 N·m"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "T = Fr = 140×0.5 = 70 N·m."
   },
   {
@@ -935,12 +935,12 @@
     "reference": "FAA AMT Handbook – General (8083-30B) (General: materials, basic physics, maintenance publications, inspection)",
     "question": "Allowable stress is 800 MPa and applied stress is 100 MPa. Find MS = allowable/applied − 1.",
     "choices": [
-      "7",
-      "3.5",
       "14",
-      "10.5"
+      "3.5",
+      "10.5",
+      "7"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "explanation": "MS = 800/100−1 = 7, dimensionless."
   }
 ]

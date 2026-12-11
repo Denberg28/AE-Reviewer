@@ -3,48 +3,52 @@ import { store } from '../state.js';
 import { icon, subjectIcon } from '../components/icons.js';
 import { openLaunchModal } from '../components/launchModal.js';
 import { showToast } from '../components/toast.js';
+import { escapeHtml } from '../utils.js';
 
 export function renderHomeView(container) {
   const overall = store.getOverallStats();
+  const rec = store.getNextBestRecommendation();
   const { memory, streak, todayCount } = overall;
   const passingScore = store.data.preferences.passingScore || 75;
+  const dailyGoal = rec.dailyGoal || 20;
+  const goalPct = Math.min(100, Math.round((todayCount / dailyGoal) * 100));
   const populatedSubjectIds = SUBJECTS
     .filter((s) => store.getQuestionsBySubject(s.id).length > 0)
     .map((s) => s.id);
 
   container.innerHTML = `
     <div class="view-page home-page">
-      <!-- Minimalist Study Hub Header -->
+      <!-- Clean Study Header -->
       <section class="hub-header">
         <div class="hub-header-main">
           <div>
-            <h1 class="page-title">AE Study Hub</h1>
+            <h1 class="page-title">Subjects</h1>
             <p class="page-subtitle">
-              ${overall.totalBank} questions loaded across ${overall.populatedSubjects} of ${SUBJECTS.length} PRC AELE subjects
+              ${overall.totalBank} questions &middot; ${overall.populatedSubjects} of ${SUBJECTS.length} subjects
             </p>
           </div>
           <div class="hub-actions">
-            <button class="btn btn-primary" id="hero-smart-recall" ${overall.totalBank === 0 ? 'disabled' : ''}>
-              ${icon('play')} Smart Recall${memory.due > 0 ? ` (${memory.due} due)` : ' (20)'}
+            <button class="btn btn-primary" id="hero-start-review" ${overall.totalBank === 0 ? 'disabled' : ''}>
+              ${icon('play')} ${memory.due > 0 ? `Review Due (${memory.due})` : 'Mixed Review (20)'}
             </button>
             <button class="btn btn-navy-soft" id="hero-start-exam" ${populatedSubjectIds.length === 0 ? 'disabled' : ''}>
-              ${icon('exam')} Practice Exam
+              ${icon('exam')} Mock Exam
             </button>
             <button class="btn btn-ghost" id="hero-open-bank">
-              ${icon('upload')} Import Excel / JSON
+              ${icon('upload')} Import
             </button>
           </div>
         </div>
 
-        <!-- Quiet Memory Retention Telemetry Strip -->
+        <!-- Telemetry Strip with Daily Goal -->
         <div class="retention-strip">
           <div class="ret-stat">
-            <span class="ret-label">Due for Review</span>
+            <span class="ret-label">Due</span>
             <strong class="ret-val">${memory.due}</strong>
           </div>
           <div class="ret-divider"></div>
           <div class="ret-stat">
-            <span class="ret-label">Weak / Missed</span>
+            <span class="ret-label">Weak</span>
             <strong class="ret-val ${memory.weak > 0 ? 'val-fail' : ''}">${memory.weak}</strong>
           </div>
           <div class="ret-divider"></div>
@@ -53,26 +57,62 @@ export function renderHomeView(container) {
             <strong class="ret-val val-pass">${memory.mastered} <span class="ret-of">/ ${overall.totalBank}</span></strong>
           </div>
           <div class="ret-divider"></div>
-          <div class="ret-stat">
-            <span class="ret-label">Reviewed Today</span>
-            <strong class="ret-val">${todayCount}</strong>
+          <div class="ret-stat ret-goal-stat">
+            <span class="ret-label">Today</span>
+            <strong class="ret-val ${rec.goalMet ? 'val-pass' : ''}">${todayCount} <span class="ret-of">/ ${dailyGoal}</span></strong>
+            <div class="goal-mini-bar"><div class="goal-mini-fill" style="width:${goalPct}%"></div></div>
           </div>
           <div class="ret-divider"></div>
           <div class="ret-stat">
-            <span class="ret-label">Study Streak</span>
+            <span class="ret-label">Streak</span>
             <strong class="ret-val">${streak} ${streak === 1 ? 'day' : 'days'}</strong>
           </div>
         </div>
+
+        <!-- Next Best Focus Strip (shown when there are weak, trouble, or due topics) -->
+        ${(rec.weakestTopic || rec.troubleCount > 0) ? `
+          <div class="focus-action-bar">
+            <div class="focus-copy">
+              <span class="focus-tag">Focus Next</span>
+              ${rec.weakestTopic ? `
+                <span>
+                  <strong>${escapeHtml(rec.weakestTopic.topic)}</strong>
+                  <span class="muted">(${escapeHtml(rec.weakestTopic.shortName)} &middot; ${rec.weakestTopic.weak} weak${rec.weakestTopic.trouble > 0 ? `, ${rec.weakestTopic.trouble} trouble` : ''})</span>
+                </span>
+              ` : `
+                <span><strong>${rec.troubleCount} trouble ${rec.troubleCount === 1 ? 'item' : 'items'}</strong> missed multiple times</span>
+              `}
+            </div>
+            <div class="focus-btns">
+              ${rec.weakestTopic ? `
+                <button
+                  type="button"
+                  class="btn btn-navy btn-xs"
+                  id="btn-drill-weakest-topic"
+                  data-subject="${escapeHtml(rec.weakestTopic.subjectId)}"
+                  data-topic="${escapeHtml(rec.weakestTopic.topic)}"
+                >
+                  Drill Topic
+                </button>
+              ` : ''}
+              ${rec.troubleCount > 0 ? `
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-drill-trouble-home">
+                  Trouble Items (${rec.troubleCount})
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        ` : ''}
       </section>
 
-      <!-- Official 3-Day PRC AELE Subject Blueprint -->
+      <!-- Official 3-Day PRC AELE Subject Grid -->
       ${SUBJECT_CATEGORIES.map((category) => {
         const subjects = SUBJECTS.filter((s) => s.category === category.id);
         return `
           <section class="category-section" aria-labelledby="cat-${category.id}">
             <div class="section-header">
-              <h2 class="section-title" id="cat-${category.id}">${category.name}</h2>
-              <span class="section-spec">${category.typicalItemsLabel} &middot; ${category.typicalTimeLabel}</span>
+              <h2 class="section-title" id="cat-${category.id}">${escapeHtml(category.name)}</h2>
+              <span class="section-spec">${escapeHtml(category.typicalItemsLabel)} &middot; ${escapeHtml(category.typicalTimeLabel)}</span>
             </div>
 
             <div class="subject-grid-ae">
@@ -85,7 +125,7 @@ export function renderHomeView(container) {
                 const learningPct = mem.total > 0 ? (mem.learning / mem.total) * 100 : 0;
                 const weakPct = mem.total > 0 ? (mem.weak / mem.total) * 100 : 0;
 
-                let statusPill = '<span class="pill-quiet">Blank</span>';
+                let statusPill = '<span class="pill-quiet">Empty</span>';
                 if (!isBlank) {
                   if (mem.due > 0) {
                     statusPill = `<span class="pill-navy">${mem.due} due</span>`;
@@ -104,16 +144,14 @@ export function renderHomeView(container) {
                       <div class="subject-card-head-left">
                         <span class="subject-icon-chip" aria-hidden="true">${subjectIcon(sub.id)}</span>
                         <div class="subject-title-wrap">
-                          <h3 class="subject-name">${sub.name}</h3>
+                          <h3 class="subject-name">${escapeHtml(sub.name)}</h3>
                           <div class="subject-inline-spec">
-                            ${isBlank
-                              ? `<span>0 loaded &middot; ${sub.timeAllocationLabel} PRC slot</span>`
-                              : `<span>${perf.totalAvailable} loaded &middot; ${sub.timeAllocationLabel} PRC slot</span>`}
+                            <span>${perf.totalAvailable} items &middot; ${sub.timeAllocationLabel}</span>
                           </div>
                         </div>
                       </div>
                       <div class="subject-card-badges">
-                        <span class="weight-pill" title="Official PRC AELE Exam Weight">${sub.weight}%</span>
+                        <span class="weight-pill" title="PRC AELE Weight">${sub.weight}%</span>
                         ${statusPill}
                       </div>
                     </div>
@@ -127,7 +165,7 @@ export function renderHomeView(container) {
                         </div>
                         <div class="memory-bar-meta">
                           <span>${mem.mastered} mastered &middot; ${mem.learning} learning</span>
-                          <span>${perf.accuracy !== null ? `${perf.accuracy}% acc` : 'Unstarted'}</span>
+                          <span>${perf.accuracy !== null ? `${perf.accuracy}%` : 'New'}</span>
                         </div>
                       </div>
                     ` : ''}
@@ -135,11 +173,11 @@ export function renderHomeView(container) {
                     <div class="subject-card-actions">
                       ${isBlank ? `
                         <button class="btn btn-ghost btn-sm" data-action="upload" data-subject="${sub.id}" style="flex:1;">
-                          ${icon('upload')} Import Excel / Add Questions
+                          ${icon('upload')} Add Questions
                         </button>
                       ` : `
-                        <button class="btn btn-navy btn-sm" data-action="smart" data-subject="${sub.id}">
-                          ${icon('book')} Smart Study (${drillCount})
+                        <button class="btn btn-navy btn-sm" data-action="study" data-subject="${sub.id}">
+                          ${icon('book')} Study (${drillCount})
                         </button>
                         <button class="btn btn-navy-soft btn-sm" data-action="exam" data-subject="${sub.id}">
                           ${icon('clock')} Exam (${Math.min(sub.officialItemCount, perf.totalAvailable)})
@@ -159,7 +197,7 @@ export function renderHomeView(container) {
     </div>
   `;
 
-  container.querySelector('#hero-smart-recall')?.addEventListener('click', () => {
+  container.querySelector('#hero-start-review')?.addEventListener('click', () => {
     const res = store.startSmartReviewSession({ targetCount: 20 });
     if (!res.ok) showToast(res.error, 'warning');
   });
@@ -170,6 +208,23 @@ export function renderHomeView(container) {
 
   container.querySelector('#hero-open-bank')?.addEventListener('click', () => {
     store.setView('bank');
+  });
+
+  container.querySelector('#btn-drill-weakest-topic')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    const res = store.startWeakTopicSession(btn.dataset.subject, btn.dataset.topic, 20);
+    if (!res.ok) showToast(res.error, 'warning');
+  });
+
+  container.querySelector('#btn-drill-trouble-home')?.addEventListener('click', () => {
+    const res = store.startSession({
+      mode: 'study',
+      subjectIds: SUBJECTS.map((s) => s.id),
+      filter: 'trouble',
+      timeMinutes: 0,
+      title: 'Trouble Items',
+    });
+    if (!res.ok) showToast(res.error, 'warning');
   });
 
   container.querySelectorAll('[data-action]').forEach((btn) => {
@@ -189,7 +244,7 @@ export function renderHomeView(container) {
         return;
       }
 
-      if (action === 'smart') {
+      if (action === 'study') {
         const res = store.startSmartReviewSession({ subjectId, targetCount: 20 });
         if (!res.ok) showToast(res.error, 'warning');
         return;
