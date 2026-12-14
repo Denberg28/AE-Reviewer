@@ -3807,3 +3807,101 @@ body:not(.is-electron) .win-desktop-only {
   color: var(--text-secondary);
 }
 
+/* ======================== ADMIN ACCOUNT & EDIT QUESTION MODAL ======================== */
+
+.admin-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+}
+
+.bank-q-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.modal-admin-login {
+  max-width: 440px;
+}
+
+.modal-edit-question {
+  max-width: 680px;
+}
+
+.edit-q-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.edit-q-meta-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.2fr 0.7fr;
+  gap: 10px;
+}
+
+.choice-input-row.is-correct-row {
+  background: var(--pass-bg);
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+  border: 1px solid var(--pass-border);
+}
+
+.choice-input-row.is-correct-row .radio-correct {
+  color: var(--pass-text);
+  font-weight: 700;
+}
+
+.edit-q-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.edit-q-footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-error-inline {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fail-text);
+}
+
+.admin-pass-card {
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-pass-card strong {
+  font-size: 13px;
+  color: var(--navy-900);
+}
+
+.admin-pass-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .edit-q-meta-grid,
+  .admin-pass-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -309,3 +309,56 @@ test('AppStore syncs cleanly from database/bank-sync.json while preserving custo
   assert.equal(secondDevice.getNote('AD001'), 'Device 2 note');
   assert.equal(secondDevice.isFlagged('MA001'), true);
 });
+
+test('Admin-only question editing blocks non-admin access, updates text and correct answer, reverts, and rotates passcode', async () => {
+  const testStore = new AppStore();
+  const original = testStore.getQuestionById('AD001');
+  assert.ok(original);
+
+  // Blocked while locked (non-admin)
+  const blocked = testStore.updateQuestion('AD001', {
+    question: 'Unauthorized edit',
+    choices: ['1', '2'],
+    correctIndex: 0,
+  });
+  assert.equal(blocked.ok, false);
+  assert.equal(testStore.getQuestionById('AD001').question, original.question);
+
+  // Wrong passcode rejected
+  const badLogin = await testStore.unlockAdmin('wrong-passcode');
+  assert.equal(badLogin.ok, false);
+  assert.equal(testStore.isAdminUnlocked, false);
+
+  // Valid admin login unlocks editing
+  const goodLogin = await testStore.unlockAdmin('aap-admin-2026');
+  assert.equal(goodLogin.ok, true);
+  assert.equal(testStore.isAdminUnlocked, true);
+
+  // Edit bundled question text, choices, and correct answer
+  const editRes = testStore.updateQuestion('AD001', {
+    question: 'Updated dynamic pressure prompt for admin check?',
+    choices: ['750 Pa', '1,500 Pa', '3,000 Pa', '600 Pa'],
+    correctIndex: 1,
+    topic: 'Dynamic pressure',
+    explanation: 'q = 0.5 * 1.2 * 50^2 = 1,500 Pa.',
+  });
+  assert.equal(editRes.ok, true);
+  const updated = testStore.getQuestionById('AD001');
+  assert.equal(updated.question, 'Updated dynamic pressure prompt for admin check?');
+  assert.equal(updated.correctIndex, 1);
+  assert.equal(updated.choices[updated.correctIndex], '1,500 Pa');
+  assert.equal(updated.isEdited, true);
+
+  // Revert edited question back to original
+  const revRes = testStore.revertEditedQuestion('AD001');
+  assert.equal(revRes.ok, true);
+  assert.equal(testStore.getQuestionById('AD001').question, original.question);
+
+  // Rotate admin passcode and verify old passcode no longer works
+  const rotRes = await testStore.changeAdminPasscode('aap-admin-2026', 'faculty-new-99');
+  assert.equal(rotRes.ok, true);
+  testStore.lockAdmin();
+  assert.equal(testStore.isAdminUnlocked, false);
+  assert.equal((await testStore.unlockAdmin('aap-admin-2026')).ok, false);
+  assert.equal((await testStore.unlockAdmin('faculty-new-99')).ok, true);
+});

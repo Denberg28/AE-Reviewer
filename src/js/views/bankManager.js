@@ -3,6 +3,7 @@ import { store } from '../state.js';
 import { icon, subjectIcon } from '../components/icons.js';
 import { isElectronDesktop } from '../storage.js';
 import { showToast } from '../components/toast.js';
+import { openAdminLoginModal, openEditQuestionModal } from '../components/adminModal.js';
 import { escapeHtml } from '../utils.js';
 import {
   base64ToUint8Array,
@@ -46,6 +47,16 @@ export function renderBankManagerView(container) {
           <p class="page-subtitle">Sync with the Test Bank Hub, import, export, or add questions.</p>
         </div>
         <div class="header-btn-group">
+          ${store.isAdminUnlocked ? `
+            <span class="pill-navy admin-status-pill">${icon('unlock')} Admin</span>
+            <button class="btn btn-ghost btn-sm" id="btn-admin-lock" title="Lock admin editing">
+              ${icon('lock')} Lock
+            </button>
+          ` : `
+            <button class="btn btn-ghost btn-sm" id="btn-admin-login" title="Unlock admin account to edit entries">
+              ${icon('lock')} Admin Login
+            </button>
+          `}
           <button class="btn btn-primary btn-sm" id="btn-download-template">
             ${icon('download')} Excel Template
           </button>
@@ -263,13 +274,21 @@ export function renderBankManagerView(container) {
                     <span class="q-id-badge">${escapeHtml(q.id)}</span>
                     <span class="q-topic-badge">${escapeHtml(q.topic)}</span>
                     <span class="source-badge">${escapeHtml(q.sourceOrigin || (q.isCustom ? 'Custom' : 'AI'))}</span>
+                    ${q.isEdited ? `<span class="pill-navy" style="font-size:10px;padding:1px 6px;">Edited</span>` : ''}
                   </div>
                   <p class="bank-q-text">${pageStart + idx + 1}. ${escapeHtml(q.question)}</p>
                   <div class="bank-q-ans">Answer: <strong>${letters[q.correctIndex] || 'A'}.</strong> ${escapeHtml(q.choices[q.correctIndex])}</div>
                 </div>
-                <button class="icon-btn danger" data-del-q="${escapeHtml(q.id)}" title="Delete" aria-label="Delete ${escapeHtml(q.id)}">
-                  ${icon('trash')}
-                </button>
+                <div class="bank-q-actions">
+                  ${store.isAdminUnlocked ? `
+                    <button class="icon-btn" data-edit-q="${escapeHtml(q.id)}" title="Edit question (Admin)" aria-label="Edit ${escapeHtml(q.id)}">
+                      ${icon('edit')}
+                    </button>
+                  ` : ''}
+                  <button class="icon-btn danger" data-del-q="${escapeHtml(q.id)}" title="Delete" aria-label="Delete ${escapeHtml(q.id)}">
+                    ${icon('trash')}
+                  </button>
+                </div>
               </div>
             `).join('')}
           </div>
@@ -487,6 +506,21 @@ export function renderBankManagerView(container) {
   container.querySelector('#btn-bank-next')?.addEventListener('click', () => {
     bankPage = Math.min(totalPages, bankPage + 1);
     renderBankManagerView(container);
+  });
+
+  container.querySelector('#btn-admin-login')?.addEventListener('click', () => {
+    openAdminLoginModal();
+  });
+
+  container.querySelector('#btn-admin-lock')?.addEventListener('click', () => {
+    store.lockAdmin();
+    showToast('Admin mode locked.', 'info', 1800);
+  });
+
+  container.querySelectorAll('[data-edit-q]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openEditQuestionModal(btn.dataset.editQ);
+    });
   });
 
   container.querySelectorAll('[data-del-q]').forEach((btn) => {

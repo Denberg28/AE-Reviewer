@@ -55,10 +55,10 @@ jobs:
             - **Portable (`AE-Reviewer-*-Portable.exe`)** — Standalone Windows x64 executable (no installation required)
 
             ### What's New in ${{ github.ref_name }}
-            - **Streamlit Test Bank Hub (`hub/`)**: Added a central White & Navy Streamlit repository app (`hub/app.py`, `RUN_HUB.bat`) to browse, audit A–D balance, manage/bulk-import questions (passcode-protected Admin Mode with optional atomic GitHub publishing), and distribute offline sync packs.
-            - **1-Click Offline Desktop Sync**: Added **Test Bank Hub Sync** in **Question Bank** (`Sync Now` over HTTPS/localhost via secure Electron IPC, plus offline `bank-sync.json` file auto-detection) that updates the bank without touching student progress, notes, flags, or custom questions.
-            - **Offline Progress Backup & Multi-Device Merge**: Added **Export Backup** / **Import & Merge** in **Settings** and a matching **Progress Transfer** inspector & two-device merger in the Streamlit Hub.
-            - **About Page & Security Hardening**: Includes the formal **About** view (`Engr. Marlou T. Dy, MSc` · exclusive license for `Aeronautical Academy of the Philippines (AAP), Inc.` · `Antigravity Neon`, 2026), pure recursive-descent calculator parser (zero `eval`/`Function`), strict CSP, and Electron `sandbox: true`.
+            - **Admin-Only Question Editor**: Added passcode-protected **Admin Login** (salted SHA-256 session auth, rotatable passcode under **Settings → Admin Account**) and an **Edit Question** modal in **Question Bank** so admins can edit entry text, choices A–D, select the correct answer, update topic/reference/explanation, or revert edited items.
+            - **Streamlit Test Bank Hub (`hub/`)**: Central White & Navy Streamlit repository app (`streamlit_app.py` / `hub/app.py`, `RUN_HUB.bat`) to browse, audit A–D balance, manage/bulk-import questions, and distribute offline sync packs.
+            - **1-Click Offline Desktop Sync & Progress Transfer**: **Test Bank Hub Sync** in **Question Bank** (`Sync Now` + offline `bank-sync.json` auto-detect) and **Export / Merge Progress Backup** in **Settings**.
+            - **About Page & Security Hardening**: Formal **About** view (`Engr. Marlou T. Dy, MSc` · exclusive license for `Aeronautical Academy of the Philippines (AAP), Inc.` · `Antigravity Neon`, 2026), pure math parser (zero `eval`/`Function`), strict CSP, and Electron `sandbox: true`.
 
             ### Included Blueprint & Tools
             - **6 Official PRC AELE Subjects (3-Day Blueprint)**: Mathematics (10%), Aerodynamics (25%), Aircraft Structures & Design (20%), Aircraft Construction, Repair & Modification (15%), Aircraft Power Plant (20%), and Engineering Economics, Management, Laws & Ethics (10%).

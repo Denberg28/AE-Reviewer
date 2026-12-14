@@ -1,6 +1,8 @@
 import { store } from '../state.js';
 import { isElectronDesktop } from '../storage.js';
+import { icon } from '../components/icons.js';
 import { showToast } from '../components/toast.js';
+import { openAdminLoginModal } from '../components/adminModal.js';
 import { escapeHtml } from '../utils.js';
 
 export async function renderPreferencesView(container) {
@@ -187,6 +189,32 @@ export async function renderPreferencesView(container) {
             </div>
           </div>
 
+          <div class="backup-zone">
+            <div>
+              <strong>Admin Account</strong>
+              <p>${store.isAdminUnlocked ? 'Unlocked — question editing enabled in Question Bank.' : 'Locked — sign in to edit question entries and answer keys.'}</p>
+            </div>
+            <div class="header-btn-group">
+              ${store.isAdminUnlocked ? `
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-pref-admin-lock">${icon('lock')} Lock Admin</button>
+              ` : `
+                <button type="button" class="btn btn-navy btn-sm" id="btn-pref-admin-login">${icon('lock')} Admin Login</button>
+              `}
+            </div>
+          </div>
+
+          ${store.isAdminUnlocked ? `
+            <form id="change-admin-pass-form" class="admin-pass-card">
+              <strong>Change Admin Passcode</strong>
+              <div class="admin-pass-inputs">
+                <input type="password" id="adm-cur-pass" class="form-input" placeholder="Current passcode" required />
+                <input type="password" id="adm-new-pass" class="form-input" placeholder="New passcode (min 6 chars)" minlength="6" required />
+                <input type="password" id="adm-cfm-pass" class="form-input" placeholder="Confirm new passcode" minlength="6" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-xs">Update Passcode</button>
+            </form>
+          ` : ''}
+
           <div class="danger-zone">
             <div>
               <strong>Reset Progress</strong>
@@ -226,6 +254,32 @@ export async function renderPreferencesView(container) {
   bindCheck('pref-shuffle-q', 'shuffleQuestions');
   bindCheck('pref-shuffle-c', 'shuffleChoices');
   bindCheck('pref-sound', 'soundEffects');
+
+  container.querySelector('#btn-pref-admin-login')?.addEventListener('click', () => {
+    openAdminLoginModal();
+  });
+
+  container.querySelector('#btn-pref-admin-lock')?.addEventListener('click', () => {
+    store.lockAdmin();
+    showToast('Admin mode locked.', 'info', 1800);
+  });
+
+  container.querySelector('#change-admin-pass-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const cur = container.querySelector('#adm-cur-pass')?.value || '';
+    const next = container.querySelector('#adm-new-pass')?.value || '';
+    const cfm = container.querySelector('#adm-cfm-pass')?.value || '';
+    if (next !== cfm) {
+      showToast('New passcodes do not match.', 'warning');
+      return;
+    }
+    const res = await store.changeAdminPasscode(cur, next);
+    if (!res.ok) {
+      showToast(res.error || 'Could not update passcode.', 'warning');
+      return;
+    }
+    showToast('Admin passcode updated.', 'success');
+  });
 
   container.querySelector('#btn-export-progress')?.addEventListener('click', async () => {
     const backup = store.exportProgressBackup();
